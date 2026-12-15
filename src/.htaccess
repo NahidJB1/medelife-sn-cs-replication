@@ -1,0 +1,24 @@
+Options -Indexes
+AddDefaultCharset UTF-8
+RewriteEngine On
+ErrorDocument 404 /404.html
+RewriteRule ^api/(?:security|crypto|uploads|community_domain|angel_guard|family_guard|pharmacy_guard|db_connect)\.php$ - [F,L]
+# Never serve exports, configuration, tooling or development artifacts.
+RewriteRule ^(?:scripts|tests|migrations|node_modules|test-results|playwright-report|docs)(?:/|$) - [F,L]
+RewriteRule (^|/)\. - [F,L]
+RewriteRule \.(?:sql|log|bak|zip|md|jsonl|ini|env|txt|cjs|ps1|sh|lock|yml|yaml)$ - [F,L,NC]
+RewriteRule ^(?:package(?:-lock)?\.json|composer\.(?:json|lock)|cookies\.txt|playwright\.config\.cjs|show_db\.php|LICENSE)$ - [F,L,NC]
+# Private and community uploads always pass through resource authorization.
+RewriteRule ^uploads/(.*)$ api/file.php?path=uploads/$1 [L,QSA]
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.*)$ $1.html [L,QSA]
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "same-origin"
+Header always set X-Frame-Options "DENY"
+Header always set Permissions-Policy "camera=(self), microphone=(), geolocation=(self)"
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https://ui-avatars.com; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+</IfModule>

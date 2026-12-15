@@ -1,0 +1,876 @@
+{
+    "benchmark": "03_pii_redaction_and_clinical_preservation_60note_rev2",
+    "timestamp_utc": "2026-12-15T12:36:03Z",
+    "corpus_file": "research_paper/benchmarks/data/synthetic_malaysian_clinical_corpus_60.json",
+    "strict_token_level_scoring": true,
+    "deterministic_profile_plus_regex": {
+        "mode": "deterministic_profile_plus_regex",
+        "notes_evaluated": 60,
+        "total_pii_entities": 339,
+        "total_clinical_entities": 298,
+        "tp": 316,
+        "fn_leaked_pii": 23,
+        "fp_over_redacted_clinical": 1,
+        "tn_preserved_clinical": 297,
+        "precision_pct": 99.68,
+        "precision_ci_95": {
+            "low_pct": 98.24,
+            "high_pct": 99.94
+        },
+        "recall_pct": 93.22,
+        "recall_ci_95": {
+            "low_pct": 90.03,
+            "high_pct": 95.44
+        },
+        "patient_owned_pii_tp": 316,
+        "patient_owned_pii_total": 316,
+        "patient_owned_pii_recall_pct": 100,
+        "patient_owned_pii_ci_95": {
+            "low_pct": 98.8,
+            "high_pct": 100
+        },
+        "third_party_pii_tp": 0,
+        "third_party_pii_total": 23,
+        "third_party_pii_recall_pct": 0,
+        "third_party_pii_ci_95": {
+            "low_pct": 0,
+            "high_pct": 14.31
+        },
+        "f1_pct": 96.34,
+        "f2_pct": 94.44,
+        "clinical_value_preservation_pct": 99.66,
+        "clinical_preservation_ci_95": {
+            "low_pct": 98.12,
+            "high_pct": 99.94
+        },
+        "latency_us_per_note": {
+            "mean": 191.4,
+            "p95": 321.22
+        },
+        "pii_by_category": {
+            "labeled_pii_and_dob": {
+                "total": 44,
+                "tp": 44,
+                "fn": 0,
+                "recall_pct": 100,
+                "ci_95": {
+                    "low_pct": 91.97,
+                    "high_pct": 100
+                }
+            },
+            "malaysian_mykad": {
+                "total": 52,
+                "tp": 52,
+                "fn": 0,
+                "recall_pct": 100,
+                "ci_95": {
+                    "low_pct": 93.12,
+                    "high_pct": 100
+                }
+            },
+            "mrn_pid": {
+                "total": 49,
+                "tp": 49,
+                "fn": 0,
+                "recall_pct": 100,
+                "ci_95": {
+                    "low_pct": 92.73,
+                    "high_pct": 100
+                }
+            },
+            "unlabeled_patient_name": {
+                "total": 44,
+                "tp": 44,
+                "fn": 0,
+                "recall_pct": 100,
+                "ci_95": {
+                    "low_pct": 91.97,
+                    "high_pct": 100
+                }
+            },
+            "phone": {
+                "total": 59,
+                "tp": 59,
+                "fn": 0,
+                "recall_pct": 100,
+                "ci_95": {
+                    "low_pct": 93.89,
+                    "high_pct": 100
+                }
+            },
+            "email": {
+                "total": 60,
+                "tp": 60,
+                "fn": 0,
+                "recall_pct": 100,
+                "ci_95": {
+                    "low_pct": 93.98,
+                    "high_pct": 100
+                }
+            },
+            "passport_sg_id": {
+                "total": 8,
+                "tp": 8,
+                "fn": 0,
+                "recall_pct": 100,
+                "ci_95": {
+                    "low_pct": 67.56,
+                    "high_pct": 100
+                }
+            },
+            "unlabeled_third_party_name": {
+                "total": 23,
+                "tp": 0,
+                "fn": 23,
+                "recall_pct": 0,
+                "ci_95": {
+                    "low_pct": 0,
+                    "high_pct": 14.31
+                }
+            }
+        },
+        "clinical_by_category": {
+            "clinical_date": {
+                "total": 70,
+                "preserved": 69,
+                "over_redacted": 1,
+                "preservation_pct": 98.57,
+                "ci_95": {
+                    "low_pct": 92.34,
+                    "high_pct": 99.75
+                }
+            },
+            "bp_ratio": {
+                "total": 60,
+                "preserved": 60,
+                "over_redacted": 0,
+                "preservation_pct": 100,
+                "ci_95": {
+                    "low_pct": 93.98,
+                    "high_pct": 100
+                }
+            },
+            "lab_numeric": {
+                "total": 44,
+                "preserved": 44,
+                "over_redacted": 0,
+                "preservation_pct": 100,
+                "ci_95": {
+                    "low_pct": 91.97,
+                    "high_pct": 100
+                }
+            },
+            "six_digit_count": {
+                "total": 27,
+                "preserved": 27,
+                "over_redacted": 0,
+                "preservation_pct": 100,
+                "ci_95": {
+                    "low_pct": 87.54,
+                    "high_pct": 100
+                }
+            },
+            "medication_dosage": {
+                "total": 68,
+                "preserved": 68,
+                "over_redacted": 0,
+                "preservation_pct": 100,
+                "ci_95": {
+                    "low_pct": 94.65,
+                    "high_pct": 100
+                }
+            },
+            "clinical_inequality": {
+                "total": 19,
+                "preserved": 19,
+                "over_redacted": 0,
+                "preservation_pct": 100,
+                "ci_95": {
+                    "low_pct": 83.18,
+                    "high_pct": 100
+                }
+            },
+            "clinical_acronym": {
+                "total": 10,
+                "preserved": 10,
+                "over_redacted": 0,
+                "preservation_pct": 100,
+                "ci_95": {
+                    "low_pct": 72.25,
+                    "high_pct": 100
+                }
+            }
+        },
+        "missed_pii_examples": [
+            {
+                "note_id": 4,
+                "type": "unlabeled_third_party_name",
+                "value": "Le Thi Lan"
+            },
+            {
+                "note_id": 12,
+                "type": "unlabeled_third_party_name",
+                "value": "Marcus Tan"
+            },
+            {
+                "note_id": 18,
+                "type": "unlabeled_third_party_name",
+                "value": "Goh Wei Jian"
+            },
+            {
+                "note_id": 30,
+                "type": "unlabeled_third_party_name",
+                "value": "Lim Siew Choo"
+            },
+            {
+                "note_id": 35,
+                "type": "unlabeled_third_party_name",
+                "value": "Zarina Salleh"
+            },
+            {
+                "note_id": 38,
+                "type": "unlabeled_third_party_name",
+                "value": "Daniel Khoo"
+            },
+            {
+                "note_id": 40,
+                "type": "unlabeled_third_party_name",
+                "value": "Faridah Mansor"
+            },
+            {
+                "note_id": 41,
+                "type": "unlabeled_third_party_name",
+                "value": "Kenneth Choo"
+            },
+            {
+                "note_id": 42,
+                "type": "unlabeled_third_party_name",
+                "value": "Hasnah Omar"
+            },
+            {
+                "note_id": 43,
+                "type": "unlabeled_third_party_name",
+                "value": "Ramesh Pillai"
+            },
+            {
+                "note_id": 44,
+                "type": "unlabeled_third_party_name",
+                "value": "Fatimah Zahra"
+            },
+            {
+                "note_id": 45,
+                "type": "unlabeled_third_party_name",
+                "value": "Hafizuddin Mazlan"
+            },
+            {
+                "note_id": 46,
+                "type": "unlabeled_third_party_name",
+                "value": "Kevin Lim"
+            },
+            {
+                "note_id": 47,
+                "type": "unlabeled_third_party_name",
+                "value": "Priya Nair"
+            },
+            {
+                "note_id": 48,
+                "type": "unlabeled_third_party_name",
+                "value": "Rosli Hashim"
+            },
+            {
+                "note_id": 49,
+                "type": "unlabeled_third_party_name",
+                "value": "Amanda Chow"
+            },
+            {
+                "note_id": 51,
+                "type": "unlabeled_third_party_name",
+                "value": "Jason Lau"
+            },
+            {
+                "note_id": 52,
+                "type": "unlabeled_third_party_name",
+                "value": "Siti Aishah"
+            },
+            {
+                "note_id": 55,
+                "type": "unlabeled_third_party_name",
+                "value": "Elaine Tan"
+            },
+            {
+                "note_id": 57,
+                "type": "unlabeled_third_party_name",
+                "value": "Malini Devi"
+            },
+            {
+                "note_id": 58,
+                "type": "unlabeled_third_party_name",
+                "value": "Vincent Yap"
+            },
+            {
+                "note_id": 59,
+                "type": "unlabeled_third_party_name",
+                "value": "Razali"
+            },
+            {
+                "note_id": 60,
+                "type": "unlabeled_third_party_name",
+                "value": "Bernard Wong"
+            }
+        ],
+        "over_redacted_examples": [
+            {
+                "note_id": 50,
+                "type": "clinical_date",
+                "value": "May 2026"
+            }
+        ]
+    },
+    "regex_only_ablation": {
+        "mode": "regex_only_ablation",
+        "notes_evaluated": 60,
+        "total_pii_entities": 339,
+        "total_clinical_entities": 298,
+        "tp": 270,
+        "fn_leaked_pii": 69,
+        "fp_over_redacted_clinical": 0,
+        "tn_preserved_clinical": 298,
+        "precision_pct": 100,
+        "precision_ci_95": {
+            "low_pct": 98.6,
+            "high_pct": 100
+        },
+        "recall_pct": 79.65,
+        "recall_ci_95": {
+            "low_pct": 75.04,
+            "high_pct": 83.59
+        },
+        "patient_owned_pii_tp": 270,
+        "patient_owned_pii_total": 316,
+        "patient_owned_pii_recall_pct": 85.44,
+        "patient_owned_pii_ci_95": {
+            "low_pct": 81.13,
+            "high_pct": 88.91
+        },
+        "third_party_pii_tp": 0,
+        "third_party_pii_total": 23,
+        "third_party_pii_recall_pct": 0,
+        "third_party_pii_ci_95": {
+            "low_pct": 0,
+            "high_pct": 14.31
+        },
+        "f1_pct": 88.67,
+        "f2_pct": 83.03,
+        "clinical_value_preservation_pct": 100,
+        "clinical_preservation_ci_95": {
+            "low_pct": 98.73,
+            "high_pct": 100
+        },
+        "latency_us_per_note": {
+            "mean": 18.96,
+            "p95": 24.5
+        },
+        "pii_by_category": {
+            "labeled_pii_and_dob": {
+                "total": 44,
+                "tp": 42,
+                "fn": 2,
+                "recall_pct": 95.45,
+                "ci_95": {
+                    "low_pct": 84.87,
+                    "high_pct": 98.74
+                }
+            },
+            "malaysian_mykad": {
+                "total": 52,
+                "tp": 52,
+                "fn": 0,
+                "recall_pct": 100,
+                "ci_95": {
+                    "low_pct": 93.12,
+                    "high_pct": 100
+                }
+            },
+            "mrn_pid": {
+                "total": 49,
+                "tp": 49,
+                "fn": 0,
+                "recall_pct": 100,
+                "ci_95": {
+                    "low_pct": 92.73,
+                    "high_pct": 100
+                }
+            },
+            "unlabeled_patient_name": {
+                "total": 44,
+                "tp": 0,
+                "fn": 44,
+                "recall_pct": 0,
+                "ci_95": {
+                    "low_pct": 0,
+                    "high_pct": 8.03
+                }
+            },
+            "phone": {
+                "total": 59,
+                "tp": 59,
+                "fn": 0,
+                "recall_pct": 100,
+                "ci_95": {
+                    "low_pct": 93.89,
+                    "high_pct": 100
+                }
+            },
+            "email": {
+                "total": 60,
+                "tp": 60,
+                "fn": 0,
+                "recall_pct": 100,
+                "ci_95": {
+                    "low_pct": 93.98,
+                    "high_pct": 100
+                }
+            },
+            "passport_sg_id": {
+                "total": 8,
+                "tp": 8,
+                "fn": 0,
+                "recall_pct": 100,
+                "ci_95": {
+                    "low_pct": 67.56,
+                    "high_pct": 100
+                }
+            },
+            "unlabeled_third_party_name": {
+                "total": 23,
+                "tp": 0,
+                "fn": 23,
+                "recall_pct": 0,
+                "ci_95": {
+                    "low_pct": 0,
+                    "high_pct": 14.31
+                }
+            }
+        },
+        "clinical_by_category": {
+            "clinical_date": {
+                "total": 70,
+                "preserved": 70,
+                "over_redacted": 0,
+                "preservation_pct": 100,
+                "ci_95": {
+                    "low_pct": 94.8,
+                    "high_pct": 100
+                }
+            },
+            "bp_ratio": {
+                "total": 60,
+                "preserved": 60,
+                "over_redacted": 0,
+                "preservation_pct": 100,
+                "ci_95": {
+                    "low_pct": 93.98,
+                    "high_pct": 100
+                }
+            },
+            "lab_numeric": {
+                "total": 44,
+                "preserved": 44,
+                "over_redacted": 0,
+                "preservation_pct": 100,
+                "ci_95": {
+                    "low_pct": 91.97,
+                    "high_pct": 100
+                }
+            },
+            "six_digit_count": {
+                "total": 27,
+                "preserved": 27,
+                "over_redacted": 0,
+                "preservation_pct": 100,
+                "ci_95": {
+                    "low_pct": 87.54,
+                    "high_pct": 100
+                }
+            },
+            "medication_dosage": {
+                "total": 68,
+                "preserved": 68,
+                "over_redacted": 0,
+                "preservation_pct": 100,
+                "ci_95": {
+                    "low_pct": 94.65,
+                    "high_pct": 100
+                }
+            },
+            "clinical_inequality": {
+                "total": 19,
+                "preserved": 19,
+                "over_redacted": 0,
+                "preservation_pct": 100,
+                "ci_95": {
+                    "low_pct": 83.18,
+                    "high_pct": 100
+                }
+            },
+            "clinical_acronym": {
+                "total": 10,
+                "preserved": 10,
+                "over_redacted": 0,
+                "preservation_pct": 100,
+                "ci_95": {
+                    "low_pct": 72.25,
+                    "high_pct": 100
+                }
+            }
+        },
+        "missed_pii_examples": [
+            {
+                "note_id": 1,
+                "type": "labeled_pii_and_dob",
+                "value": "Ahmad Faizal bin Rahman"
+            },
+            {
+                "note_id": 1,
+                "type": "unlabeled_patient_name",
+                "value": "Ahmad Faizal"
+            },
+            {
+                "note_id": 2,
+                "type": "unlabeled_patient_name",
+                "value": "Tan Mei Ling"
+            },
+            {
+                "note_id": 3,
+                "type": "unlabeled_patient_name",
+                "value": "Rajesh Kumar"
+            },
+            {
+                "note_id": 4,
+                "type": "unlabeled_patient_name",
+                "value": "Nguyen Minh Tuan"
+            },
+            {
+                "note_id": 4,
+                "type": "unlabeled_third_party_name",
+                "value": "Le Thi Lan"
+            },
+            {
+                "note_id": 7,
+                "type": "unlabeled_patient_name",
+                "value": "Siti Hajar"
+            },
+            {
+                "note_id": 8,
+                "type": "unlabeled_patient_name",
+                "value": "David Henderson"
+            },
+            {
+                "note_id": 10,
+                "type": "unlabeled_patient_name",
+                "value": "Zulkifli bin Othman"
+            },
+            {
+                "note_id": 11,
+                "type": "unlabeled_patient_name",
+                "value": "Chong Hui Yin"
+            },
+            {
+                "note_id": 12,
+                "type": "unlabeled_patient_name",
+                "value": "Liew Jun Hao"
+            },
+            {
+                "note_id": 12,
+                "type": "unlabeled_third_party_name",
+                "value": "Marcus Tan"
+            },
+            {
+                "note_id": 14,
+                "type": "unlabeled_patient_name",
+                "value": "Jelius anak Banting"
+            },
+            {
+                "note_id": 15,
+                "type": "unlabeled_patient_name",
+                "value": "Arvind Nair"
+            },
+            {
+                "note_id": 16,
+                "type": "unlabeled_patient_name",
+                "value": "Amina Yusuf"
+            },
+            {
+                "note_id": 17,
+                "type": "unlabeled_patient_name",
+                "value": "Farah Nadia"
+            },
+            {
+                "note_id": 18,
+                "type": "labeled_pii_and_dob",
+                "value": "Goh Beng Huat"
+            },
+            {
+                "note_id": 18,
+                "type": "unlabeled_third_party_name",
+                "value": "Goh Wei Jian"
+            },
+            {
+                "note_id": 19,
+                "type": "unlabeled_patient_name",
+                "value": "Suresh"
+            },
+            {
+                "note_id": 20,
+                "type": "unlabeled_patient_name",
+                "value": "Priya Sharma"
+            },
+            {
+                "note_id": 22,
+                "type": "unlabeled_patient_name",
+                "value": "Lim Hui Fen"
+            },
+            {
+                "note_id": 23,
+                "type": "unlabeled_patient_name",
+                "value": "Deepa"
+            },
+            {
+                "note_id": 24,
+                "type": "unlabeled_patient_name",
+                "value": "Aisyah"
+            },
+            {
+                "note_id": 26,
+                "type": "unlabeled_patient_name",
+                "value": "Roslan bin Bakar"
+            },
+            {
+                "note_id": 28,
+                "type": "unlabeled_patient_name",
+                "value": "Ng Poh Yee"
+            },
+            {
+                "note_id": 30,
+                "type": "unlabeled_patient_name",
+                "value": "Chloe Yap Jing Xuan"
+            },
+            {
+                "note_id": 30,
+                "type": "unlabeled_third_party_name",
+                "value": "Lim Siew Choo"
+            },
+            {
+                "note_id": 31,
+                "type": "unlabeled_patient_name",
+                "value": "Aarav"
+            },
+            {
+                "note_id": 33,
+                "type": "unlabeled_patient_name",
+                "value": "Amirul Hakim"
+            },
+            {
+                "note_id": 35,
+                "type": "unlabeled_patient_name",
+                "value": "Kamarul Ariffin"
+            },
+            {
+                "note_id": 35,
+                "type": "unlabeled_third_party_name",
+                "value": "Zarina Salleh"
+            },
+            {
+                "note_id": 36,
+                "type": "unlabeled_patient_name",
+                "value": "Shalini"
+            },
+            {
+                "note_id": 38,
+                "type": "unlabeled_patient_name",
+                "value": "Ong Bee Choo"
+            },
+            {
+                "note_id": 38,
+                "type": "unlabeled_third_party_name",
+                "value": "Daniel Khoo"
+            },
+            {
+                "note_id": 40,
+                "type": "unlabeled_patient_name",
+                "value": "Norazlina"
+            },
+            {
+                "note_id": 40,
+                "type": "unlabeled_third_party_name",
+                "value": "Faridah Mansor"
+            },
+            {
+                "note_id": 41,
+                "type": "unlabeled_patient_name",
+                "value": "Ng"
+            },
+            {
+                "note_id": 41,
+                "type": "unlabeled_third_party_name",
+                "value": "Kenneth Choo"
+            },
+            {
+                "note_id": 42,
+                "type": "unlabeled_patient_name",
+                "value": "Li"
+            },
+            {
+                "note_id": 42,
+                "type": "unlabeled_third_party_name",
+                "value": "Hasnah Omar"
+            },
+            {
+                "note_id": 43,
+                "type": "unlabeled_patient_name",
+                "value": "Ho"
+            },
+            {
+                "note_id": 43,
+                "type": "unlabeled_third_party_name",
+                "value": "Ramesh Pillai"
+            },
+            {
+                "note_id": 44,
+                "type": "unlabeled_patient_name",
+                "value": "Yu"
+            },
+            {
+                "note_id": 44,
+                "type": "unlabeled_third_party_name",
+                "value": "Fatimah Zahra"
+            },
+            {
+                "note_id": 45,
+                "type": "unlabeled_patient_name",
+                "value": "Azizul Hakim"
+            },
+            {
+                "note_id": 45,
+                "type": "unlabeled_third_party_name",
+                "value": "Hafizuddin Mazlan"
+            },
+            {
+                "note_id": 46,
+                "type": "unlabeled_third_party_name",
+                "value": "Kevin Lim"
+            },
+            {
+                "note_id": 47,
+                "type": "unlabeled_patient_name",
+                "value": "Saraswathy"
+            },
+            {
+                "note_id": 47,
+                "type": "unlabeled_third_party_name",
+                "value": "Priya Nair"
+            },
+            {
+                "note_id": 48,
+                "type": "unlabeled_patient_name",
+                "value": "Rohani"
+            },
+            {
+                "note_id": 48,
+                "type": "unlabeled_third_party_name",
+                "value": "Rosli Hashim"
+            },
+            {
+                "note_id": 49,
+                "type": "unlabeled_patient_name",
+                "value": "Grace Tan Siew Ling"
+            },
+            {
+                "note_id": 49,
+                "type": "unlabeled_third_party_name",
+                "value": "Amanda Chow"
+            },
+            {
+                "note_id": 50,
+                "type": "unlabeled_patient_name",
+                "value": "May Ong Pei Shan"
+            },
+            {
+                "note_id": 51,
+                "type": "unlabeled_patient_name",
+                "value": "Faith Lim Hui Min"
+            },
+            {
+                "note_id": 51,
+                "type": "unlabeled_third_party_name",
+                "value": "Jason Lau"
+            },
+            {
+                "note_id": 52,
+                "type": "unlabeled_patient_name",
+                "value": "Ko"
+            },
+            {
+                "note_id": 52,
+                "type": "unlabeled_third_party_name",
+                "value": "Siti Aishah"
+            },
+            {
+                "note_id": 55,
+                "type": "unlabeled_patient_name",
+                "value": "Wu"
+            },
+            {
+                "note_id": 55,
+                "type": "unlabeled_third_party_name",
+                "value": "Elaine Tan"
+            },
+            {
+                "note_id": 56,
+                "type": "unlabeled_patient_name",
+                "value": "Mohd Khairul"
+            },
+            {
+                "note_id": 57,
+                "type": "unlabeled_patient_name",
+                "value": "Vigneswaran"
+            },
+            {
+                "note_id": 57,
+                "type": "unlabeled_third_party_name",
+                "value": "Malini Devi"
+            },
+            {
+                "note_id": 58,
+                "type": "unlabeled_patient_name",
+                "value": "Nur Syahirah"
+            },
+            {
+                "note_id": 58,
+                "type": "unlabeled_third_party_name",
+                "value": "Vincent Yap"
+            },
+            {
+                "note_id": 59,
+                "type": "unlabeled_patient_name",
+                "value": "Tan Boon Keat"
+            },
+            {
+                "note_id": 59,
+                "type": "unlabeled_third_party_name",
+                "value": "Razali"
+            },
+            {
+                "note_id": 60,
+                "type": "unlabeled_patient_name",
+                "value": "Hafizah"
+            },
+            {
+                "note_id": 60,
+                "type": "unlabeled_third_party_name",
+                "value": "Bernard Wong"
+            }
+        ],
+        "over_redacted_examples": []
+    }
+}

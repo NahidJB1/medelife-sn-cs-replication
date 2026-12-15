@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 604" width="880" height="604" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif" text-rendering="geometricPrecision">
+  <defs>
+    <marker id="arrK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+    <marker id="arrD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#444444"/>
+    </marker>
+    <pattern id="patDeny" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#F8F8F8"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#DCDCDC" stroke-width="1.8"/>
+    </pattern>
+  </defs>
+
+  <rect width="880" height="604" fill="#FFFFFF"/>
+  <text x="20" y="30" font-size="15.4" font-weight="700" fill="#111111">MEDeLIFE Invariant-Checked Six-Mode Authorization Policy &amp; Layer 1 Vital-Card (Alg. 1)</text>
+  <line x1="20" y1="40" x2="860" y2="40" stroke="#333333" stroke-width="1.3"/>
+
+  <!-- Left Entry Gate -->
+  <rect x="20" y="218" width="136" height="126" rx="6" fill="#1A1A1A"/>
+  <text x="88" y="244" text-anchor="middle" font-size="12.8" font-weight="700" fill="#FFFFFF">API Request</text>
+  <line x1="34" y1="256" x2="142" y2="256" stroke="#777777" stroke-width="1"/>
+  <text x="88" y="275" text-anchor="middle" font-size="11.1" fill="#E5E5E5">Active Session</text>
+  <text x="88" y="292" text-anchor="middle" font-size="11.1" fill="#E5E5E5">Verified Actor</text>
+  <text x="88" y="310" text-anchor="middle" font-size="11.1" font-weight="700" fill="#FFFFFF">Default-Deny</text>
+  <text x="88" y="328" text-anchor="middle" font-size="10.2" fill="#CCCCCC">Z3: 11/11 UNSAT</text>
+
+  <!-- Distribution spine -->
+  <line x1="156" y1="275" x2="180" y2="275" stroke="#111111" stroke-width="1.7"/>
+  <line x1="180" y1="80" x2="180" y2="474" stroke="#111111" stroke-width="1.7"/>
+
+  <!-- Mode 1 -->
+  <line x1="180" y1="80" x2="206" y2="80" stroke="#111111" stroke-width="1.5" marker-end="url(#arrK)"/>
+  <rect x="210" y="54" width="466" height="52" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+  <text x="222" y="75" font-size="12.0" font-weight="700" fill="#111111">Mode 1: Patient Self-Access (59.0 ms mean)</text>
+  <text x="222" y="95" font-size="11.0" fill="#333333">Own records excl. doctors_only · Fail-closed HMAC audit + checkpoint</text>
+  <line x1="676" y1="80" x2="704" y2="80" stroke="#111111" stroke-width="1.5" marker-end="url(#arrK)"/>
+
+  <!-- Mode 2 -->
+  <line x1="180" y1="146" x2="206" y2="146" stroke="#111111" stroke-width="1.5" marker-end="url(#arrK)"/>
+  <rect x="210" y="118" width="466" height="56" rx="5" fill="#F7F7F7" stroke="#222222" stroke-width="1.3"/>
+  <text x="222" y="140" font-size="12.0" font-weight="700" fill="#111111">Mode 2: Routine Visit Consent — 30-Day Rolling Window (81.0 ms)</text>
+  <text x="222" y="160" font-size="10.9" fill="#333333">Verified non-blocked MD · Non-declined latest + accepted ≤ 30 d (pending safe)</text>
+  <line x1="676" y1="146" x2="704" y2="146" stroke="#111111" stroke-width="1.5" marker-end="url(#arrK)"/>
+
+  <!-- Mode 3 -->
+  <line x1="180" y1="214" x2="206" y2="214" stroke="#111111" stroke-width="1.5" marker-end="url(#arrK)"/>
+  <rect x="210" y="186" width="466" height="56" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+  <text x="222" y="208" font-size="12.0" font-weight="700" fill="#111111">Mode 3: 6-Digit Privacy PIN Override — 1-Hour TTL (440.6 ms Argon2id)</text>
+  <text x="222" y="228" font-size="10.9" fill="#333333">Per-patient + MD throttle (5/900 s) · 10-fail lock (423) · No static re-entry</text>
+  <line x1="676" y1="214" x2="704" y2="214" stroke="#111111" stroke-width="1.5" marker-end="url(#arrK)"/>
+
+  <!-- Mode 5 (Family) -->
+  <line x1="180" y1="282" x2="206" y2="282" stroke="#111111" stroke-width="1.5" marker-end="url(#arrK)"/>
+  <rect x="210" y="254" width="466" height="56" rx="5" fill="#F7F7F7" stroke="#222222" stroke-width="1.3"/>
+  <text x="222" y="276" font-size="12.0" font-weight="700" fill="#111111">Mode 5: Granular Family Delegation — 3/6 Cap (86.1 ms)</text>
+  <text x="222" y="296" font-size="10.8" fill="#333333">5 scopes (appt, history+AI, upload, log, angel) · Single-use jti QR (replay → 422)</text>
+  <line x1="676" y1="282" x2="704" y2="282" stroke="#111111" stroke-width="1.5" marker-end="url(#arrK)"/>
+
+  <!-- Mode 6 (Pharmacy) -->
+  <line x1="180" y1="350" x2="206" y2="350" stroke="#111111" stroke-width="1.5" marker-end="url(#arrK)"/>
+  <rect x="210" y="322" width="466" height="56" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+  <text x="222" y="344" font-size="12.0" font-weight="700" fill="#111111">Mode 6: Single-Dispense Pharmacy Isolation (101.3 ms)</text>
+  <text x="222" y="364" font-size="10.8" fill="#333333">60-bit random code + HMAC · Doctor Rx only · Atomic lock (20/20) · Labs → 403</text>
+  <line x1="676" y1="350" x2="704" y2="350" stroke="#111111" stroke-width="1.5" marker-end="url(#arrK)"/>
+
+  <!-- Mode 4 (Layer 1 Vital Card + Caregiver Emergency) -->
+  <line x1="180" y1="474" x2="206" y2="474" stroke="#111111" stroke-width="1.7" marker-end="url(#arrK)"/>
+  <rect x="210" y="392" width="466" height="164" rx="6" fill="#F2F2F2" stroke="#111111" stroke-width="1.6"/>
+  <text x="222" y="413" font-size="12.0" font-weight="700" fill="#111111">Mode 4: Layer 1 Vital-Card + Caregiver-Approved Emergency Grant (4-Hr TTL)</text>
+
+  <rect x="222" y="424" width="138" height="66" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
+  <text x="291" y="442" text-anchor="middle" font-size="11.0" font-weight="700" fill="#111111">1. L1 Vital Card</text>
+  <text x="291" y="458" text-anchor="middle" font-size="10.3" fill="#333333">VC1 AEAD Essentials</text>
+  <text x="291" y="473" text-anchor="middle" font-size="10.3" fill="#333333">→ 15m ER1 Token</text>
+  <text x="291" y="486" text-anchor="middle" font-size="10.0" font-weight="600" fill="#222222">(90.0 ms; no UID)</text>
+
+  <line x1="360" y1="457" x2="375" y2="457" stroke="#111111" stroke-width="1.5" marker-end="url(#arrK)"/>
+
+  <rect x="378" y="424" width="136" height="66" rx="4" fill="url(#patDeny)" stroke="#111111" stroke-width="1.3" stroke-dasharray="4,2"/>
+  <text x="446" y="442" text-anchor="middle" font-size="11.0" font-weight="700" fill="#111111">2. Pending Gate</text>
+  <text x="446" y="458" text-anchor="middle" font-size="10.3" fill="#333333">≤ 3 Caregivers</text>
+  <text x="446" y="473" text-anchor="middle" font-size="10.3" fill="#333333">10 req / 300 s</text>
+  <text x="446" y="486" text-anchor="middle" font-size="10.3" font-weight="700" fill="#111111">LOCKED (403)</text>
+
+  <line x1="514" y1="457" x2="529" y2="457" stroke="#111111" stroke-width="1.5" marker-end="url(#arrK)"/>
+
+  <rect x="532" y="424" width="132" height="66" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+  <text x="598" y="442" text-anchor="middle" font-size="11.0" font-weight="700" fill="#111111">3. 4-Hr Grant</text>
+  <text x="598" y="458" text-anchor="middle" font-size="10.3" fill="#333333">Caregiver Active</text>
+  <text x="598" y="473" text-anchor="middle" font-size="10.3" fill="#333333">Cascade Revoke</text>
+  <text x="598" y="486" text-anchor="middle" font-size="10.0" font-weight="600" fill="#111111">Read: 83.6 ms</text>
+
+  <text x="222" y="514" font-size="10.8" font-weight="700" fill="#111111">Hard Veto: Blocked Doctor overrides active 4-hr grant &amp; PIN (57.8 ms → HTTP 403)</text>
+  <text x="222" y="532" font-size="10.5" fill="#444444">L1 Vital Card is live; Layers 2–3 (SMS/voice &amp; dual-MD override) scoped as future work (§6.2)</text>
+
+  <!-- Approved Mode 4 routes UP to Authorized -->
+  <polyline points="676,457 692,457 692,350" fill="none" stroke="#111111" stroke-width="1.5"/>
+
+  <!-- Bottom fail route -->
+  <polyline points="88,344 88,586 786,586 786,560" fill="none" stroke="#333333" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#arrD)"/>
+  <rect x="288" y="575" width="304" height="20" rx="10" fill="#FFFFFF" stroke="#333333" stroke-width="1.1"/>
+  <text x="440" y="589" text-anchor="middle" font-size="10.6" font-weight="700" fill="#111111">Failed Guard · Veto · Expired · Replay · Throttle</text>
+
+  <!-- Right Authorized Column -->
+  <rect x="708" y="54" width="152" height="324" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.9"/>
+  <rect x="708" y="54" width="152" height="52" rx="6" fill="#E8E8E8"/>
+  <line x1="708" y1="106" x2="860" y2="106" stroke="#111111" stroke-width="1.2"/>
+  <text x="784" y="76" text-anchor="middle" font-size="12.8" font-weight="700" fill="#111111">AUTHORIZED</text>
+  <text x="784" y="95" text-anchor="middle" font-size="11.6" font-weight="700" fill="#222222">HTTP 200 OK</text>
+  <text x="720" y="128" font-size="11.1" font-weight="700" fill="#111111">1. AEAD Decrypt</text>
+  <text x="726" y="145" font-size="10.5" fill="#444444">Strict v3/v3b AAD</text>
+  <text x="720" y="169" font-size="11.1" font-weight="700" fill="#111111">2. Scope Filter</text>
+  <text x="726" y="186" font-size="10.5" fill="#333333">• Self/Fam: public</text>
+  <text x="726" y="203" font-size="10.5" fill="#333333">• Pharm: Dr Rx only</text>
+  <text x="726" y="220" font-size="10.5" fill="#333333">• MD: full chart</text>
+  <text x="720" y="244" font-size="11.1" font-weight="700" fill="#111111">3. Fail-Closed Audit</text>
+  <text x="726" y="261" font-size="10.5" fill="#444444">GET_LOCK + seq_no</text>
+  <text x="726" y="278" font-size="10.5" fill="#444444">(12.43 µs HMAC)</text>
+  <rect x="720" y="296" width="128" height="24" rx="4" fill="#1A1A1A"/>
+  <text x="784" y="312" text-anchor="middle" font-size="10.6" font-weight="700" fill="#FFFFFF">2,170 / 2,170 OK</text>
+  <rect x="720" y="324" width="128" height="22" rx="4" fill="#444444"/>
+  <text x="784" y="339" text-anchor="middle" font-size="9.8" font-weight="700" fill="#FFFFFF">19,472 Configs: 0 Viol.</text>
+  <rect x="720" y="350" width="128" height="20" rx="4" fill="#E8E8E8" stroke="#333333" stroke-width="0.9"/>
+  <text x="784" y="363.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111111">2,598 PHP Diff: 0</text>
+
+  <!-- Right Denied Column -->
+  <rect x="708" y="392" width="152" height="164" rx="6" fill="url(#patDeny)" stroke="#111111" stroke-width="1.7" stroke-dasharray="6,3"/>
+  <text x="784" y="418" text-anchor="middle" font-size="12.8" font-weight="700" fill="#111111">DENIED / ABORT</text>
+  <text x="784" y="436" text-anchor="middle" font-size="10.8" font-weight="700" fill="#333333">403/404/409/422/503</text>
+  <line x1="720" y1="448" x2="848" y2="448" stroke="#666666" stroke-width="1.1"/>
+  <text x="720" y="468" font-size="10.8" fill="#111111">• Zero PHI read</text>
+  <text x="720" y="486" font-size="10.8" fill="#111111">• Hard veto (403)</text>
+  <text x="720" y="504" font-size="10.8" fill="#111111">• Rx race (409/404)</text>
+  <text x="720" y="522" font-size="10.8" fill="#111111">• QR replay (422)</text>
+  <text x="720" y="540" font-size="10.8" fill="#111111">• Lock fail-closed (503)</text>
+</svg>

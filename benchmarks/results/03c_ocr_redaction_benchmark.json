@@ -1,0 +1,459 @@
+{
+    "benchmark": "03c_on_server_ocr_burned_in_header_redaction_round5",
+    "timestamp_utc": "2026-12-15T12:38:11Z",
+    "documents_evaluated": 18,
+    "raw_attachment_bytes_transmitted_to_external_llm": 0,
+    "overall_burned_in_pii_redacted": 122,
+    "overall_burned_in_pii_total": 122,
+    "overall_burned_in_pii_redaction_pct": 100,
+    "overall_burned_in_pii_ci_95": {
+        "low_pct": 96.95,
+        "high_pct": 100
+    },
+    "overall_clinical_values_recovered": 85,
+    "overall_clinical_values_total": 85,
+    "overall_clinical_recovery_pct": 100,
+    "overall_clinical_recovery_ci_95": {
+        "low_pct": 95.68,
+        "high_pct": 100
+    },
+    "overall_decimal_values_recovered": 27,
+    "overall_decimal_values_total": 27,
+    "overall_decimal_recovery_pct": 100,
+    "leaked_pii_details": [],
+    "missed_clinical_details": [],
+    "on_prem_ocr_baselines": [
+        {
+            "pipeline": "OCR + Microsoft Presidio 2.2.366 (+Profile+MY/MRN)",
+            "documents": 18,
+            "raw_attachment_bytes_transmitted_to_external_llm": 0,
+            "burned_in_pii_redacted": 122,
+            "burned_in_pii_total": 122,
+            "burned_in_pii_redaction_pct": 100,
+            "clinical_values_recovered": 75,
+            "clinical_values_total": 85,
+            "clinical_recovery_pct": 88.24,
+            "decimal_values_recovered": 27,
+            "decimal_values_total": 27,
+            "decimal_recovery_pct": 100,
+            "mean_total_ms": 446.38,
+            "leaked_pii_sample": [],
+            "missed_clinical_sample": [
+                {
+                    "doc": "PNG-01",
+                    "probe": "245000"
+                },
+                {
+                    "doc": "PNG-04",
+                    "probe": "118000"
+                },
+                {
+                    "doc": "PNG-05",
+                    "probe": "234000"
+                },
+                {
+                    "doc": "PNG-06",
+                    "probe": "278000"
+                },
+                {
+                    "doc": "PNG-08",
+                    "probe": "231000"
+                },
+                {
+                    "doc": "PDF-TXT-02",
+                    "probe": "212000"
+                },
+                {
+                    "doc": "PDF-SCAN-01",
+                    "probe": "225000"
+                },
+                {
+                    "doc": "DEG-PNG-01",
+                    "probe": "268000"
+                },
+                {
+                    "doc": "DEG-PNG-02",
+                    "probe": "194000"
+                },
+                {
+                    "doc": "DEG-PDF-01",
+                    "probe": "112000"
+                }
+            ]
+        },
+        {
+            "pipeline": "OCR + UCSF Philter 1.0.3 (+Profile Blocklist)",
+            "documents": 18,
+            "raw_attachment_bytes_transmitted_to_external_llm": 0,
+            "burned_in_pii_redacted": 122,
+            "burned_in_pii_total": 122,
+            "burned_in_pii_redaction_pct": 100,
+            "clinical_values_recovered": 61,
+            "clinical_values_total": 85,
+            "clinical_recovery_pct": 71.76,
+            "decimal_values_recovered": 27,
+            "decimal_values_total": 27,
+            "decimal_recovery_pct": 100,
+            "mean_total_ms": 468.05,
+            "leaked_pii_sample": [],
+            "missed_clinical_sample": [
+                {
+                    "doc": "PNG-01",
+                    "probe": "147/77"
+                },
+                {
+                    "doc": "PNG-01",
+                    "probe": "245000"
+                },
+                {
+                    "doc": "PNG-02",
+                    "probe": "152/88"
+                },
+                {
+                    "doc": "PNG-04",
+                    "probe": "118000"
+                },
+                {
+                    "doc": "PNG-04",
+                    "probe": "108/66"
+                },
+                {
+                    "doc": "PNG-05",
+                    "probe": "234000"
+                },
+                {
+                    "doc": "PNG-05",
+                    "probe": "118/72"
+                },
+                {
+                    "doc": "PNG-06",
+                    "probe": "278000"
+                },
+                {
+                    "doc": "PNG-06",
+                    "probe": "126/78"
+                },
+                {
+                    "doc": "PNG-07",
+                    "probe": "128/76"
+                }
+            ]
+        }
+    ],
+    "by_modality": {
+        "png_ocr": {
+            "documents": 8,
+            "mean_total_ms": 418.89,
+            "p50_total_ms": 427.28,
+            "max_total_ms": 521.41,
+            "burned_in_pii_redacted": 55,
+            "burned_in_pii_total": 55,
+            "burned_in_pii_redaction_pct": 100,
+            "clinical_recovered": 39,
+            "clinical_total": 39,
+            "clinical_recovery_pct": 100
+        },
+        "pdf_text": {
+            "documents": 2,
+            "mean_total_ms": 34.78,
+            "p50_total_ms": 34.78,
+            "max_total_ms": 40.79,
+            "burned_in_pii_redacted": 13,
+            "burned_in_pii_total": 13,
+            "burned_in_pii_redaction_pct": 100,
+            "clinical_recovered": 10,
+            "clinical_total": 10,
+            "clinical_recovery_pct": 100
+        },
+        "pdf_scanned_ocr": {
+            "documents": 2,
+            "mean_total_ms": 815.51,
+            "p50_total_ms": 815.51,
+            "max_total_ms": 912.17,
+            "burned_in_pii_redacted": 14,
+            "burned_in_pii_total": 14,
+            "burned_in_pii_redaction_pct": 100,
+            "clinical_recovered": 9,
+            "clinical_total": 9,
+            "clinical_recovery_pct": 100
+        },
+        "png_degraded_ocr": {
+            "documents": 4,
+            "mean_total_ms": 287.48,
+            "p50_total_ms": 281.9,
+            "max_total_ms": 316.61,
+            "burned_in_pii_redacted": 27,
+            "burned_in_pii_total": 27,
+            "burned_in_pii_redaction_pct": 100,
+            "clinical_recovered": 18,
+            "clinical_total": 18,
+            "clinical_recovery_pct": 100
+        },
+        "pdf_degraded_ocr": {
+            "documents": 2,
+            "mean_total_ms": 804.45,
+            "p50_total_ms": 804.45,
+            "max_total_ms": 817.34,
+            "burned_in_pii_redacted": 13,
+            "burned_in_pii_total": 13,
+            "burned_in_pii_redaction_pct": 100,
+            "clinical_recovered": 9,
+            "clinical_total": 9,
+            "clinical_recovery_pct": 100
+        }
+    },
+    "per_document": [
+        {
+            "id": "PNG-01",
+            "modality": "png_ocr",
+            "extractor_method": "local-tesseract-ocr",
+            "raw_bytes": 59426,
+            "raw_bytes_sent_to_llm": 0,
+            "decrypt_ms": 0.661,
+            "ocr_and_scrub_ms": 520.75,
+            "total_on_server_ms": 521.41,
+            "burned_in_pii_redacted": "7/7",
+            "pii_leaks": [],
+            "clinical_values_recovered": "6/6",
+            "clinical_missed": []
+        },
+        {
+            "id": "PNG-02",
+            "modality": "png_ocr",
+            "extractor_method": "local-tesseract-ocr",
+            "raw_bytes": 54958,
+            "raw_bytes_sent_to_llm": 0,
+            "decrypt_ms": 5.415,
+            "ocr_and_scrub_ms": 365.99,
+            "total_on_server_ms": 371.4,
+            "burned_in_pii_redacted": "7/7",
+            "pii_leaks": [],
+            "clinical_values_recovered": "5/5",
+            "clinical_missed": []
+        },
+        {
+            "id": "PNG-03",
+            "modality": "png_ocr",
+            "extractor_method": "local-tesseract-ocr",
+            "raw_bytes": 48355,
+            "raw_bytes_sent_to_llm": 0,
+            "decrypt_ms": 4.287,
+            "ocr_and_scrub_ms": 406.44,
+            "total_on_server_ms": 410.73,
+            "burned_in_pii_redacted": "6/6",
+            "pii_leaks": [],
+            "clinical_values_recovered": "5/5",
+            "clinical_missed": []
+        },
+        {
+            "id": "PNG-04",
+            "modality": "png_ocr",
+            "extractor_method": "local-tesseract-ocr",
+            "raw_bytes": 54605,
+            "raw_bytes_sent_to_llm": 0,
+            "decrypt_ms": 7.705,
+            "ocr_and_scrub_ms": 450.5,
+            "total_on_server_ms": 458.21,
+            "burned_in_pii_redacted": "7/7",
+            "pii_leaks": [],
+            "clinical_values_recovered": "4/4",
+            "clinical_missed": []
+        },
+        {
+            "id": "PNG-05",
+            "modality": "png_ocr",
+            "extractor_method": "local-tesseract-ocr",
+            "raw_bytes": 55327,
+            "raw_bytes_sent_to_llm": 0,
+            "decrypt_ms": 5.776,
+            "ocr_and_scrub_ms": 449.35,
+            "total_on_server_ms": 455.13,
+            "burned_in_pii_redacted": "7/7",
+            "pii_leaks": [],
+            "clinical_values_recovered": "5/5",
+            "clinical_missed": []
+        },
+        {
+            "id": "PNG-06",
+            "modality": "png_ocr",
+            "extractor_method": "local-tesseract-ocr",
+            "raw_bytes": 53704,
+            "raw_bytes_sent_to_llm": 0,
+            "decrypt_ms": 4.464,
+            "ocr_and_scrub_ms": 427.53,
+            "total_on_server_ms": 431.99,
+            "burned_in_pii_redacted": "7/7",
+            "pii_leaks": [],
+            "clinical_values_recovered": "5/5",
+            "clinical_missed": []
+        },
+        {
+            "id": "PNG-07",
+            "modality": "png_ocr",
+            "extractor_method": "local-tesseract-ocr",
+            "raw_bytes": 49911,
+            "raw_bytes_sent_to_llm": 0,
+            "decrypt_ms": 5.348,
+            "ocr_and_scrub_ms": 417.21,
+            "total_on_server_ms": 422.56,
+            "burned_in_pii_redacted": "7/7",
+            "pii_leaks": [],
+            "clinical_values_recovered": "4/4",
+            "clinical_missed": []
+        },
+        {
+            "id": "PNG-08",
+            "modality": "png_ocr",
+            "extractor_method": "local-tesseract-ocr",
+            "raw_bytes": 50388,
+            "raw_bytes_sent_to_llm": 0,
+            "decrypt_ms": 5.118,
+            "ocr_and_scrub_ms": 274.52,
+            "total_on_server_ms": 279.64,
+            "burned_in_pii_redacted": "7/7",
+            "pii_leaks": [],
+            "clinical_values_recovered": "5/5",
+            "clinical_missed": []
+        },
+        {
+            "id": "PDF-TXT-01",
+            "modality": "pdf_text",
+            "extractor_method": "local-pdftotext",
+            "raw_bytes": 1072,
+            "raw_bytes_sent_to_llm": 0,
+            "decrypt_ms": 4.067,
+            "ocr_and_scrub_ms": 36.72,
+            "total_on_server_ms": 40.79,
+            "burned_in_pii_redacted": "6/6",
+            "pii_leaks": [],
+            "clinical_values_recovered": "5/5",
+            "clinical_missed": []
+        },
+        {
+            "id": "PDF-TXT-02",
+            "modality": "pdf_text",
+            "extractor_method": "local-pdftotext",
+            "raw_bytes": 994,
+            "raw_bytes_sent_to_llm": 0,
+            "decrypt_ms": 6.995,
+            "ocr_and_scrub_ms": 21.78,
+            "total_on_server_ms": 28.77,
+            "burned_in_pii_redacted": "7/7",
+            "pii_leaks": [],
+            "clinical_values_recovered": "5/5",
+            "clinical_missed": []
+        },
+        {
+            "id": "PDF-SCAN-01",
+            "modality": "pdf_scanned_ocr",
+            "extractor_method": "local-pdftoppm-tesseract",
+            "raw_bytes": 113786,
+            "raw_bytes_sent_to_llm": 0,
+            "decrypt_ms": 10.003,
+            "ocr_and_scrub_ms": 902.17,
+            "total_on_server_ms": 912.17,
+            "burned_in_pii_redacted": "6/6",
+            "pii_leaks": [],
+            "clinical_values_recovered": "4/4",
+            "clinical_missed": []
+        },
+        {
+            "id": "PDF-SCAN-02",
+            "modality": "pdf_scanned_ocr",
+            "extractor_method": "local-pdftoppm-tesseract",
+            "raw_bytes": 114244,
+            "raw_bytes_sent_to_llm": 0,
+            "decrypt_ms": 3.228,
+            "ocr_and_scrub_ms": 715.62,
+            "total_on_server_ms": 718.85,
+            "burned_in_pii_redacted": "8/8",
+            "pii_leaks": [],
+            "clinical_values_recovered": "5/5",
+            "clinical_missed": []
+        },
+        {
+            "id": "DEG-PNG-01",
+            "modality": "png_degraded_ocr",
+            "extractor_method": "local-tesseract-ocr",
+            "raw_bytes": 184094,
+            "raw_bytes_sent_to_llm": 0,
+            "decrypt_ms": 3.461,
+            "ocr_and_scrub_ms": 313.15,
+            "total_on_server_ms": 316.61,
+            "burned_in_pii_redacted": "7/7",
+            "pii_leaks": [],
+            "clinical_values_recovered": "5/5",
+            "clinical_missed": []
+        },
+        {
+            "id": "DEG-PNG-02",
+            "modality": "png_degraded_ocr",
+            "extractor_method": "local-tesseract-ocr",
+            "raw_bytes": 171793,
+            "raw_bytes_sent_to_llm": 0,
+            "decrypt_ms": 3.646,
+            "ocr_and_scrub_ms": 276.38,
+            "total_on_server_ms": 280.03,
+            "burned_in_pii_redacted": "6/6",
+            "pii_leaks": [],
+            "clinical_values_recovered": "5/5",
+            "clinical_missed": []
+        },
+        {
+            "id": "DEG-PNG-03",
+            "modality": "png_degraded_ocr",
+            "extractor_method": "local-tesseract-ocr",
+            "raw_bytes": 177650,
+            "raw_bytes_sent_to_llm": 0,
+            "decrypt_ms": 3.163,
+            "ocr_and_scrub_ms": 266.33,
+            "total_on_server_ms": 269.49,
+            "burned_in_pii_redacted": "7/7",
+            "pii_leaks": [],
+            "clinical_values_recovered": "4/4",
+            "clinical_missed": []
+        },
+        {
+            "id": "DEG-PNG-04",
+            "modality": "png_degraded_ocr",
+            "extractor_method": "local-tesseract-ocr",
+            "raw_bytes": 182510,
+            "raw_bytes_sent_to_llm": 0,
+            "decrypt_ms": 3.732,
+            "ocr_and_scrub_ms": 280.05,
+            "total_on_server_ms": 283.78,
+            "burned_in_pii_redacted": "7/7",
+            "pii_leaks": [],
+            "clinical_values_recovered": "4/4",
+            "clinical_missed": []
+        },
+        {
+            "id": "DEG-PDF-01",
+            "modality": "pdf_degraded_ocr",
+            "extractor_method": "local-pdftoppm-tesseract",
+            "raw_bytes": 62276,
+            "raw_bytes_sent_to_llm": 0,
+            "decrypt_ms": 3.692,
+            "ocr_and_scrub_ms": 787.87,
+            "total_on_server_ms": 791.56,
+            "burned_in_pii_redacted": "7/7",
+            "pii_leaks": [],
+            "clinical_values_recovered": "4/4",
+            "clinical_missed": []
+        },
+        {
+            "id": "DEG-PDF-02",
+            "modality": "pdf_degraded_ocr",
+            "extractor_method": "local-pdftoppm-tesseract",
+            "raw_bytes": 60761,
+            "raw_bytes_sent_to_llm": 0,
+            "decrypt_ms": 2.712,
+            "ocr_and_scrub_ms": 814.62,
+            "total_on_server_ms": 817.34,
+            "burned_in_pii_redacted": "6/6",
+            "pii_leaks": [],
+            "clinical_values_recovered": "5/5",
+            "clinical_missed": []
+        }
+    ]
+}

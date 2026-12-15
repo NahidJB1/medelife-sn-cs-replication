@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="js/safe-render.js?v=20261118d"></script>
+    <meta name="app-root" content="./">
+    <script src="js/api-client.js"></script>
+    <script src="js/dashboard-support.js?v=20261010"></script>
+    <link rel="stylesheet" href="css/dashboard-support.css?v=20261010">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy &amp; Clinic | MEDeLIFE</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/patient-dashboard.css?v=20261117b">
+    <link rel="stylesheet" href="css/find-pharmacies.css?v=20261118c">
+    <script>
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.addEventListener('DOMContentLoaded', () => document.body.classList.add('dark-mode'));
+        }
+    </script>
+    <link rel="stylesheet" href="css/dark-mode.css?v=20261117b">
+    <link rel="stylesheet" href="css/site-foundation.css?v=20261118a">
+</head>
+<body>
+    <a class="site-skip-link" href="#main-content">Skip to content</a>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand" id="sidebarBrand" onclick="goDashboard()">
+            <svg class="brand-mark" width="30" height="30" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M 13 7 A 4 4 0 0 1 17 3 H 22 A 4 4 0 0 1 26 7 V 8.2 C 26 11.3 23.9 13.6 21.1 13.6 A 6.5 6.5 0 1 0 26.4 18.9 Q 26.7 18.5 27.6 18.5 H 33.2 A 3.8 3.8 0 0 1 37 22.3 V 23.2 A 3.8 3.8 0 0 1 33.2 27 H 27 V 33 A 4 4 0 0 1 23 37 H 17 A 4 4 0 0 1 13 33 V 27 H 7 A 4 4 0 0 1 3 23 V 17 A 4 4 0 0 1 7 13 H 13 V 7 Z" fill="#c43b35" />
+                <circle cx="20" cy="20" r="3.1" fill="#258354" />
+                <path d="M 20 20 L 27.5 12.5" fill="none" stroke="#258354" stroke-width="3" stroke-linecap="round" />
+                <path d="M 25.5 10.2 C 25.5 6.5 28.5 3.5 32.2 3.5 H 35.5 A 1.5 1.5 0 0 1 37 5 V 8.3 C 37 12 34 15 30.3 15 H 27 A 1.5 1.5 0 0 1 25.5 13.5 Z" fill="#258354" />
+            </svg>
+            <span class="brand-wordmark"><span class="brand-med">MED</span><span class="brand-e">e</span><span class="brand-life">LIFE</span></span>
+        </div>
+
+        <div class="nav-items">
+            <div class="nav-item" onclick="goDashboard()">
+                <i class="fas fa-home"></i> Home
+            </div>
+            <div class="nav-item active" onclick="window.location.href='patient-pharmacy'">
+                <i class="fas fa-clinic-medical"></i> Pharmacy &amp; Clinic
+            </div>
+            <div class="nav-item" onclick="window.location.href='find-doctors'">
+                <i class="fas fa-user-md"></i> Find Doctors
+            </div>
+            <div class="nav-item" onclick="window.location.href='my-schedule'">
+                <i class="fas fa-calendar-alt"></i> My Schedule
+            </div>
+            <div class="nav-item" onclick="window.location.href='patient-reports'">
+                <i class="fas fa-file-medical"></i> My Reports
+            </div>
+            <div class="nav-item" onclick="window.location.href='community'">
+                <i class="fas fa-users"></i> Community
+            </div>
+        </div>
+
+        <div class="user-mini-profile" id="miniProfileCard" onclick="window.location.href='profile'" style="cursor: pointer;">
+            <img id="sideAvatar" src="avatar-placeholder.svg" alt="Profile avatar" class="mini-avatar">
+            <div>
+                <h4 id="sideName" style="font-size: 0.9rem;">User</h4>
+                <p id="sideRole" style="font-size: 0.75rem; color: var(--gray);">Patient Account</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="main-content" tabindex="-1">
+        <header class="page-header-row">
+            <div class="page-header-left">
+                <button type="button" class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
+                <div class="welcome-text">
+                    <h1>Pharmacy &amp; Clinic</h1>
+                    <p>Find nearby pharmacies &amp; clinics, book verified clinics, or generate your Rx Bar Code.</p>
+                </div>
+            </div>
+            <div class="page-header-actions">
+                <a href="patient-dashboard" class="btn-back" id="pharmacyBackBtn"><i class="fas fa-arrow-left"></i> Back</a>
+                <a href="patient-reports?tab=pharmacy" class="btn-secondary-outline" id="manageRxSharesHeaderBtn" style="display:none;">
+                    <i class="fas fa-shield-alt"></i> Manage Shares
+                </a>
+            </div>
+        </header>
+
+        <div class="pharm-segmented-tabs" role="tablist" aria-label="Pharmacy tools">
+            <button type="button" class="pharm-seg-tab active" id="pharmHubTabBtnNearby" role="tab" aria-selected="true" onclick="switchPatientPharmacyHubTab('nearby', event)">
+                <i class="fas fa-clinic-medical"></i> Pharmacy &amp; Clinic
+            </button>
+            <button type="button" class="pharm-seg-tab" id="pharmHubTabBtnBarcode" role="tab" aria-selected="false" onclick="switchPatientPharmacyHubTab('barcode', event)">
+                <i class="fas fa-barcode"></i> Bar Code
+            </button>
+        </div>
+
+        <section id="pharmHubPanelNearby" class="pharmacy-hub-section" aria-labelledby="pharmHubTabBtnNearby">
+            <div class="patient-pharmacy-panel">
+                <div class="patient-pharmacy-section-head">
+                    <div>
+                        <h2><i class="fas fa-location-dot" style="color:var(--primary);"></i> Nearby Pharmacies &amp; Clinics</h2>
+                        <p class="patient-pharmacy-section-sub">Search by neighborhood, landmark, or browser GPS to see closest verified providers.</p>
+                    </div>
+                    <a href="find-doctors" class="btn-secondary-outline"><i class="fas fa-user-md"></i> Find Doctors</a>
+                </div>
+
+                <div class="nearby-controls-card">
+                    <div class="nearby-search-row">
+                        <input type="text" id="nearbyLocationInput" placeholder="Enter area, city, or landmark..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchNearbyLocation();}">
+                        <button type="button" class="btn-secondary-outline" id="btnUseBrowserGps" onclick="usePatientBrowserGps()"><i class="fas fa-crosshairs"></i> Use My GPS</button>
+                        <button type="button" class="search-btn-modern" id="btnSearchNearby" style="margin-right:0;" onclick="searchNearbyLocation()">Search</button>
+                    </div>
+                    <div class="nearby-filter-row">
+                        <div class="nearby-type-pills" role="group" aria-label="Provider type filter">
+                            <button type="button" class="nearby-type-pill active" data-nearby-type="all" onclick="setNearbyProviderType('all')">All</button>
+                            <button type="button" class="nearby-type-pill" data-nearby-type="pharmacy" onclick="setNearbyProviderType('pharmacy')">Pharmacies</button>
+                            <button type="button" class="nearby-type-pill" data-nearby-type="clinic" onclick="setNearbyProviderType('clinic')">Clinics</button>
+                        </div>
+                        <div id="nearbyReferenceBanner" class="nearby-ref-banner"></div>
+                    </div>
+                </div>
+
+                <div id="nearbyProvidersResults" style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+                    <div class="pharm-empty-state">Finding nearby pharmacies and clinics...</div>
+                </div>
+            </div>
+
+            <div class="patient-pharmacy-panel">
+                <div class="patient-pharmacy-section-head">
+                    <div>
+                        <h2><i class="fas fa-store-alt" style="color:var(--primary);"></i> Verified Pharmacy Directory</h2>
+                        <p class="patient-pharmacy-section-sub">Explore opening hours, services, locations, and authorize direct Rx sharing.</p>
+                    </div>
+                </div>
+
+                <div class="search-sort-container">
+                    <div class="search-wrapper">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="pharmacySearch" placeholder="Search pharmacy name, city, address, or services..." oninput="debouncePharmacySearch()">
+                    </div>
+                    <div class="sort-wrapper">
+                        <select id="pharmacySort" class="modern-select" onchange="loadPharmacies(true)" aria-label="Sort pharmacies">
+                            <option value="featured">Verified First</option>
+                            <option value="name_asc">Name (A-Z)</option>
+                            <option value="oldest">Longest Established</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pharmacy-filter-pills" id="pharmacyFilterPills">
+                    <button type="button" class="pharm-chip active" data-filter="all" onclick="setPharmacyFilter(this, 'all')">All Pharmacies</button>
+                    <button type="button" class="pharm-chip" data-filter="24_7" onclick="setPharmacyFilter(this, '24_7')">24/7 Open</button>
+                    <button type="button" class="pharm-chip" data-filter="Home Delivery" onclick="setPharmacyFilter(this, 'Home Delivery')">Home Delivery</button>
+                    <button type="button" class="pharm-chip" data-filter="Compounding" onclick="setPharmacyFilter(this, 'Compounding')">Compounding</button>
+                    <button type="button" class="pharm-chip" data-filter="Vaccination" onclick="setPharmacyFilter(this, 'Vaccination')">Vaccination</button>
+                    <button type="button" class="pharm-chip" data-filter="Screening" onclick="setPharmacyFilter(this, 'Screening')">Health Screening</button>
+                </div>
+
+                <div id="pharmaciesGrid" class="pharmacies-grid">
+                    <div class="pharm-empty-state">Loading verified pharmacies...</div>
+                </div>
+
+                <div class="pharm-pagination" id="pharmacyLoadMoreWrap" style="display:none;">
+                    <button type="button" class="btn-load-more-pharm" onclick="loadPharmacies(false)">Load More Pharmacies</button>
+                </div>
+            </div>
+
+            <div class="patient-pharmacy-panel" id="clinicsDirectorySection">
+                <div class="patient-pharmacy-section-head">
+                    <div>
+                        <h2><i class="fas fa-hospital" style="color:var(--primary);"></i> Clinics</h2>
+                        <p class="patient-pharmacy-section-sub">Browse verified clinics and request clinic appointments directly.</p>
+                    </div>
+                </div>
+
+                <div class="search-sort-container">
+                    <div class="search-wrapper">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="clinicDirectorySearch" placeholder="Search clinic name, city, address, or services..." oninput="debounceClinicSearch()">
+                    </div>
+                </div>
+
+                <div id="clinicsDirectoryGrid" class="pharmacies-grid">
+                    <div class="pharm-empty-state">Loading verified clinics...</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pharmHubPanelBarcode" class="pharmacy-hub-section" style="display:none;" aria-labelledby="pharmHubTabBtnBarcode">
+            <div class="patient-pharmacy-panel" style="display:flex; flex-direction:column; gap:14px;">
+                <div class="rx-barcode-scope-note">
+                    <i class="fas fa-shield-alt"></i>
+                    Scanning this barcode lets a verified pharmacy view <strong>only prescriptions issued by doctors</strong>. Medical Reports, Lab Results, and your personal uploads remain private.
+                </div>
+
+                <div id="rxBarcodeGuestGate" class="rx-barcode-guest-card" style="display:none;">
+                    <i class="fas fa-lock" style="font-size:1.8rem; color:var(--gray);"></i>
+                    <p style="margin:0; color:var(--dark); font-weight:600;">Sign in with a patient account to generate your Rx Bar Code.</p>
+                    <p style="margin:0; font-size:0.86rem; color:var(--gray);">Browse verified pharmacies freely, or log in to share prescriptions securely.</p>
+                    <a href="login" class="btn-save" style="width:auto; padding:10px 22px; text-decoration:none;">Log In</a>
+                </div>
+
+                <div id="rxBarcodeContent" style="display:flex; flex-direction:column; gap:14px;">
+                    <div id="patientRxBarcodePaper" class="rx-barcode-paper">
+                        <canvas id="patientRxBarcodeCanvas" class="rx-barcode-canvas" width="380" height="130"></canvas>
+                        <div id="patientRxCodeText" class="rx-barcode-code-pill">Loading...</div>
+                        <div id="patientRxBarcodeMeta" class="rx-barcode-meta">Preparing your Rx bar code...</div>
+                    </div>
+
+                    <div class="rx-barcode-actions">
+                        <button type="button" class="btn-secondary-outline" onclick="downloadPatientRxBarcode()"><i class="fas fa-download"></i> Download PNG</button>
+                        <button type="button" class="btn-secondary-outline" id="btnTogglePatientBarcodeMode" onclick="togglePatientRxBarcodeMode()"><i class="fas fa-qrcode"></i> Show QR</button>
+                        <button type="button" class="btn-secondary-outline" onclick="loadPatientRxBarcode(true)"><i class="fas fa-sync-alt"></i> New Bar Code</button>
+                        <button type="button" class="btn-pharm-auth" onclick="revokePatientRxBarcode()"><i class="fas fa-ban"></i> Revoke</button>
+                    </div>
+
+                    <div class="nearby-directory-footer">
+                        <button type="button" class="btn-secondary-outline" onclick="switchPatientPharmacyHubTab('nearby')"><i class="fas fa-clinic-medical"></i> Authorize a Pharmacy</button>
+                        <a href="patient-reports?tab=pharmacy" style="color:var(--primary); font-weight:600; text-decoration:none;"><i class="fas fa-shield-alt"></i> Manage Pharmacy Shares</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="pharmacyDetailModal">
+        <div class="dashboard-modal pharm-detail-modal">
+            <span class="close-modal" onclick="closePharmacyModal()" role="button" tabindex="0" aria-label="Close modal">&times;</span>
+            <div id="pharmacyModalContent"></div>
+        </div>
+    </div>
+
+    <div id="toast-box"><i class="fas fa-info-circle"></i> <span id="toast-msg">Notification</span></div>
+
+    <script src="js/vendor/qrcode.js?v=20261116"></script>
+    <script src="js/vendor/code128.js?v=20261116"></script>
+    <script src="js/patient-pharmacy.js?v=20261118d"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+section,mode_tag,name,status_or_c,trials,mean_ms,std_ms,p50_ms,p95_ms,p99_ms,throughput_rps_mean,throughput_rps_sd,error_rate_pct
+access_control_mode,M1,"Patient Self Read (5 v3/v3b records + audit)",HTTP_200,100,59.001,23.46,53.563,116.197,145.165,,,0
+access_control_mode,M1,"Cross-Patient Unlinked Clinical Read Deny",HTTP_403,60,34.771,12.767,28.801,62.624,67.828,,,0
+access_control_mode,M2,"Doctor Consented Read (30-day rolling visit)",HTTP_200,100,81.034,28.564,79.099,130.536,151.312,,,0
+access_control_mode,M2,"Doctor Read Preserved During Pending Follow-Up",HTTP_200,30,80.975,23.629,78.883,121.527,131.672,,,0
+access_control_mode,M2,"Doctor Unconsented Deny (No / Expired Visit)",HTTP_403,100,62.178,25.638,53.673,111.195,115.936,,,0
+access_control_mode,M3,"Privacy PIN 4-Digit Weak Format Reject",HTTP_422,30,67.922,18.545,62.242,99.526,127.837,,,0
+access_control_mode,M3,"Privacy PIN 6-Digit 1-Hr Bcrypt Unlock",HTTP_200,30,440.611,41.45,447.251,497.99,553.728,,,0
+access_control_mode,M3,"Privacy PIN 1-Hr TTL Expiry Clinical Deny",HTTP_403,30,91.289,35.112,86.93,161.643,197.8,,,0
+access_control_mode,M3,"Privacy PIN Post-Expiry Static Re-Entry Deny",HTTP_403,30,111.656,32.34,105.717,157.393,200.401,,,0
+access_control_mode,M3,"Privacy PIN Post-Revocation Clinical Deny",HTTP_403,30,58.197,10.545,60.895,73.873,78.484,,,0
+access_control_mode,M3,"Privacy PIN Per-Patient Rate-Limit Throttle",HTTP_429,30,64.13,23.911,58.225,103.121,148.42,,,0
+access_control_mode,M4-L1,"Layer 1 Vital-Card Essentials + Opaque ER Token",HTTP_200,60,90.028,25.59,82.598,135.75,180.581,,,0
+access_control_mode,M4-L1,"Layer 1 Vital-Card Epoch Revocation Deny",HTTP_422,30,41.14,10.676,38.351,59.105,60.859,,,0
+access_control_mode,M4,"Caregiver Emergency Request (via Opaque Token)",HTTP_200,30,108.105,28.755,99.465,158.566,180.327,,,0
+access_control_mode,M4,"Caregiver Pre-Approval Record Isolation Deny",HTTP_403,30,69.826,22.549,64.64,113.39,119.445,,,0
+access_control_mode,M4,"Caregiver Emergency Approval (4-hr TTL)",HTTP_200,30,102.02,24.093,104.755,138.695,155.892,,,0
+access_control_mode,M4,"Caregiver Post-Approval Unlocked Clinical Read",HTTP_200,30,83.611,23.157,76.043,125.136,140.634,,,0
+access_control_mode,M4,"Caregiver 4-Hr Emergency TTL Expiry Deny",HTTP_403,30,70.456,22.756,65.345,112.968,117.133,,,0
+access_control_mode,M4,"Caregiver Removal Cascade Grant Revocation Deny",HTTP_403,30,66.555,24.347,59.359,115.105,123.845,,,0
+access_control_mode,Veto,"Blocked Doctor Hard Veto (Overrides 4-hr Grant)",HTTP_403,60,57.806,17.416,55.782,86.85,98.357,,,0
+access_control_mode,Gate,"Unverified Doctor Clinical Read Deny",HTTP_403,100,39.114,15.96,36.183,65.855,79.366,,,0
+access_control_mode,Gate,"Unverified Doctor Caregiver Emergency Deny",HTTP_403,60,43.492,12.803,40.234,62.997,88.758,,,0
+access_control_mode,M5,"Family Single-Use QR Nonce Replay Deny",HTTP_422,30,56.231,15.813,52.997,84.317,89.23,,,0
+access_control_mode,M5,"Family Delegated Read (perm_history=1)",HTTP_200,100,86.054,36.244,76.207,147.692,176.376,,,0
+access_control_mode,M5,"Family Scope Deny: perm_appointment=0",HTTP_403,30,32.095,10.563,29.057,40.12,67.71,,,0
+access_control_mode,M5,"Family Scope Deny: perm_view_log=0",HTTP_403,30,39.421,12.988,36.268,50.622,87.371,,,0
+access_control_mode,M5,"Family Scope Deny: perm_angel_protocol=0",HTTP_403,30,38.043,12.456,35.334,61.501,77.688,,,0
+access_control_mode,M5,"Family Scope Deny: perm_upload_report=0",HTTP_403,30,60.195,17.564,57.194,91.794,109.573,,,0
+access_control_mode,M5,"Family Scope Deny: perm_history=0 Clinical Read",HTTP_403,100,51.225,21.998,46.221,90.313,108.32,,,0
+access_control_mode,M5,"Family Scope Deny: perm_history=0 AI Summary",HTTP_403,30,65.356,44.676,47.841,97.549,224.561,,,0
+access_control_mode,QR,"Walk-In QR Scoped Epoch Rotation Deny",HTTP_422,30,58.355,18.584,54.4,87.065,121.037,,,0
+access_control_mode,M6,"Pharmacy Scoped Rx Barcode Resolve (60-bit)",HTTP_200,60,101.294,27.312,93.825,152.838,200.005,,,0
+access_control_mode,M6,"Patient Self-Upload Pharmacy Rx Share Reject",HTTP_404,30,51.037,12.677,49.107,72.47,91.606,,,0
+access_control_mode,M6,"Pharmacy Single-Dispense Fulfillment",HTTP_200,30,114.731,23.735,110.616,154.703,186.859,,,0
+access_control_mode,M6,"Pharmacy Post-Dispense Replay Deny",HTTP_404,30,79.327,26.655,70.833,120.668,137.821,,,0
+access_control_mode,M6,"Pharmacy Concurrent Double-Dispense Race (1x200/1x409)",HTTP_200+409,20,105.154,17.787,105.995,129.699,149.021,,,0
+access_control_mode,M6,"Pharmacy Out-of-Scope Lab Attachment Deny",HTTP_403,100,29.562,15.28,25.893,47.951,84.174,,,0
+access_control_mode,Sess,"CSRF Forgery Deny (Missing Token)",HTTP_403,100,43.304,15.271,43.631,67.965,87.804,,,0
+access_control_mode,AI-Scope,"AI Summary Self Forged Doctor-Scope Reject",HTTP_200,30,110.527,32.316,106.415,143.426,223.466,,,0
+access_control_mode,AI-Scope,"AI Summary Family Forged Doctor-Scope Reject",HTTP_200,30,109.739,23.059,104.887,148.458,176.113,,,0
+access_control_mode,M3,"Privacy PIN 10-Failure Lockout (HTTP 423)",HTTP_423,15,94.882,33.167,84.951,146.248,183.723,,,0
+access_control_mode,Auth,"Auth Login Dual Rate-Limit Throttle (429)",HTTP_429,15,59.073,21.005,55.207,91.637,94.389,,,0
+access_control_mode,Input,"Upload Magic-Byte Spoof Validation Reject",HTTP_422,30,81.3,21.705,81.9,115.257,126.752,,,0
+access_control_mode,Input,"Parameterized SQLi Filter Query Isolation",HTTP_200,30,117.563,37.094,107.255,176.962,179.829,,,0
+access_control_mode,Astore,"DB-Write Tamper: Unsigned verified_mac Escalation Deny",HTTP_403,30,66.585,18.083,65.519,85.144,116.386,,,0
+access_control_mode,Astore,"DB-Write Tamper: Stale blocked_doctors_mac Fail-Closed",HTTP_403,30,66.452,20.585,64.099,100.963,113.677,,,0
+access_control_mode,Astore,"DB-Write Tamper: Unsigned Emergency Grant Deny",HTTP_403,30,59.676,10.822,56.411,78.05,86.135,,,0
+access_control_mode,Astore,"DB-Write Tamper: Reset Dispensed Rx Share Reject",HTTP_404,30,76.695,15.774,72.284,107.098,114.001,,,0
+access_control_mode,Astore,"DB-Write Tamper: Unsigned password_mac Hash Replace Deny",HTTP_401,30,400.942,66.819,386.353,494.182,600.404,,,0
+access_control_mode,Astore,"DB-Write Tamper: Report row_version Rollback Reject",HTTP_500,30,87.352,22.572,86.025,127.433,131.64,,,0
+concurrent_load,LOAD,"Consented Encrypted PHI Read",c=10,986,138.64,1.67,133.49,193.08,229.81,71.28,0.87,0
+concurrent_load,LOAD,"Consented Encrypted PHI Read",c=25,1061,328.7,16.1,321.77,369.2,505.16,73.64,3.7,0
+concurrent_load,LOAD,"Consented Encrypted PHI Read",c=50,1117,645.1,19.1,643.26,769.48,969.92,72.78,2.14,0
+concurrent_load,LOAD,"Consented Encrypted PHI Read",c=100,1190,1295.98,15.24,1291.61,1720.42,1970.36,67.98,0.47,0
+concurrent_load,LOAD,"Un-Audited Consented Encrypted PHI Read",c=10,2382,57.04,2.69,56.02,69.58,98.56,174.72,8.49,0
+concurrent_load,LOAD,"Un-Audited Consented Encrypted PHI Read",c=25,2511,135.53,2.06,131.76,201.39,238.8,183.03,2.85,0
+concurrent_load,LOAD,"Un-Audited Consented Encrypted PHI Read",c=50,2203,312.64,7.47,314.17,451.97,534.22,157.91,3.79,0
+concurrent_load,LOAD,"Un-Audited Consented Encrypted PHI Read",c=100,2190,646.66,20,635.31,964.89,1156.47,131.52,36.74,0
+concurrent_load,LOAD,"CSRF Session Bootstrap",c=10,9622,14.06,0.79,13.78,18.23,22.08,711.18,39.05,0
+concurrent_load,LOAD,"CSRF Session Bootstrap",c=25,17812,18.97,0.62,18.29,26.38,33.48,1315.93,43.57,0
+concurrent_load,LOAD,"CSRF Session Bootstrap",c=50,22172,30.5,1.18,29.18,42.47,54.03,1636.04,64.78,0
+concurrent_load,LOAD,"CSRF Session Bootstrap",c=100,23362,63.25,0.72,46.47,62.52,126.33,905.04,64.53,0

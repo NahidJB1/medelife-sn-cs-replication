@@ -1,0 +1,630 @@
+.find-pharm-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 1.5rem;
+}
+
+.find-pharm-header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.search-sort-container {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.search-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 240px;
+}
+
+.search-wrapper .search-icon {
+    position: absolute;
+    left: 15px !important;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.search-wrapper input {
+    width: 100%;
+    padding: 11px 16px 11px 42px !important;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: var(--white);
+    color: var(--dark);
+    font-family: inherit;
+    font-size: 0.92rem;
+    outline: none;
+}
+
+.search-wrapper input:focus {
+    border-color: var(--primary);
+}
+
+.sort-wrapper .modern-select {
+    min-width: 190px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: var(--white);
+    color: var(--dark);
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.pharmacy-filter-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.pharm-chip {
+    border: 1px solid var(--border-color);
+    background: var(--white);
+    color: var(--gray);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.pharm-chip:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.pharm-chip.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+.pharmacies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(335px, 100%), 1fr));
+    gap: 18px;
+}
+
+.pharm-card {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.pharm-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.pharm-card-top {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.pharm-avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+    flex-shrink: 0;
+    background: var(--light);
+}
+
+.clinic-emblem-avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: var(--primary);
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.pharm-title-wrap {
+    min-width: 0;
+    flex: 1;
+}
+
+.pharm-title-wrap h3 {
+    font-size: 1.02rem;
+    line-height: 1.38;
+    display: block;
+    margin: 0;
+    word-break: break-word;
+}
+
+.pharm-meta-sub {
+    font-size: 0.82rem;
+    color: var(--gray);
+    margin-top: 3px;
+}
+
+.pharm-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--dark);
+}
+
+.pharm-info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.pharm-info-row i {
+    color: var(--primary);
+    width: 16px;
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.pharm-services-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pharm-service-pill {
+    font-size: 0.76rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--body-bg);
+    border: 1px solid var(--border-color);
+    color: var(--dark);
+}
+
+.pharm-card-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.btn-pharm-view {
+    flex: 1;
+    height: 38px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.btn-pharm-view:hover {
+    filter: brightness(0.95);
+}
+
+.pharm-empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 48px 20px;
+    border: 1px dashed var(--border-color);
+    border-radius: 16px;
+    color: var(--gray);
+    background: var(--white);
+}
+
+.pharm-pagination {
+    text-align: center;
+    margin-top: 24px;
+}
+
+.btn-load-more-pharm {
+    padding: 10px 22px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--white);
+    color: var(--dark);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pharm-detail-modal {
+    max-width: 680px !important;
+    width: 92% !important;
+}
+
+.pharm-detail-hero {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 16px;
+}
+
+.pharm-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.pharm-detail-box {
+    background: var(--body-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.pharm-detail-box small {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--gray);
+    margin-bottom: 4px;
+}
+
+.pharm-social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.pharm-social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--white);
+    color: var(--dark);
+    font-size: 0.82rem;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.pharm-social-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+body.dark-mode .pharm-card,
+body.dark-mode .pharm-empty-state,
+body.dark-mode .btn-load-more-pharm,
+body.dark-mode .pharm-chip,
+body.dark-mode .search-wrapper input,
+body.dark-mode .sort-wrapper .modern-select,
+body.dark-mode .pharm-social-btn {
+    background: var(--light) !important;
+    color: var(--dark) !important;
+    border-color: var(--border-color) !important;
+}
+
+body.dark-mode .pharm-chip.active {
+    background: var(--primary) !important;
+    border-color: var(--primary) !important;
+    color: #fff !important;
+}
+
+body.dark-mode .pharm-detail-box,
+body.dark-mode .pharm-service-pill {
+    background: var(--body-bg) !important;
+    color: var(--dark) !important;
+    border-color: var(--border-color) !important;
+}
+
+.pharmacy-hub-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.patient-pharmacy-panel {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 6px 22px rgba(15, 23, 42, 0.04);
+}
+
+.patient-pharmacy-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.patient-pharmacy-section-head h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.patient-pharmacy-section-sub {
+    margin: 4px 0 0;
+    font-size: 0.86rem;
+    color: var(--gray);
+}
+
+.btn-pharm-auth {
+    height: 38px;
+    padding: 0 13px;
+    border-radius: 9px;
+    border: 1px solid var(--primary);
+    background: #FEF2F2;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.btn-pharm-auth:hover:not(:disabled) {
+    background: var(--primary);
+    color: #fff;
+}
+
+.btn-pharm-auth:disabled {
+    opacity: 0.72;
+    cursor: default;
+}
+
+.rx-barcode-guest-card {
+    background: var(--light);
+    border: 1px dashed var(--border-color);
+    border-radius: 14px;
+    padding: 28px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+body.dark-mode .patient-pharmacy-panel,
+body.dark-mode .nearby-provider-card,
+body.dark-mode .nearby-controls-card,
+body.dark-mode .rx-barcode-guest-card {
+    background: var(--light) !important;
+    border-color: var(--border-color) !important;
+    color: var(--dark) !important;
+}
+
+body.dark-mode .nearby-type-pill,
+body.dark-mode .nearby-search-row input {
+    background: var(--body-bg) !important;
+    border-color: var(--border-color) !important;
+    color: var(--dark) !important;
+}
+
+body.dark-mode .nearby-type-pill.active {
+    background: var(--primary) !important;
+    border-color: var(--primary) !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .btn-pharm-auth {
+    background: rgba(239, 68, 68, 0.14) !important;
+    color: #FCA5A5 !important;
+    border-color: rgba(239, 68, 68, 0.45) !important;
+}
+
+.pharm-segmented-tabs {
+    display: inline-grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 5px;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.pharm-seg-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: var(--gray);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.18s ease;
+}
+
+.pharm-seg-tab.active {
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.24);
+}
+
+body.dark-mode .pharm-segmented-tabs {
+    background: var(--light) !important;
+    border-color: var(--border-color) !important;
+}
+
+body.dark-mode .pharm-seg-tab {
+    color: var(--gray) !important;
+}
+
+body.dark-mode .pharm-seg-tab.active {
+    background: var(--primary) !important;
+    color: #ffffff !important;
+}
+
+@media (max-width: 768px) {
+    body .main-content {
+        padding: 16px 14px 36px;
+    }
+    .page-header-row {
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+    .page-header-left .welcome-text h1 {
+        font-size: 1.45rem;
+    }
+    .page-header-left .welcome-text p {
+        font-size: 0.82rem;
+    }
+    .pharm-segmented-tabs {
+        display: grid;
+        width: 100%;
+        margin-bottom: 14px;
+    }
+    .pharm-seg-tab {
+        padding: 10px 12px;
+        font-size: 0.84rem;
+    }
+    .pharmacy-hub-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.patient-pharmacy-panel {
+        padding: 15px 13px;
+        border-radius: 15px;
+    }
+    .patient-pharmacy-section-head {
+        margin-bottom: 12px;
+        gap: 10px;
+    }
+    .patient-pharmacy-section-head h2 {
+        font-size: 1.04rem;
+    }
+    .patient-pharmacy-section-head .btn-secondary-outline {
+        width: 100%;
+        justify-content: center;
+    }
+    .nearby-search-row {
+        gap: 8px;
+    }
+    .nearby-search-row input {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+    #btnUseBrowserGps,
+    #btnSearchNearby {
+        flex: 1 1 0;
+        justify-content: center;
+        height: 40px;
+        padding: 0 12px;
+    }
+    .nearby-ref-banner {
+        flex-wrap: nowrap;
+        align-items: flex-start;
+        line-height: 1.4;
+    }
+    .nearby-ref-banner i {
+        margin-top: 3px;
+        flex-shrink: 0;
+    }
+    .nearby-provider-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 14px;
+    }
+    .nearby-provider-actions {
+        width: 100%;
+        padding-top: 10px;
+        border-top: 1px solid var(--border-color);
+    }
+    .nearby-provider-actions > * {
+        flex: 1 1 0;
+        justify-content: center;
+        text-align: center;
+    }
+    .search-sort-container {
+        gap: 10px;
+    }
+    .search-wrapper,
+    .sort-wrapper,
+    .sort-wrapper .modern-select {
+        width: 100%;
+        min-width: 0;
+    }
+    .pharmacy-filter-pills {
+        gap: 6px;
+        margin-bottom: 16px;
+    }
+    .pharm-chip {
+        padding: 6px 11px;
+        font-size: 0.8rem;
+    }
+    .pharm-card {
+        padding: 15px;
+        gap: 12px;
+    }
+    .rx-barcode-paper {
+        padding: 16px 12px;
+    }
+    .rx-barcode-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+    }
+    .rx-barcode-actions > button {
+        width: 100%;
+        justify-content: center;
+        padding: 9px 8px;
+        font-size: 0.8rem;
+    }
+    .nearby-directory-footer {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        gap: 10px;
+        padding-top: 12px;
+    }
+    .nearby-directory-footer .btn-secondary-outline {
+        width: 100%;
+        justify-content: center;
+    }
+}

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Keep prescriptions, lab reports, and doctor's notes together in your MEDeLIFE health profile.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="MEDeLIFE | Your health records, together">
+    <meta property="og:description" content="Keep prescriptions, lab reports, and doctor's notes together in your MEDeLIFE health profile.">
+    <meta property="og:image" content="medelife-social.svg">
+    <meta property="og:image:type" content="image/svg+xml">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#f8fafc">
+    <title>MEDeLIFE | Your health records, together</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/landing-page.css?v=2">
+    <link rel="stylesheet" href="css/site-foundation.css?v=20261118a">
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(() => {});
+            });
+        }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <nav class="navbar" aria-label="Main navigation">
+        <a class="logo-container" href="index.html" aria-label="MEDeLIFE home">
+            <svg class="brand-mark" width="30" height="30" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M 13 7 A 4 4 0 0 1 17 3 H 22 A 4 4 0 0 1 26 7 V 8.2 C 26 11.3 23.9 13.6 21.1 13.6 A 6.5 6.5 0 1 0 26.4 18.9 Q 26.7 18.5 27.6 18.5 H 33.2 A 3.8 3.8 0 0 1 37 22.3 V 23.2 A 3.8 3.8 0 0 1 33.2 27 H 27 V 33 A 4 4 0 0 1 23 37 H 17 A 4 4 0 0 1 13 33 V 27 H 7 A 4 4 0 0 1 3 23 V 17 A 4 4 0 0 1 7 13 H 13 V 7 Z" fill="#c43b35"></path>
+                <circle cx="20" cy="20" r="3.1" fill="#258354"></circle>
+                <path d="M 20 20 L 27.5 12.5" fill="none" stroke="#258354" stroke-width="3" stroke-linecap="round"></path>
+                <path d="M 25.5 10.2 C 25.5 6.5 28.5 3.5 32.2 3.5 H 35.5 A 1.5 1.5 0 0 1 37 5 V 8.3 C 37 12 34 15 30.3 15 H 27 A 1.5 1.5 0 0 1 25.5 13.5 Z" fill="#258354"></path>
+            </svg>
+            <span class="brand-wordmark"><span class="brand-med">MED</span><span class="brand-e">e</span><span class="brand-life">LIFE</span></span>
+        </a>
+
+        <button class="menu-toggle" id="mobile-menu" type="button" aria-label="Open menu" aria-controls="primary-navigation" aria-expanded="false">
+            <span></span><span></span>
+        </button>
+
+        <ul class="nav-links" id="primary-navigation">
+            <li style="--menu-index: 0"><a class="title-4 heading-5" href="#main-content" aria-current="page">Home</a></li>
+            <li style="--menu-index: 1"><a class="title-4 heading-5" href="#how-it-works">How it works</a></li>
+            <li style="--menu-index: 2"><a class="title-4 heading-5" href="#benefits">Benefits</a></li>
+            <li style="--menu-index: 3"><a class="title-4 heading-5" href="community" onclick="handleGuestCommunityLogin(event)">Community</a></li>
+        </ul>
+
+        <a class="button button-small button-sm button-xsm nav-action" href="login">Sign in</a>
+    </nav>
+
+    <main id="main-content">
+        <header class="hero">
+            <div class="hero-inner">
+                <div class="hero-content">
+                    <p class="eyebrow body-4"><span class="eyebrow-dot"></span>Your health, in one place</p>
+                    <h1 class="heading-1">Your health records,<br><span class="hero-heading-accent">all in one clear view.</span></h1>
+                    <p class="hero-description body-3">Keep prescriptions, lab reports, and doctor's notes together in a health profile you can return to when you need them.</p>
+                    <div class="hero-actions">
+                        <a class="button button-primary button-md" href="login">Create your health profile</a>
+                        <a class="text-link body-4" href="#how-it-works">See how it works <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                    <p class="hero-note caption-2">Start with the health documents you already have.</p>
+                </div>
+
+                <figure class="record-preview" aria-label="Illustration of a health profile with records, prescriptions, and lab reports">
+                    <div class="preview-topline">
+                        <span class="preview-brand body-4"><svg width="24" height="24" viewBox="0 0 40 40" style="display:block;flex-shrink:0;" aria-hidden="true"><path d="M 13 7 A 4 4 0 0 1 17 3 H 22 A 4 4 0 0 1 26 7 V 8.2 C 26 11.3 23.9 13.6 21.1 13.6 A 6.5 6.5 0 1 0 26.4 18.9 Q 26.7 18.5 27.6 18.5 H 33.2 A 3.8 3.8 0 0 1 37 22.3 V 23.2 A 3.8 3.8 0 0 1 33.2 27 H 27 V 33 A 4 4 0 0 1 23 37 H 17 A 4 4 0 0 1 13 33 V 27 H 7 A 4 4 0 0 1 3 23 V 17 A 4 4 0 0 1 7 13 H 13 V 7 Z" fill="#c43b35"></path><circle cx="20" cy="20" r="3.1" fill="#258354"></circle><path d="M 20 20 L 27.5 12.5" fill="none" stroke="#258354" stroke-width="3" stroke-linecap="round"></path><path d="M 25.5 10.2 C 25.5 6.5 28.5 3.5 32.2 3.5 H 35.5 A 1.5 1.5 0 0 1 37 5 V 8.3 C 37 12 34 15 30.3 15 H 27 A 1.5 1.5 0 0 1 25.5 13.5 Z" fill="#258354"></path></svg> Health profile</span>
+                        <span class="preview-menu" aria-hidden="true">&bull;&bull;&bull;</span>
+                    </div>
+                    <div class="preview-heading">
+                        <span class="preview-kicker caption-3">YOUR RECORDS</span>
+                        <span class="preview-title heading-6">A clearer health history</span>
+                    </div>
+                    <div class="preview-record">
+                        <span class="record-icon record-icon-red" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z"></path><path d="M14 3.75v4h4M8.5 12h7M8.5 15.5h7"></path></svg>
+                        </span>
+                        <span class="record-copy"><strong class="body-4">Prescriptions</strong><small class="caption-5">Keep medication notes together</small></span>
+                        <span class="record-arrow" aria-hidden="true">&nearr;</span>
+                    </div>
+                    <div class="preview-record">
+                        <span class="record-icon record-icon-green" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M9 3.75h6M10 3.75v6l-4.5 7.5a2.5 2.5 0 0 0 2.15 3.75h8.7a2.5 2.5 0 0 0 2.15-3.75L14 9.75v-6"></path><path d="M8 15h8"></path></svg>
+                        </span>
+                        <span class="record-copy"><strong class="body-4">Lab reports</strong><small class="caption-5">Find test results when needed</small></span>
+                        <span class="record-arrow" aria-hidden="true">&nearr;</span>
+                    </div>
+                    <div class="preview-record">
+                        <span class="record-icon record-icon-blue" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M7 4.25h10a2 2 0 0 1 2 2v13.5H5V6.25a2 2 0 0 1 2-2Z"></path><path d="M9 8.5h6M9 12h6M9 15.5h4"></path></svg>
+                        </span>
+                        <span class="record-copy"><strong class="body-4">Doctor's notes</strong><small class="caption-5">Keep visit information close</small></span>
+                        <span class="record-arrow" aria-hidden="true">&nearr;</span>
+                    </div>
+                    <div class="preview-footer caption-4"><span class="preview-footer-dot"></span> Your records, organised in one place</div>
+                </figure>
+            </div>
+        </header>
+
+        <section class="record-types" aria-label="Health records you can keep together">
+            <p class="caption-1">A home for the documents that matter</p>
+            <ul>
+                <li class="body-5"><span aria-hidden="true">+</span> Prescriptions</li>
+                <li class="body-5"><span aria-hidden="true">+</span> Lab reports</li>
+                <li class="body-5"><span aria-hidden="true">+</span> Doctor's notes</li>
+            </ul>
+        </section>
+
+        <section class="tagline-section reveal" aria-label="A health history that is easier to return to">
+            <p class="tagline-reveal heading-2">One clear place for the records that help you stay prepared for your next conversation.</p>
+        </section>
+
+        <section class="section benefits-section" id="benefits" aria-labelledby="benefits-title">
+            <div class="section-heading reveal">
+                <p class="eyebrow body-4">A little more clarity</p>
+                <h2 class="heading-2" id="benefits-title">Your health information,<br>easier to find.</h2>
+                <p class="body-3">Spend less time looking for a document and more time focused on the care conversation ahead.</p>
+            </div>
+            <div class="benefit-grid">
+                <article class="benefit-card reveal">
+                    <span class="card-icon card-icon-red" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z"></path><path d="M14 3.75v4h4M8.5 12h7M8.5 15.5h7"></path></svg>
+                    </span>
+                    <h3 class="heading-5">Keep records together</h3>
+                    <p class="body-6">Bring prescriptions, lab reports, and visit notes into one health profile.</p>
+                </article>
+                <article class="benefit-card reveal">
+                    <span class="card-icon card-icon-green" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.4 15.4 4.1 4.1"></path></svg>
+                    </span>
+                    <h3 class="heading-5">Find what you need</h3>
+                    <p class="body-6">Return to the documents you have saved when a health question comes up.</p>
+                </article>
+                <article class="benefit-card reveal">
+                    <span class="card-icon card-icon-blue" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M5 5.25h14M5 12h14M5 18.75h14"></path><circle cx="8" cy="5.25" r="1.5"></circle><circle cx="15" cy="12" r="1.5"></circle><circle cx="10" cy="18.75" r="1.5"></circle></svg>
+                    </span>
+                    <h3 class="heading-5">See the details clearly</h3>
+                    <p class="body-6">Review your saved health information from a single, organised profile.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="how-it-works" id="how-it-works" aria-labelledby="how-title">
+            <div class="section how-inner">
+                <div class="section-heading reveal">
+                    <p class="eyebrow body-4">A simple place to begin</p>
+                    <h2 class="heading-2" id="how-title">Start with what<br>you already have.</h2>
+                    <p class="body-3">Build your health profile at your own pace, one record at a time.</p>
+                </div>
+                <ol class="steps-list">
+                    <li class="step reveal">
+                        <span class="step-number">01</span>
+                        <div><h3 class="heading-6">Create your profile</h3><p class="body-6">Set up your MEDeLIFE account to get started.</p></div>
+                    </li>
+                    <li class="step reveal">
+                        <span class="step-number">02</span>
+                        <div><h3 class="heading-6">Add your records</h3><p class="body-6">Save the prescriptions, lab reports, and notes you want to keep close.</p></div>
+                    </li>
+                    <li class="step reveal">
+                        <span class="step-number">03</span>
+                        <div><h3 class="heading-6">Return when you need them</h3><p class="body-6">Review your saved records from your health dashboard.</p></div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="section faq-section" aria-labelledby="faq-title">
+            <div class="section-heading reveal">
+                <p class="eyebrow body-4">Good to know</p>
+                <h2 class="heading-2" id="faq-title">Questions, answered.</h2>
+            </div>
+            <div class="faq-list reveal">
+                <details>
+                    <summary class="title-3">What is MEDeLIFE?</summary>
+                    <p class="body-6">MEDeLIFE gives you a health profile to keep and review documents such as prescriptions, lab reports, and doctor's notes.</p>
+                </details>
+                <details>
+                    <summary class="title-3">What can I keep in my health profile?</summary>
+                    <p class="body-6">You can keep health documents such as prescriptions, lab reports, and visit notes. Available actions depend on your account.</p>
+                </details>
+                <details>
+                    <summary class="title-3">How do I get started?</summary>
+                    <p class="body-6">Create an account, then use your dashboard to add and review your health records.</p>
+                </details>
+                <details>
+                    <summary class="title-3">Can pharmacies view patient records?</summary>
+                    <p class="body-6">Verified pharmacies can only view prescriptions you explicitly share with them using a temporary Rx Access Code or direct authorization, which you can revoke anytime.</p>
+                </details>
+                <details>
+                    <summary class="title-3">Does MEDeLIFE give medical advice?</summary>
+                    <p class="body-6">No. MEDeLIFE helps organise health information. It does not diagnose conditions or replace advice from a qualified healthcare professional.</p>
+                </details>
+                <details>
+                    <summary class="title-3">Can I use MEDeLIFE on my phone?</summary>
+                    <p class="body-6">Yes. The website is designed to work on mobile screens as well as desktop screens.</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="closing-cta reveal" aria-labelledby="closing-title">
+            <div class="closing-inner">
+                <p class="eyebrow body-4">Keep your records close</p>
+                <h2 class="heading-2" id="closing-title">A clearer place to begin.</h2>
+                <p class="body-3">Create your health profile and bring your important documents together.</p>
+                <a class="button button-primary button-md" href="login">Create your health profile</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="logo-container footer-logo" href="index.html" aria-label="MEDeLIFE home">
+            <svg class="brand-mark" width="30" height="30" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M 13 7 A 4 4 0 0 1 17 3 H 22 A 4 4 0 0 1 26 7 V 8.2 C 26 11.3 23.9 13.6 21.1 13.6 A 6.5 6.5 0 1 0 26.4 18.9 Q 26.7 18.5 27.6 18.5 H 33.2 A 3.8 3.8 0 0 1 37 22.3 V 23.2 A 3.8 3.8 0 0 1 33.2 27 H 27 V 33 A 4 4 0 0 1 23 37 H 17 A 4 4 0 0 1 13 33 V 27 H 7 A 4 4 0 0 1 3 23 V 17 A 4 4 0 0 1 7 13 H 13 V 7 Z" fill="#c43b35"></path>
+                <circle cx="20" cy="20" r="3.1" fill="#258354"></circle>
+                <path d="M 20 20 L 27.5 12.5" fill="none" stroke="#258354" stroke-width="3" stroke-linecap="round"></path>
+                <path d="M 25.5 10.2 C 25.5 6.5 28.5 3.5 32.2 3.5 H 35.5 A 1.5 1.5 0 0 1 37 5 V 8.3 C 37 12 34 15 30.3 15 H 27 A 1.5 1.5 0 0 1 25.5 13.5 Z" fill="#258354"></path>
+            </svg>
+            <span class="brand-wordmark"><span class="brand-med">MED</span><span class="brand-e">e</span><span class="brand-life">LIFE</span></span>
+        </a>
+        <p class="caption-2">Your health records, together.</p>
+        <nav class="footer-links" aria-label="Footer navigation">
+            <a class="caption-2" href="privacy-policy">Privacy policy</a>
+            <a class="caption-2" href="community" onclick="handleGuestCommunityLogin(event)">Community</a>
+        </nav>
+        <p class="footer-copyright caption-2">&copy; 2026 MEDeLIFE</p>
+    </footer>
+
+    <p class="site-status body-6" id="site-status" role="status" aria-live="polite" hidden></p>
+    <script src="js/index.js?v=8"></script>
+</body>
+</html>

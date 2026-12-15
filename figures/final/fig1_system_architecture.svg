@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 576" width="880" height="576" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif" text-rendering="geometricPrecision">
+  <defs>
+    <marker id="arrBlk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#555555"/>
+    </marker>
+    <pattern id="patExt" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#F7F7F7"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#DDDDDD" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <rect width="880" height="576" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="20" y="30" font-size="15.8" font-weight="700" fill="#111111">MEDeLIFE Trusted-Application-Server Cloud PHR Architecture &amp; Trust Boundaries</text>
+  <line x1="20" y1="40" x2="860" y2="40" stroke="#333333" stroke-width="1.3"/>
+
+  <!-- TIER 1: Client Portals -->
+  <rect x="20" y="52" width="840" height="108" rx="6" fill="#F8F8F8" stroke="#666666" stroke-width="1.2"/>
+  <text x="34" y="72" font-size="11.8" font-weight="700" fill="#111111">TIER 1: WEB CLIENT PORTALS (ZERO OS LOCK-IN)</text>
+
+  <g>
+    <rect x="34" y="82" width="194" height="66" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+    <text x="131" y="103" text-anchor="middle" font-size="12.8" font-weight="700" fill="#111111">Patient Portal</text>
+    <text x="131" y="121" text-anchor="middle" font-size="11.1" fill="#333333">Consent · 6-Dig PIN · Vital Card</text>
+    <text x="131" y="137" text-anchor="middle" font-size="11.1" fill="#333333">Rx Codes · Audit · Erasure</text>
+
+    <rect x="240" y="82" width="194" height="66" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+    <text x="337" y="103" text-anchor="middle" font-size="12.8" font-weight="700" fill="#111111">Clinician Portal</text>
+    <text x="337" y="121" text-anchor="middle" font-size="11.1" fill="#333333">Admin-Verified License</text>
+    <text x="337" y="137" text-anchor="middle" font-size="11.1" fill="#333333">Charts · ER Token · AI</text>
+
+    <rect x="446" y="82" width="194" height="66" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+    <text x="543" y="103" text-anchor="middle" font-size="12.8" font-weight="700" fill="#111111">Pharmacy Portal</text>
+    <text x="543" y="121" text-anchor="middle" font-size="11.1" fill="#333333">Admin-Verified Scanner</text>
+    <text x="543" y="137" text-anchor="middle" font-size="11.1" fill="#333333">Doctor-Issued Rx Only</text>
+
+    <rect x="652" y="82" width="194" height="66" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+    <text x="749" y="103" text-anchor="middle" font-size="12.8" font-weight="700" fill="#111111">Admin Console</text>
+    <text x="749" y="121" text-anchor="middle" font-size="11.1" fill="#333333">Provider Verification</text>
+    <text x="749" y="137" text-anchor="middle" font-size="11.1" fill="#333333">Audit-Chain + Checkpoint</text>
+  </g>
+
+  <!-- Tier 1 -> Tier 2 Arrows -->
+  <line x1="131" y1="148" x2="131" y2="194" stroke="#111111" stroke-width="1.6" marker-end="url(#arrBlk)"/>
+  <line x1="337" y1="148" x2="337" y2="194" stroke="#111111" stroke-width="1.6" marker-end="url(#arrBlk)"/>
+  <line x1="543" y1="148" x2="543" y2="194" stroke="#111111" stroke-width="1.6" marker-end="url(#arrBlk)"/>
+  <line x1="749" y1="148" x2="749" y2="194" stroke="#111111" stroke-width="1.6" marker-end="url(#arrBlk)"/>
+  <rect x="248" y="164" width="384" height="22" rx="11" fill="#FFFFFF" stroke="#444444" stroke-width="1.1"/>
+  <text x="440" y="179" text-anchor="middle" font-size="11.1" font-weight="600" fill="#111111">TLS (WAN) · HttpOnly SameSite Cookie · Timing-Safe CSRF</text>
+
+  <!-- TIER 2: Trusted Application Server (TCB) -->
+  <rect x="20" y="196" width="840" height="202" rx="6" fill="#F2F2F2" stroke="#111111" stroke-width="2.0"/>
+  <text x="34" y="216" font-size="11.8" font-weight="700" fill="#111111">TIER 2: TRUSTED APPLICATION SERVER — APACHE 2.4.58 / PHP 8.3 (INSIDE TCB)</text>
+
+  <!-- Edge Controls Bar -->
+  <rect x="34" y="226" width="812" height="28" rx="4" fill="#1A1A1A"/>
+  <text x="440" y="244" text-anchor="middle" font-size="11.2" font-weight="600" fill="#FFFFFF">Edge Controls: Dummy Argon2id + Pepper · Sec-Fetch-Site · Per-Patient/MD Throttles · Prepared SQL · finfo MIME</text>
+
+  <!-- 4 Engine Cards -->
+  <g>
+    <rect x="34" y="264" width="196" height="122" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+    <rect x="34" y="264" width="196" height="26" rx="5" fill="#E5E5E5"/>
+    <line x1="34" y1="290" x2="230" y2="290" stroke="#222222" stroke-width="1"/>
+    <text x="132" y="281" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">6-Mode Auth + Vital Card</text>
+    <text x="44" y="307" font-size="10.9" fill="#222222">• 30-d Visit · 6-dig 1-hr PIN</text>
+    <text x="44" y="324" font-size="10.9" fill="#222222">• L1 Vital → 4-hr Caregiver</text>
+    <text x="44" y="341" font-size="10.9" fill="#222222">• 5 Family Scopes (3/6 cap)</text>
+    <text x="44" y="358" font-size="10.9" font-weight="700" fill="#111111">• Z3 11/11 · 19,472 Configs</text>
+    <text x="44" y="375" font-size="10.6" font-weight="700" fill="#333333">• 2,598 PHP Diff: 0 Mismatch</text>
+
+    <rect x="240" y="264" width="196" height="122" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+    <rect x="240" y="264" width="196" height="26" rx="5" fill="#E5E5E5"/>
+    <line x1="240" y1="290" x2="436" y2="290" stroke="#222222" stroke-width="1"/>
+    <text x="338" y="281" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">Cryptographic Service</text>
+    <text x="250" y="307" font-size="10.9" fill="#222222">• 7-Way HKDF-SHA256</text>
+    <text x="250" y="324" font-size="10.9" fill="#222222">• Strict v3: (r_id, ver AAD)</text>
+    <text x="250" y="341" font-size="10.9" fill="#222222">• Raw v3b: (+32 B, MIME, ver)</text>
+    <text x="250" y="358" font-size="10.9" fill="#222222">• K_policy MACs + Epoch/jti QR</text>
+    <text x="250" y="375" font-size="10.6" font-weight="700" fill="#333333">• 1,800/1,800 AEAD+MAC Rej.</text>
+
+    <rect x="446" y="264" width="198" height="122" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+    <rect x="446" y="264" width="198" height="26" rx="5" fill="#E5E5E5"/>
+    <line x1="446" y1="290" x2="644" y2="290" stroke="#222222" stroke-width="1"/>
+    <text x="545" y="281" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">On-Server OCR &amp; AI</text>
+    <text x="456" y="307" font-size="10.9" fill="#222222">• /dev/shm Tesseract/PDF</text>
+    <text x="456" y="324" font-size="10.9" fill="#222222">• MY + Profile + NER Scrub</text>
+    <text x="456" y="341" font-size="10.9" font-weight="700" fill="#111111">• 0 Raw Binary Bytes Out</text>
+    <text x="456" y="358" font-size="10.9" fill="#222222">• L1/L2 + Degraded Banner</text>
+    <text x="456" y="375" font-size="10.6" fill="#444444">• Risk-Reducing Text Bound.</text>
+
+    <rect x="654" y="264" width="192" height="122" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+    <rect x="654" y="264" width="192" height="26" rx="5" fill="#E5E5E5"/>
+    <line x1="654" y1="290" x2="846" y2="290" stroke="#222222" stroke-width="1"/>
+    <text x="750" y="281" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">Fail-Closed Audit</text>
+    <text x="664" y="307" font-size="10.9" fill="#222222">• Fail-Closed GET_LOCK (503)</text>
+    <text x="664" y="324" font-size="10.9" fill="#222222">• seq_no + Atomic Head File</text>
+    <text x="664" y="341" font-size="10.9" fill="#222222">• Pseudonymized Retention</text>
+    <text x="664" y="358" font-size="10.9" fill="#222222">• IHE ATNA WORM Target</text>
+    <text x="664" y="375" font-size="10.6" font-weight="700" fill="#333333">• 0 Forks / 0 Unexplained</text>
+  </g>
+
+  <!-- Tier 2 -> Tier 3 Arrows -->
+  <line x1="180" y1="398" x2="180" y2="444" stroke="#111111" stroke-width="1.6" marker-end="url(#arrBlk)"/>
+  <line x1="420" y1="398" x2="420" y2="444" stroke="#111111" stroke-width="1.6" marker-end="url(#arrBlk)"/>
+  <line x1="590" y1="398" x2="680" y2="444" stroke="#333333" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arrBlk)"/>
+  <rect x="556" y="408" width="238" height="22" rx="11" fill="#FFFFFF" stroke="#222222" stroke-width="1.1"/>
+  <text x="675" y="423" text-anchor="middle" font-size="10.8" font-weight="700" fill="#111111">Redacted Text Digests (0 Raw Bytes)</text>
+
+  <!-- TIER 3: Encrypted Storage + External Boundary -->
+  <rect x="20" y="446" width="566" height="114" rx="6" fill="#F8F8F8" stroke="#444444" stroke-width="1.5"/>
+  <text x="34" y="466" font-size="11.2" font-weight="700" fill="#111111">TIER 3: STORAGE (PHI OUTSIDE TCB; POLICY ROWS PROTECTED BY K_policy MACs)</text>
+
+  <rect x="34" y="476" width="306" height="72" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
+  <text x="46" y="495" font-size="11.8" font-weight="700" fill="#111111">MySQL 8.0.46 Relational Store</text>
+  <text x="46" y="512" font-size="10.9" fill="#333333">• Context-bound v3: text (r_id AAD) &amp; L1/L2</text>
+  <text x="46" y="528" font-size="10.9" fill="#333333">• TTL grants · atomic Rx · fail-closed audit</text>
+  <text x="46" y="542" font-size="10.3" fill="#555555">(0 forks across 6,381 reconciled rows)</text>
+
+  <rect x="352" y="476" width="220" height="72" rx="5" fill="#EEEEEE" stroke="#222222" stroke-width="1.2"/>
+  <text x="364" y="495" font-size="11.8" font-weight="700" fill="#111111">Private Vault (No Webroot)</text>
+  <text x="364" y="512" font-size="10.9" fill="#333333">• Raw binary v3b: (+32 B)</text>
+  <text x="364" y="528" font-size="10.9" fill="#333333">• Atomic head checkpoint</text>
+  <text x="364" y="542" font-size="10.3" fill="#555555">(Direct HTTP blocked: 403)</text>
+
+  <!-- External Trust Boundary -->
+  <rect x="600" y="446" width="260" height="114" rx="6" fill="url(#patExt)" stroke="#111111" stroke-width="1.6" stroke-dasharray="6,3"/>
+  <text x="614" y="466" font-size="11.2" font-weight="700" fill="#111111">EXTERNAL TRUST BOUNDARY</text>
+  <rect x="614" y="476" width="232" height="72" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
+  <text x="730" y="495" text-anchor="middle" font-size="11.8" font-weight="700" fill="#111111">Swappable LLM Endpoint</text>
+  <text x="730" y="512" text-anchor="middle" font-size="10.8" fill="#333333">Eval: gemini-3.5-flash-lite</text>
+  <text x="730" y="527" text-anchor="middle" font-size="10.4" fill="#555555">(100% synthetic data only)</text>
+  <text x="730" y="542" text-anchor="middle" font-size="10.6" font-weight="700" fill="#111111">Opt: BAA Vertex / On-Prem LLM</text>
+</svg>

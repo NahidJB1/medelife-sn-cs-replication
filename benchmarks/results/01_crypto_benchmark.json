@@ -1,0 +1,823 @@
+{
+    "benchmark": "01_crypto_and_token_microbenchmarks_round5",
+    "timestamp_utc": "2026-12-15T12:17:44Z",
+    "total_runtime_sec": 61.19,
+    "environment": {
+        "php_version": "8.3.6",
+        "openssl_version": "OpenSSL 3.0.13 30 Jan 2024",
+        "os": "Linux 6.18.58.1-microsoft-standard-WSL2 x86_64",
+        "openssl_native_aes256_gcm_1mib_mibs": 3868.7
+    },
+    "aes_256_gcm_v3_base64_text": [
+        {
+            "profile": "1 KiB (Text Rx/Note)",
+            "format": "v3_base64_text",
+            "payload_bytes": 1024,
+            "ciphertext_bytes": 1407,
+            "storage_overhead_bytes": 383,
+            "storage_overhead_pct": 37.4023,
+            "warmup": 50,
+            "iterations": 1000,
+            "encrypt_ms": {
+                "n": 1000,
+                "mean": 0.0075,
+                "std": 0.0122,
+                "min": 0.0051,
+                "p50": 0.0058,
+                "p95": 0.0106,
+                "p99": 0.0158,
+                "max": 0.3446
+            },
+            "decrypt_ms": {
+                "n": 1000,
+                "mean": 0.0069,
+                "std": 0.005,
+                "min": 0.0049,
+                "p50": 0.0055,
+                "p95": 0.0102,
+                "p99": 0.0156,
+                "max": 0.1068
+            },
+            "encrypt_throughput_mibs": 130.21,
+            "decrypt_throughput_mibs": 141.53
+        },
+        {
+            "profile": "10 KiB (Clinical Report)",
+            "format": "v3_base64_text",
+            "payload_bytes": 10240,
+            "ciphertext_bytes": 13695,
+            "storage_overhead_bytes": 3455,
+            "storage_overhead_pct": 33.7402,
+            "warmup": 30,
+            "iterations": 500,
+            "encrypt_ms": {
+                "n": 500,
+                "mean": 0.0112,
+                "std": 0.0035,
+                "min": 0.0082,
+                "p50": 0.01,
+                "p95": 0.0162,
+                "p99": 0.0272,
+                "max": 0.0382
+            },
+            "decrypt_ms": {
+                "n": 500,
+                "mean": 0.011,
+                "std": 0.0033,
+                "min": 0.0081,
+                "p50": 0.01,
+                "p95": 0.0161,
+                "p99": 0.0219,
+                "max": 0.0368
+            },
+            "encrypt_throughput_mibs": 871.93,
+            "decrypt_throughput_mibs": 887.78
+        },
+        {
+            "profile": "100 KiB (Lab PDF)",
+            "format": "v3_base64_text",
+            "payload_bytes": 102400,
+            "ciphertext_bytes": 136575,
+            "storage_overhead_bytes": 34175,
+            "storage_overhead_pct": 33.374,
+            "warmup": 20,
+            "iterations": 300,
+            "encrypt_ms": {
+                "n": 300,
+                "mean": 0.0736,
+                "std": 0.0116,
+                "min": 0.0387,
+                "p50": 0.0708,
+                "p95": 0.0938,
+                "p99": 0.1384,
+                "max": 0.1507
+            },
+            "decrypt_ms": {
+                "n": 300,
+                "mean": 0.0774,
+                "std": 0.0218,
+                "min": 0.0393,
+                "p50": 0.0726,
+                "p95": 0.1019,
+                "p99": 0.1737,
+                "max": 0.3195
+            },
+            "encrypt_throughput_mibs": 1326.85,
+            "decrypt_throughput_mibs": 1261.71
+        },
+        {
+            "profile": "1 MiB (Diagnostic PDF)",
+            "format": "v3_base64_text",
+            "payload_bytes": 1048576,
+            "ciphertext_bytes": 1398143,
+            "storage_overhead_bytes": 349567,
+            "storage_overhead_pct": 33.3373,
+            "warmup": 10,
+            "iterations": 150,
+            "encrypt_ms": {
+                "n": 150,
+                "mean": 2.7472,
+                "std": 0.9651,
+                "min": 1.8707,
+                "p50": 2.3064,
+                "p95": 4.63,
+                "p99": 5.3119,
+                "max": 7.3124
+            },
+            "decrypt_ms": {
+                "n": 150,
+                "mean": 2.6078,
+                "std": 0.8584,
+                "min": 1.8066,
+                "p50": 2.2006,
+                "p95": 4.5832,
+                "p99": 4.8864,
+                "max": 5.7424
+            },
+            "encrypt_throughput_mibs": 364.01,
+            "decrypt_throughput_mibs": 383.46
+        },
+        {
+            "profile": "5 MiB (Multi-page Scan)",
+            "format": "v3_base64_text",
+            "payload_bytes": 5242880,
+            "ciphertext_bytes": 6990547,
+            "storage_overhead_bytes": 1747667,
+            "storage_overhead_pct": 33.3341,
+            "warmup": 5,
+            "iterations": 60,
+            "encrypt_ms": {
+                "n": 60,
+                "mean": 18.7056,
+                "std": 3.1939,
+                "min": 11.2556,
+                "p50": 19.391,
+                "p95": 22.3601,
+                "p99": 26.6143,
+                "max": 31.044
+            },
+            "decrypt_ms": {
+                "n": 60,
+                "mean": 18.0372,
+                "std": 2.0802,
+                "min": 11.2342,
+                "p50": 18.5712,
+                "p95": 20.3003,
+                "p99": 21.1304,
+                "max": 21.9481
+            },
+            "encrypt_throughput_mibs": 267.3,
+            "decrypt_throughput_mibs": 277.2
+        },
+        {
+            "profile": "10 MiB (Max Attachment)",
+            "format": "v3_base64_text",
+            "payload_bytes": 10485760,
+            "ciphertext_bytes": 13981055,
+            "storage_overhead_bytes": 3495295,
+            "storage_overhead_pct": 33.3337,
+            "warmup": 3,
+            "iterations": 40,
+            "encrypt_ms": {
+                "n": 40,
+                "mean": 31.752,
+                "std": 6.0809,
+                "min": 22.3501,
+                "p50": 30.3977,
+                "p95": 39.3885,
+                "p99": 43.9877,
+                "max": 46.2781
+            },
+            "decrypt_ms": {
+                "n": 40,
+                "mean": 31.8061,
+                "std": 5.4877,
+                "min": 21.4547,
+                "p50": 33.8253,
+                "p95": 38.9154,
+                "p99": 40.0126,
+                "max": 40.6538
+            },
+            "encrypt_throughput_mibs": 314.94,
+            "decrypt_throughput_mibs": 314.41
+        }
+    ],
+    "aes_256_gcm_v3b_raw_binary": [
+        {
+            "profile": "1 KiB (Text Rx/Note)",
+            "format": "v3b_raw_binary",
+            "payload_bytes": 1024,
+            "ciphertext_bytes": 1056,
+            "storage_overhead_bytes": 32,
+            "storage_overhead_pct": 3.125,
+            "warmup": 50,
+            "iterations": 1000,
+            "encrypt_ms": {
+                "n": 1000,
+                "mean": 0.0067,
+                "std": 0.0051,
+                "min": 0.0049,
+                "p50": 0.0053,
+                "p95": 0.0103,
+                "p99": 0.0153,
+                "max": 0.1249
+            },
+            "decrypt_ms": {
+                "n": 1000,
+                "mean": 0.0063,
+                "std": 0.0038,
+                "min": 0.0047,
+                "p50": 0.0051,
+                "p95": 0.0098,
+                "p99": 0.0116,
+                "max": 0.0953
+            },
+            "encrypt_throughput_mibs": 145.76,
+            "decrypt_throughput_mibs": 155.01
+        },
+        {
+            "profile": "10 KiB (Clinical Report)",
+            "format": "v3b_raw_binary",
+            "payload_bytes": 10240,
+            "ciphertext_bytes": 10272,
+            "storage_overhead_bytes": 32,
+            "storage_overhead_pct": 0.3125,
+            "warmup": 30,
+            "iterations": 500,
+            "encrypt_ms": {
+                "n": 500,
+                "mean": 0.0148,
+                "std": 0.0047,
+                "min": 0.0071,
+                "p50": 0.0145,
+                "p95": 0.0175,
+                "p99": 0.0359,
+                "max": 0.0843
+            },
+            "decrypt_ms": {
+                "n": 500,
+                "mean": 0.0145,
+                "std": 0.0045,
+                "min": 0.0069,
+                "p50": 0.0142,
+                "p95": 0.0175,
+                "p99": 0.0349,
+                "max": 0.0824
+            },
+            "encrypt_throughput_mibs": 659.84,
+            "decrypt_throughput_mibs": 673.49
+        },
+        {
+            "profile": "100 KiB (Lab PDF)",
+            "format": "v3b_raw_binary",
+            "payload_bytes": 102400,
+            "ciphertext_bytes": 102432,
+            "storage_overhead_bytes": 32,
+            "storage_overhead_pct": 0.0313,
+            "warmup": 20,
+            "iterations": 300,
+            "encrypt_ms": {
+                "n": 300,
+                "mean": 0.0532,
+                "std": 0.0143,
+                "min": 0.0384,
+                "p50": 0.0519,
+                "p95": 0.0688,
+                "p99": 0.1216,
+                "max": 0.2077
+            },
+            "decrypt_ms": {
+                "n": 300,
+                "mean": 0.0553,
+                "std": 0.0097,
+                "min": 0.0405,
+                "p50": 0.0551,
+                "p95": 0.068,
+                "p99": 0.0938,
+                "max": 0.1547
+            },
+            "encrypt_throughput_mibs": 1835.64,
+            "decrypt_throughput_mibs": 1765.94
+        },
+        {
+            "profile": "1 MiB (Diagnostic PDF)",
+            "format": "v3b_raw_binary",
+            "payload_bytes": 1048576,
+            "ciphertext_bytes": 1048608,
+            "storage_overhead_bytes": 32,
+            "storage_overhead_pct": 0.0031,
+            "warmup": 10,
+            "iterations": 150,
+            "encrypt_ms": {
+                "n": 150,
+                "mean": 1.9433,
+                "std": 0.3134,
+                "min": 1.089,
+                "p50": 2.005,
+                "p95": 2.3569,
+                "p99": 2.6165,
+                "max": 2.7911
+            },
+            "decrypt_ms": {
+                "n": 150,
+                "mean": 2.6464,
+                "std": 0.4046,
+                "min": 1.4217,
+                "p50": 2.7544,
+                "p95": 3.1331,
+                "p99": 3.3748,
+                "max": 3.452
+            },
+            "encrypt_throughput_mibs": 514.59,
+            "decrypt_throughput_mibs": 377.87
+        },
+        {
+            "profile": "5 MiB (Multi-page Scan)",
+            "format": "v3b_raw_binary",
+            "payload_bytes": 5242880,
+            "ciphertext_bytes": 5242912,
+            "storage_overhead_bytes": 32,
+            "storage_overhead_pct": 0.0006,
+            "warmup": 5,
+            "iterations": 60,
+            "encrypt_ms": {
+                "n": 60,
+                "mean": 7.5062,
+                "std": 1.5766,
+                "min": 4.9608,
+                "p50": 7.3509,
+                "p95": 9.9955,
+                "p99": 10.4959,
+                "max": 10.6231
+            },
+            "decrypt_ms": {
+                "n": 60,
+                "mean": 10.7871,
+                "std": 2.2335,
+                "min": 7.1747,
+                "p50": 11.4411,
+                "p95": 13.5426,
+                "p99": 14.58,
+                "max": 15.2186
+            },
+            "encrypt_throughput_mibs": 666.12,
+            "decrypt_throughput_mibs": 463.52
+        },
+        {
+            "profile": "10 MiB (Max Attachment)",
+            "format": "v3b_raw_binary",
+            "payload_bytes": 10485760,
+            "ciphertext_bytes": 10485792,
+            "storage_overhead_bytes": 32,
+            "storage_overhead_pct": 0.0003,
+            "warmup": 3,
+            "iterations": 40,
+            "encrypt_ms": {
+                "n": 40,
+                "mean": 13.436,
+                "std": 2.5057,
+                "min": 10.1999,
+                "p50": 13.127,
+                "p95": 17.3769,
+                "p99": 17.9845,
+                "max": 18.3353
+            },
+            "decrypt_ms": {
+                "n": 40,
+                "mean": 20.1903,
+                "std": 4.4981,
+                "min": 14.9051,
+                "p50": 19.0021,
+                "p95": 26.5407,
+                "p99": 29.3612,
+                "max": 30.8353
+            },
+            "encrypt_throughput_mibs": 744.27,
+            "decrypt_throughput_mibs": 495.29
+        }
+    ],
+    "tamper_and_context_swap_detection": {
+        "aead_breakdown": {
+            "iv_bit_flip": {
+                "rejected": 100,
+                "trials": 100
+            },
+            "tag_bit_flip": {
+                "rejected": 100,
+                "trials": 100
+            },
+            "ciphertext_bit_flip": {
+                "rejected": 100,
+                "trials": 100
+            },
+            "cross_patient_swap": {
+                "rejected": 100,
+                "trials": 100
+            },
+            "doctors_only_to_all_downgrade": {
+                "rejected": 100,
+                "trials": 100
+            },
+            "report_to_prescription_swap": {
+                "rejected": 100,
+                "trials": 100
+            },
+            "issuer_role_patient_to_doctor_swap": {
+                "rejected": 100,
+                "trials": 100
+            },
+            "same_patient_cross_row_id_swap": {
+                "rejected": 100,
+                "trials": 100
+            },
+            "text_row_version_rollback_swap": {
+                "rejected": 100,
+                "trials": 100
+            },
+            "binary_v3b_cross_patient_swap": {
+                "rejected": 100,
+                "trials": 100
+            },
+            "binary_v3b_mime_type_swap": {
+                "rejected": 100,
+                "trials": 100
+            },
+            "binary_v3b_row_version_rollback": {
+                "rejected": 100,
+                "trials": 100
+            }
+        },
+        "aead_rejected": 1200,
+        "aead_trials": 1200,
+        "policy_row_mac_breakdown": {
+            "verified_mac_role_escalation": {
+                "rejected": 100,
+                "trials": 100
+            },
+            "password_mac_hash_replacement": {
+                "rejected": 100,
+                "trials": 100
+            },
+            "blocked_doctors_row_deletion": {
+                "rejected": 100,
+                "trials": 100
+            },
+            "emergency_grant_expiry_extension": {
+                "rejected": 100,
+                "trials": 100
+            },
+            "rx_share_dispensed_reset_to_active": {
+                "rejected": 100,
+                "trials": 100
+            },
+            "audit_mode_decision_relabel": {
+                "rejected": 100,
+                "trials": 100
+            }
+        },
+        "policy_row_mac_rejected": 600,
+        "policy_row_mac_trials": 600,
+        "total_rejected": 1800,
+        "total_trials": 1800,
+        "rejection_rate_pct": 100
+    },
+    "same_hardware_envelope_baselines": [
+        {
+            "payload": "1 KiB",
+            "iterations": 300,
+            "sym_params": "Symmetric AES-256-GCM per-record DEK wrap under local 256-bit KEK",
+            "rsa_params": "RSA-2048-OAEP (SHA-1 default OpenSSL OAEP, e=65537) + AES-256-GCM DEK wrap",
+            "ecdh_params": "ECDH-P256 (ephemeral keygen on encrypt) + HKDF-SHA256 + AES-256-GCM DEK wrap",
+            "sym_dek_wrap_aes_gcm_encrypt_ms": {
+                "n": 300,
+                "mean": 0.0051,
+                "std": 0.0191,
+                "min": 0.0036,
+                "p50": 0.0037,
+                "p95": 0.0039,
+                "p99": 0.0096,
+                "max": 0.3288
+            },
+            "sym_dek_wrap_aes_gcm_decrypt_ms": {
+                "n": 300,
+                "mean": 0.0042,
+                "std": 0.0201,
+                "min": 0.0025,
+                "p50": 0.0026,
+                "p95": 0.0027,
+                "p99": 0.0098,
+                "max": 0.3322
+            },
+            "rsa2048_oaep_aes_gcm_encrypt_ms": {
+                "n": 300,
+                "mean": 0.5005,
+                "std": 0.1498,
+                "min": 0.3362,
+                "p50": 0.469,
+                "p95": 0.7394,
+                "p99": 0.9194,
+                "max": 1.2736
+            },
+            "rsa2048_oaep_aes_gcm_decrypt_ms": {
+                "n": 300,
+                "mean": 0.8133,
+                "std": 0.2179,
+                "min": 0.5823,
+                "p50": 0.7408,
+                "p95": 1.1362,
+                "p99": 1.3748,
+                "max": 1.609
+            },
+            "ecdh_p256_hkdf_aes_gcm_encrypt_ms": {
+                "n": 300,
+                "mean": 1.1332,
+                "std": 0.3552,
+                "min": 0.8003,
+                "p50": 0.9768,
+                "p95": 1.7884,
+                "p99": 2.2351,
+                "max": 3.2752
+            },
+            "ecdh_p256_hkdf_aes_gcm_decrypt_ms": {
+                "n": 300,
+                "mean": 0.5813,
+                "std": 0.1857,
+                "min": 0.4345,
+                "p50": 0.4885,
+                "p95": 0.9148,
+                "p99": 1.2176,
+                "max": 1.5926
+            }
+        },
+        {
+            "payload": "100 KiB",
+            "iterations": 200,
+            "sym_params": "Symmetric AES-256-GCM per-record DEK wrap under local 256-bit KEK",
+            "rsa_params": "RSA-2048-OAEP (SHA-1 default OpenSSL OAEP, e=65537) + AES-256-GCM DEK wrap",
+            "ecdh_params": "ECDH-P256 (ephemeral keygen on encrypt) + HKDF-SHA256 + AES-256-GCM DEK wrap",
+            "sym_dek_wrap_aes_gcm_encrypt_ms": {
+                "n": 200,
+                "mean": 0.0296,
+                "std": 0.0264,
+                "min": 0.0254,
+                "p50": 0.0264,
+                "p95": 0.0393,
+                "p99": 0.0432,
+                "max": 0.3943
+            },
+            "sym_dek_wrap_aes_gcm_decrypt_ms": {
+                "n": 200,
+                "mean": 0.0262,
+                "std": 0.0057,
+                "min": 0.024,
+                "p50": 0.025,
+                "p95": 0.0346,
+                "p99": 0.0388,
+                "max": 0.0965
+            },
+            "rsa2048_oaep_aes_gcm_encrypt_ms": {
+                "n": 200,
+                "mean": 0.5971,
+                "std": 0.1619,
+                "min": 0.3609,
+                "p50": 0.6058,
+                "p95": 0.8386,
+                "p99": 1.0158,
+                "max": 1.0317
+            },
+            "rsa2048_oaep_aes_gcm_decrypt_ms": {
+                "n": 200,
+                "mean": 0.9288,
+                "std": 0.2371,
+                "min": 0.6043,
+                "p50": 0.9574,
+                "p95": 1.257,
+                "p99": 1.4599,
+                "max": 1.6926
+            },
+            "ecdh_p256_hkdf_aes_gcm_encrypt_ms": {
+                "n": 200,
+                "mean": 1.1108,
+                "std": 0.3212,
+                "min": 0.8323,
+                "p50": 0.9485,
+                "p95": 1.8306,
+                "p99": 1.9295,
+                "max": 1.9776
+            },
+            "ecdh_p256_hkdf_aes_gcm_decrypt_ms": {
+                "n": 200,
+                "mean": 0.5836,
+                "std": 0.1713,
+                "min": 0.4547,
+                "p50": 0.4936,
+                "p95": 0.955,
+                "p99": 1.0758,
+                "max": 1.1075
+            }
+        }
+    ],
+    "hkdf_7way_subkey_derivation_us": {
+        "n": 2000,
+        "mean": 26.8843,
+        "std": 10.9324,
+        "min": 17.956,
+        "p50": 25.4185,
+        "p95": 37.9869,
+        "p99": 61.1997,
+        "max": 221.927
+    },
+    "hkdf_single_subkey_derivation_us": {
+        "n": 10000,
+        "mean": 2.9538,
+        "std": 2.3173,
+        "min": 2.553,
+        "p50": 2.625,
+        "p95": 4.6311,
+        "p99": 5.9058,
+        "max": 128.002
+    },
+    "policy_row_hmac_us": {
+        "n": 5000,
+        "mean": 4.4801,
+        "std": 1.7696,
+        "min": 4.207,
+        "p50": 4.311,
+        "p95": 4.4641,
+        "p99": 7.7734,
+        "max": 82.428
+    },
+    "pin_pepper_hmac_us": {
+        "n": 5000,
+        "mean": 6.2543,
+        "std": 5.8759,
+        "min": 4.132,
+        "p50": 6.697,
+        "p95": 7.224,
+        "p99": 14.2825,
+        "max": 332.526
+    },
+    "hmac_sha256_qr_tokens_v3": {
+        "generate_us": {
+            "n": 10000,
+            "mean": 7.0379,
+            "std": 5.1396,
+            "min": 4.983,
+            "p50": 6.0705,
+            "p95": 9.671,
+            "p99": 15.4632,
+            "max": 284.733
+        },
+        "verify_us": {
+            "n": 10000,
+            "mean": 8.2916,
+            "std": 6.7792,
+            "min": 5.728,
+            "p50": 7.1005,
+            "p95": 11.2151,
+            "p99": 20.49,
+            "max": 323.094
+        },
+        "cross_domain_rejected": 1000,
+        "expired_token_rejected": 1000,
+        "revoked_epoch_rejected": 1000,
+        "total_adversarial_trials": 3000
+    },
+    "layer1_vital_card_aead_tokens": {
+        "generate_us": {
+            "n": 5000,
+            "mean": 6.7378,
+            "std": 6.2627,
+            "min": 4.741,
+            "p50": 5.2995,
+            "p95": 9.7361,
+            "p99": 25.1802,
+            "max": 246.812
+        },
+        "verify_us": {
+            "n": 5000,
+            "mean": 7.3902,
+            "std": 10.1683,
+            "min": 4.964,
+            "p50": 5.5655,
+            "p95": 10.5571,
+            "p99": 32.6891,
+            "max": 397.899
+        },
+        "revoked_epoch_rejected": 1000,
+        "tampered_rejected": 1000,
+        "er_lookup_wrong_doctor_rejected": 1000,
+        "total_adversarial_trials": 3000
+    },
+    "rx_60bit_hmac_us": {
+        "n": 10000,
+        "mean": 6.9158,
+        "std": 4.5119,
+        "min": 3.623,
+        "p50": 7.375,
+        "p95": 9.6591,
+        "p99": 13.9495,
+        "max": 253.092
+    },
+    "sha256_record_fingerprint_us": {
+        "n": 5000,
+        "mean": 11.3254,
+        "std": 3.7679,
+        "min": 6.346,
+        "p50": 12.776,
+        "p95": 13.4031,
+        "p99": 22.0283,
+        "max": 89.214
+    },
+    "audit_chain_hmac": {
+        "per_entry_append_us": {
+            "n": 1000,
+            "mean": 12.4313,
+            "std": 5.9484,
+            "min": 9.759,
+            "p50": 11.231,
+            "p95": 17.7491,
+            "p99": 32.8858,
+            "max": 96.976
+        },
+        "verify_1000_entries_ms": 9.993
+    },
+    "argon2id_login_timing_ms": {
+        "algorithm": "PASSWORD_ARGON2ID",
+        "trials_per_group": 60,
+        "valid_account": {
+            "n": 60,
+            "mean": 296.8839,
+            "std": 40.2585,
+            "min": 223.5858,
+            "p50": 295.2476,
+            "p95": 378.4922,
+            "p99": 384.5692,
+            "max": 384.9555
+        },
+        "nonexistent_account_dummy": {
+            "n": 60,
+            "mean": 281.6053,
+            "std": 42.5652,
+            "min": 200.7241,
+            "p50": 278.8731,
+            "p95": 348.8456,
+            "p99": 398.6193,
+            "max": 399.6385
+        },
+        "welch_t_test": {
+            "diff_ms": 15.2786,
+            "abs_diff_ms": 15.2786,
+            "t_stat": 2.02,
+            "df": 117.6,
+            "p_value_two_tailed": 0.0434,
+            "tost_bound_ms": 10,
+            "tost_ci90_diff_ms": [
+                2.837,
+                27.72
+            ],
+            "tost_p_max": 0.7574,
+            "tost_15ms_p_max": 0.5147,
+            "tost_25ms_p_max": 0.0993
+        }
+    },
+    "bcrypt_login_timing_ms": {
+        "cost_factor": 10,
+        "trials_per_group": 60,
+        "valid_account": {
+            "n": 60,
+            "mean": 72.2434,
+            "std": 12.1019,
+            "min": 55.1286,
+            "p50": 69.9614,
+            "p95": 93.9553,
+            "p99": 104.2691,
+            "max": 104.3186
+        },
+        "nonexistent_account_dummy": {
+            "n": 60,
+            "mean": 71.2316,
+            "std": 11.6278,
+            "min": 57.3004,
+            "p50": 68.0546,
+            "p95": 92.2408,
+            "p99": 100.9563,
+            "max": 109.5554
+        },
+        "welch_t_test": {
+            "diff_ms": 1.0118,
+            "abs_diff_ms": 1.0118,
+            "t_stat": 0.467,
+            "df": 117.8,
+            "p_value_two_tailed": 0.6405,
+            "tost_bound_ms": 10,
+            "tost_ci90_diff_ms": [
+                -2.552,
+                4.576
+            ],
+            "tost_p_max": 0,
+            "tost_15ms_p_max": 0,
+            "tost_25ms_p_max": 0
+        }
+    }
+}

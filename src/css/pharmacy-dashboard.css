@@ -1,0 +1,183 @@
+        :root {
+    --body-bg: #F9FAFB;
+    --border-color: #E5E7EB; --primary: #EF4444; --secondary: #22C55E; --dark: #111827; --gray: #6B7280; --light: #F3F4F6; --white: #ffffff; --sidebar-width: 260px; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--body-bg); color: var(--dark); display: flex; }
+        .sidebar { width: var(--sidebar-width); height: 100vh; background: var(--white); position: fixed; top: 0; left: 0; border-right: 1px solid var(--border-color); display: flex; flex-direction: column; padding: 2rem 1.5rem; transition: all 0.3s ease; z-index: 100; }
+        .brand { font-size: 24px; font-weight: 700; margin-bottom: 3rem; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .nav-items { flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+        .nav-item { padding: 12px 15px; border-radius: 12px; color: var(--gray); font-weight: 500; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 12px; }
+        .nav-item:hover, .nav-item.active { background: #FEF2F2; color: var(--primary); }
+        .nav-item.active { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3); }
+        .user-mini-profile { border-top: 1px solid var(--border-color); padding-top: 1.5rem; display: flex; align-items: center; gap: 12px; }
+        .mini-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--secondary); }
+        .main-content { margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); padding: 2rem 3rem; min-height: 100vh; }
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem; }
+        .welcome-text h1 { font-size: 1.8rem; margin-bottom: 5px; animation: slideDown 0.5s ease-out; }
+        .welcome-text p { color: var(--gray); animation: slideDown 0.7s ease-out; }
+        .btn-logout { padding: 10px 20px; border: 2px solid #FEE2E2; color: var(--primary); background: var(--white); border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .btn-logout:hover { background: #FEE2E2; }
+        .action-section { margin-bottom: 2rem; animation: slideUp 1s ease-out backwards; }
+        .section-title { font-size: 1.2rem; margin-bottom: 1rem; font-weight: 600; }
+        .quick-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+        .action-card { background: var(--white); padding: 2rem; border-radius: 16px; text-align: center; cursor: pointer; border: 2px dashed var(--border-color); transition: all 0.3s; }
+        .action-card:hover { border-color: var(--primary); background: #FEF2F2; }
+        .action-card i { font-size: 2rem; color: var(--primary); margin-bottom: 1rem; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(5px); z-index: 2000; display: none; justify-content: center; align-items: center; }
+        .modal-overlay.active { display: flex; animation: fadeIn 0.3s; }
+        .dashboard-modal { background: var(--white); width: 90%; max-width: 600px; border-radius: 16px; padding: 2rem; position: relative; max-height: 85vh; overflow-y: auto; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; color: var(--gray); z-index: 10; }
+        .list-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; border: 1px solid var(--border-color); border-radius: 10px; margin-bottom: 10px; transition: 0.2s; }
+        .list-item:hover { border-color: var(--primary); background: #FEF2F2; }
+        .list-btn { padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; cursor: pointer; font-size: 0.85rem; }
+        .btn-book { background: var(--primary); color: white; }
+        .dashboard-tabs { display: flex; gap: 15px; margin-bottom: 2.5rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0; }
+        .tab-item { padding: 12px 24px; border-radius: 12px 12px 0 0; cursor: pointer; font-weight: 600; color: var(--gray); transition: all 0.3s; display: flex; align-items: center; gap: 10px; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+        .tab-item:hover, .tab-item.active { color: var(--primary); background: #FEF2F2; }
+        .tab-item.active { border-bottom: 3px solid var(--primary); }
+        #toast-box { position: fixed; bottom: 30px; right: 30px; background: var(--dark); color: white; padding: 15px 25px; border-radius: 12px; z-index: 9999; opacity: 0; transform: translateY(20px); transition: all 0.3s ease; pointer-events: none; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); display: flex; align-items: center; gap: 10px; }
+        #toast-box.show { opacity: 1; transform: translateY(0); }
+        .search-btn-modern { background: var(--dark); color: white; border: none; padding: 12px 25px; border-radius: 40px; font-weight: 600; cursor: pointer; transition: 0.3s; margin-right: 5px; }
+        .mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--white); color: var(--dark); font-size: 1.1rem; cursor: pointer; flex-shrink: 0; }
+        @media (max-width: 768px) { .sidebar { transform: translateX(-100%); position: fixed; } .sidebar.active { transform: translateX(0); } .main-content { margin-left: 0; width: 100%; padding: 1.5rem; } .mobile-menu-btn { display: inline-flex; } }
+        .user-mini-profile { cursor: pointer; transition: opacity 0.2s; }
+        .user-mini-profile:hover { opacity: 0.85; }
+        .badge-pharmacy { color: #dc2626; display: inline-flex; align-items: center; vertical-align: middle; margin-left: 6px; }
+        .badge-pharmacy .pharmacy-badge-ring { fill: #fee2e2; stroke: currentColor; stroke-width: 1.75; }
+        .badge-pharmacy .pharmacy-badge-cross { fill: currentColor; }
+        .pharmacy-verify-banner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px 18px; border-radius: 12px; margin-bottom: 1.5rem; background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; font-size: 0.92rem; }
+        .pharmacy-verify-banner button { background: #D97706; color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+        .rx-search-grid { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; margin-bottom: 10px; }
+        .rx-search-input { width: 100%; border: 1px solid var(--border-color); border-radius: 12px; padding: 11px 14px; font-size: 0.95rem; background: var(--white); color: var(--dark); outline: none; }
+        .rx-search-input:focus { border-color: var(--primary); }
+        @media (max-width: 640px) { .rx-search-grid { grid-template-columns: 1fr; } header { flex-wrap: wrap; gap: 12px; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- Pharmacy Rx Barcode Scanner Modal --- */
+        .rx-scanner-card {
+            max-width: 540px;
+            width: 92%;
+        }
+
+        .rx-scanner-viewport {
+            position: relative;
+            width: 100%;
+            min-height: 240px;
+            background: #0F172A;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 12px 0;
+        }
+
+        .rx-scanner-viewport video {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .rx-scanner-guide {
+            position: absolute;
+            left: 8%;
+            right: 8%;
+            top: 30%;
+            bottom: 30%;
+            border: 2px dashed rgba(248, 113, 113, 0.9);
+            border-radius: 10px;
+            pointer-events: none;
+        }
+
+        .rx-scanner-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.86);
+            color: #F8FAFC;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px;
+            text-align: center;
+            font-size: 0.88rem;
+        }
+
+        .rx-scanner-status {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--dark);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .rx-scanner-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        .rx-manual-code-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .rx-manual-code-row input {
+            flex: 1;
+            min-width: 160px;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: "Courier New", Courier, monospace;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .rx-scan-scope-banner {
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            color: #1E3A8A;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.84rem;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rx-patient-banner {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--light);
+            border-radius: 12px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border-color);
+        }
+
+        .rx-patient-banner img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        @media (max-width: 768px) {
+            .rx-scanner-controls button,
+            .rx-scanner-controls label,
+            .rx-manual-code-row button {
+                width: 100%;
+                text-align: center;
+            }
+        }

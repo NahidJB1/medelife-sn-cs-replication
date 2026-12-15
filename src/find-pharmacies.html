@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="js/safe-render.js?v=20261118d"></script>
+    <meta name="app-root" content="./">
+    <script src="js/api-client.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Pharmacies | MEDeLIFE</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/patient-dashboard.css?v=3">
+    <link rel="stylesheet" href="css/find-pharmacies.css?v=1">
+    <script>
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.addEventListener('DOMContentLoaded', () => document.body.classList.add('dark-mode'));
+        }
+    </script>
+    <link rel="stylesheet" href="css/dark-mode.css?v=3">
+    <link rel="stylesheet" href="css/site-foundation.css?v=20261118a">
+</head>
+<body>
+    <a class="site-skip-link" href="#main-content">Skip to content</a>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand" id="sidebarBrand" onclick="goDashboard()">
+            <svg class="brand-mark" width="30" height="30" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M 13 7 A 4 4 0 0 1 17 3 H 22 A 4 4 0 0 1 26 7 V 8.2 C 26 11.3 23.9 13.6 21.1 13.6 A 6.5 6.5 0 1 0 26.4 18.9 Q 26.7 18.5 27.6 18.5 H 33.2 A 3.8 3.8 0 0 1 37 22.3 V 23.2 A 3.8 3.8 0 0 1 33.2 27 H 27 V 33 A 4 4 0 0 1 23 37 H 17 A 4 4 0 0 1 13 33 V 27 H 7 A 4 4 0 0 1 3 23 V 17 A 4 4 0 0 1 7 13 H 13 V 7 Z" fill="#c43b35" />
+                <circle cx="20" cy="20" r="3.1" fill="#258354" />
+                <path d="M 20 20 L 27.5 12.5" fill="none" stroke="#258354" stroke-width="3" stroke-linecap="round" />
+                <path d="M 25.5 10.2 C 25.5 6.5 28.5 3.5 32.2 3.5 H 35.5 A 1.5 1.5 0 0 1 37 5 V 8.3 C 37 12 34 15 30.3 15 H 27 A 1.5 1.5 0 0 1 25.5 13.5 Z" fill="#258354" />
+            </svg>
+            <span class="brand-wordmark"><span class="brand-med">MED</span><span class="brand-e">e</span><span class="brand-life">LIFE</span></span>
+        </div>
+
+        <div class="nav-items">
+            <div class="nav-item" id="homeNav" onclick="goDashboard()">
+                <i class="fas fa-home"></i> Home
+            </div>
+            <div class="nav-item" onclick="window.location.href='community'">
+                <i class="fas fa-users"></i> Community
+            </div>
+            <div class="nav-item active" onclick="window.location.href='find-pharmacies'">
+                <i class="fas fa-clinic-medical"></i> Pharmacies
+            </div>
+        </div>
+
+        <div class="user-mini-profile" id="miniProfileCard" onclick="window.location.href='profile'" style="cursor: pointer;">
+            <img id="sideAvatar" src="avatar-placeholder.svg" alt="Profile avatar" class="mini-avatar">
+            <div>
+                <h4 id="sideName" style="font-size: 0.9rem;">User</h4>
+                <p id="sideRole" style="font-size: 0.75rem; color: var(--gray);">Account</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="main-content" tabindex="-1">
+        <header class="find-pharm-header">
+            <div class="find-pharm-header-left">
+                <button type="button" class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
+                <div class="welcome-text">
+                    <h1 style="font-size: 1.8rem; margin-bottom: 5px;">Find a Pharmacy</h1>
+                    <p style="color: var(--gray);">Explore verified MEDeLIFE pharmacies, opening hours, locations, and services.</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="search-sort-container">
+            <div class="search-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="pharmacySearch" placeholder="Search pharmacy name, city, address, or services..." oninput="debouncePharmacySearch()">
+            </div>
+            <div class="sort-wrapper">
+                <select id="pharmacySort" class="modern-select" onchange="loadPharmacies(true)">
+                    <option value="featured">Verified First</option>
+                    <option value="name_asc">Name (A-Z)</option>
+                    <option value="oldest">Longest Established</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="pharmacy-filter-pills" id="pharmacyFilterPills">
+            <button type="button" class="pharm-chip active" data-filter="all" onclick="setPharmacyFilter(this, 'all')">All Pharmacies</button>
+            <button type="button" class="pharm-chip" data-filter="24_7" onclick="setPharmacyFilter(this, '24_7')">24/7 Open</button>
+            <button type="button" class="pharm-chip" data-filter="Home Delivery" onclick="setPharmacyFilter(this, 'Home Delivery')">Home Delivery</button>
+            <button type="button" class="pharm-chip" data-filter="Compounding" onclick="setPharmacyFilter(this, 'Compounding')">Compounding</button>
+            <button type="button" class="pharm-chip" data-filter="Vaccination" onclick="setPharmacyFilter(this, 'Vaccination')">Vaccination</button>
+            <button type="button" class="pharm-chip" data-filter="Screening" onclick="setPharmacyFilter(this, 'Screening')">Health Screening</button>
+        </div>
+
+        <div id="pharmaciesGrid" class="pharmacies-grid">
+            <div class="pharm-empty-state">Loading verified pharmacies...</div>
+        </div>
+
+        <div class="pharm-pagination" id="pharmacyLoadMoreWrap" style="display:none;">
+            <button type="button" class="btn-load-more-pharm" onclick="loadPharmacies(false)">Load More Pharmacies</button>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="pharmacyDetailModal">
+        <div class="dashboard-modal pharm-detail-modal">
+            <span class="close-modal" onclick="closePharmacyModal()">&times;</span>
+            <div id="pharmacyModalContent"></div>
+        </div>
+    </div>
+
+    <div id="toast-box"><i class="fas fa-info-circle"></i> <span id="toast-msg">Notification</span></div>
+
+    <script src="js/find-pharmacies.js?v=1"></script>
+</body>
+</html>

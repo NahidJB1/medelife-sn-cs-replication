@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="app-root" content="../">
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'">
+    <title>Community Moderation | MEDeLIFE Admin</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/site-foundation.css?v=20261118a">
+    <link rel="stylesheet" href="dashboard.css?v=20261116b">
+    <script src="../js/api-client.js"></script>
+    <script src="moderation.js?v=20261116a" defer></script>
+</head>
+<body>
+    <a class="site-skip-link" href="#reports">Skip to content</a>
+    <main id="reports" tabindex="-1" style="max-width: 920px; margin: 36px auto; padding: 0 20px;">
+        <div class="section-header" style="margin-bottom: 20px;">
+            <div>
+                <a href="admin_dashboard.php" class="btn-secondary"><i class="fas fa-arrow-left" aria-hidden="true"></i> Admin Console</a>
+                <h1 style="margin-top: 16px; font-size: 1.5rem;">Community Reports Queue</h1>
+                <p class="muted-subtitle">Review flagged community content. Removing a post hides it across feeds while preserving audit history.</p>
+            </div>
+        </div>
+        <div id="queue" role="status" class="stack-list">Loading reports...</div>
+    </main>
+</body>
+</html>

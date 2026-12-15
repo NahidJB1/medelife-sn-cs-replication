@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="js/safe-render.js?v=20261118d"></script>
+    <meta name="app-root" content="./">
+    <script src="js/api-client.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Register | MEDeLIFE</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/login.css?v=3">
+    <link rel="stylesheet" href="css/site-foundation.css?v=20261118a">
+
+</head>
+<body class="login-body">
+    <a class="site-skip-link" href="#main-content">Skip to content</a>
+
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+
+    <div class="login-container" id="main-content" tabindex="-1">
+        <a href="/" class="close-btn"><i class="fas fa-times"></i></a>
+
+        <div class="success-overlay" id="successOverlay">
+            <div class="checkmark-circle">
+                <i class="fas fa-check"></i>
+            </div>
+            <div class="success-text">Registration Successful!</div>
+            <div class="success-sub">Redirecting to your dashboard...</div>
+        </div>
+
+        <div class="form-header">
+            <h2 id="headerTitle">Welcome Back</h2>
+            <p id="headerSubtitle">Enter your details to access your records.</p>
+        </div>
+
+        <div class="toggle-btn-container" id="toggleContainer">
+            <div class="slider"></div>
+            <button id="loginBtn" class="toggle-btn active" onclick="switchMode('login')">Login</button>
+            <button id="registerBtn" class="toggle-btn" onclick="switchMode('register')">Register</button>
+        </div>
+
+        <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" id="loginEmail" placeholder="you@example.com" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="••••••••" required>
+                <i class="fas fa-eye toggle-password" onclick="togglePassword('loginPassword', this)"></i>
+            </div>
+            <button type="submit" class="btn-primary" id="btnSignIn">Sign In</button>
+            <button type="button" class="btn-secondary" style="margin-top: 10px; background: #F3F4F6; color: #374151; border: 1px solid #D1D5DB;" onclick="showGuestModal()">Continue as Guest</button>
+            <p class="form-footer">Forgot Password? <a href="#">Reset here</a></p>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden" onsubmit="handleRegister(event)">
+            
+            <div class="input-group">
+                <label>I am a:</label>
+                <select id="regRole" onchange="toggleRoleFields()" required>
+                    <option value="patient">Patient</option>
+                    <option value="doctor">Doctor</option>
+                    <option value="pharmacy">Pharmacy Staff</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="regName" placeholder="Your Name" required>
+                <span class="error-msg">Name cannot contain numbers or symbols.</span>
+            </div>
+
+            <div class="input-group">
+                <label>National ID / Passport No.</label>
+                <input type="text" id="regNationalID" placeholder="A12******" style="text-transform: uppercase;" required>
+                <span class="error-msg">Only letters and numbers allowed.</span>
+            </div>
+            
+            <div id="doctorField" class="input-group hidden">
+                <label>Medical Registration Number</label>
+                <input type="text" id="regDocID" placeholder="MMC12***">
+            </div>
+
+            <div id="pharmacyField" class="input-group hidden">
+                <label>Pharmacy License No.</label>
+                <input type="text" id="regLicense" placeholder="L-98****">
+            </div>
+
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="tel" id="regPhone" placeholder="017********" required>
+                <span class="error-msg">Numbers only. No letters or symbols.</span>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" id="regEmail" placeholder="email@example.com" required>
+                <span class="error-msg" id="emailErrorMsg">Invalid Email</span>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="regPassword" minlength="12" maxlength="72" placeholder="Minimum 12 characters" required>
+                <i class="fas fa-eye toggle-password" onclick="togglePassword('regPassword', this)"></i>
+            </div>
+
+            <div class="consent-group">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="privacyConsent" required>
+                    <span class="toggle-slider"></span>
+                </label>
+                <div class="consent-text">
+                    I explicitly consent to the processing of my Sensitive Health Data as outlined in the <a href="privacy-policy" target="_blank">Privacy Policy</a>.
+                </div>
+            </div>
+            <button type="submit" class="btn-primary btn-success" id="btnRegister" disabled>Create Account</button>
+        </form>
+
+    </div>
+
+
+    <!-- Guest Modal -->
+    <div id="guestModal" class="modal">
+        <div class="modal-content animate-fade-in" style="max-width: 400px; text-align: center; padding: 30px;">
+            <i class="fas fa-eye" style="font-size: 40px; color: var(--primary); margin-bottom: 15px;"></i>
+            <h3 style="margin-bottom: 15px; color: var(--dark);">Visitor Mode</h3>
+            <p style="color: var(--gray); font-size: 0.95rem; margin-bottom: 25px; line-height: 1.5;">Guest visitors can only view the patient dashboard and browse the community. You will need an account to book appointments or post.</p>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button type="button" style="padding: 10px 20px; border-radius: 8px; border: 1px solid #E5E7EB; background: white; color: #4B5563; cursor: pointer; font-weight: 600;" onclick="document.getElementById('guestModal').style.display='none'">Cancel</button>
+                <button type="button" id="btnGuestConfirm" class="btn-primary" style="padding: 10px 20px; width: auto;" onclick="handleGuestLogin()">Continue as Guest</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/login.js?v=4"></script>
+</body>
+</html>

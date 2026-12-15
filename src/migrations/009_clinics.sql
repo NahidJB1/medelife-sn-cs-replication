@@ -1,0 +1,60 @@
+CREATE TABLE IF NOT EXISTS clinics (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    uid VARCHAR(64) NOT NULL UNIQUE,
+    created_by_uid VARCHAR(50) NOT NULL,
+    name VARCHAR(150) NOT NULL,
+    license_no VARCHAR(100) NOT NULL,
+    email VARCHAR(120) NOT NULL,
+    phone VARCHAR(30) NOT NULL,
+    website VARCHAR(255) NOT NULL DEFAULT '',
+    no_website TINYINT(1) NOT NULL DEFAULT 0,
+    location VARCHAR(255) NOT NULL,
+    address VARCHAR(500) NOT NULL,
+    latitude DECIMAL(10,7) DEFAULT NULL,
+    longitude DECIMAL(10,7) DEFAULT NULL,
+    operating_hours VARCHAR(255) NOT NULL DEFAULT '',
+    services VARCHAR(1000) NOT NULL DEFAULT '',
+    about TEXT DEFAULT NULL,
+    profile_completed TINYINT(1) NOT NULL DEFAULT 0,
+    is_verified TINYINT(1) NOT NULL DEFAULT 0,
+    verification_status ENUM('unverified','pending','approved','rejected') NOT NULL DEFAULT 'unverified',
+    rejection_reason VARCHAR(500) DEFAULT NULL,
+    account_status ENUM('active','suspended') NOT NULL DEFAULT 'active',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_clinic_verified (is_verified, account_status),
+    INDEX idx_clinic_creator (created_by_uid)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS clinic_members (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    clinic_uid VARCHAR(64) NOT NULL,
+    doctor_uid VARCHAR(50) NOT NULL,
+    member_role ENUM('admin','doctor') NOT NULL DEFAULT 'doctor',
+    can_manage_schedule TINYINT(1) NOT NULL DEFAULT 0,
+    status ENUM('pending','active','declined','removed') NOT NULL DEFAULT 'pending',
+    invited_by_uid VARCHAR(50) NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    responded_at DATETIME DEFAULT NULL,
+    UNIQUE KEY uniq_clinic_doctor (clinic_uid, doctor_uid),
+    INDEX idx_doctor_status (doctor_uid, status),
+    INDEX idx_clinic_status (clinic_uid, status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS clinic_appointments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    clinic_uid VARCHAR(64) NOT NULL,
+    patient_id VARCHAR(50) NOT NULL,
+    patient_name VARCHAR(120) NOT NULL,
+    assigned_doctor_uid VARCHAR(50) DEFAULT NULL,
+    assigned_doctor_name VARCHAR(120) DEFAULT NULL,
+    preferred_time VARCHAR(120) NOT NULL,
+    scheduled_time VARCHAR(120) DEFAULT NULL,
+    notes VARCHAR(500) NOT NULL DEFAULT '',
+    status ENUM('pending','accepted','declined','cancelled') NOT NULL DEFAULT 'pending',
+    handled_by_uid VARCHAR(50) DEFAULT NULL,
+    request_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_ca_clinic_status (clinic_uid, status),
+    INDEX idx_ca_patient_date (patient_id, request_date)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

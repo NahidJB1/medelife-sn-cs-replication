@@ -1,0 +1,3283 @@
+{
+  "benchmark": "03b_pii_external_baselines_60note_round4_parity",
+  "corpus_file": "research_paper/benchmarks/data/synthetic_malaysian_clinical_corpus_60.json",
+  "notes_evaluated": 60,
+  "strict_token_level_scoring": true,
+  "scoring_protocols": {
+    "protocol_a_annotated_all": "Annotated clinical items (n=298 incl. 70 dates) \u2014 reflects clinical-date utility",
+    "protocol_b_fair_nondate": "Non-date clinical items (n=228 excl. 70 dates) \u2014 removes HIPAA Safe Harbor date confound",
+    "protocol_c_pure_token_nondate": "Unit-consistent full-note pure word-token Precision, Recall, and F1 (excl. clinical dates) \u2014 matches token-level TP against token-level FP across every word in the note, with note-level cluster bootstrap 95% CIs (2,000 resamples)"
+  },
+  "tool_versions": {
+    "philter_ucsf": "1.0.3 (configs/philter_delta.json)",
+    "presidio_analyzer": "2.2.366",
+    "presidio_anonymizer": "2.2.366",
+    "scrubadub": "2.0.1",
+    "spacy": "3.8.21 (en_core_web_sm 3.8.0)"
+  },
+  "pipelines": [
+    {
+      "pipeline": "UCSF Philter 1.0.3 (Default Blind)",
+      "notes_evaluated": 60,
+      "total_pii_entities": 339,
+      "total_clinical_entities": 298,
+      "total_nondate_clinical_entities": 228,
+      "tp": 331,
+      "fn_leaked_pii": 8,
+      "fp_over_redacted_clinical": 101,
+      "fp_over_redacted_nondate_clinical": 31,
+      "tn_preserved_clinical": 197,
+      "tn_preserved_nondate_clinical": 197,
+      "recall_pct": 97.64,
+      "recall_ci_95": {
+        "low_pct": 95.41,
+        "high_pct": 98.8
+      },
+      "patient_owned_pii_tp": 309,
+      "patient_owned_pii_total": 316,
+      "patient_owned_pii_recall_pct": 97.78,
+      "third_party_pii_tp": 22,
+      "third_party_pii_total": 23,
+      "third_party_pii_recall_pct": 95.65,
+      "precision_annotated_all_pct": 76.62,
+      "f1_annotated_all_pct": 85.86,
+      "f2_annotated_all_pct": 92.56,
+      "clinical_preservation_all_pct": 66.11,
+      "precision_nondate_pct": 91.44,
+      "f1_nondate_pct": 94.44,
+      "f2_nondate_pct": 96.33,
+      "clinical_preservation_nondate_pct": 86.4,
+      "full_note_non_pii_tokens_all": 2477,
+      "full_note_fp_tokens_all": 297,
+      "full_note_precision_all_pct": 52.71,
+      "full_note_f1_all_pct": 68.46,
+      "full_note_non_pii_tokens_nondate": 2289,
+      "full_note_fp_tokens_nondate": 109,
+      "full_note_precision_nondate_pct": 75.23,
+      "full_note_f1_nondate_pct": 84.98,
+      "full_note_token_preservation_nondate_pct": 95.24,
+      "pure_token_total_pii": 861,
+      "pure_token_tp": 813,
+      "pure_token_fn": 48,
+      "pure_token_recall_pct": 94.43,
+      "pure_token_precision_all_pct": 73.24,
+      "pure_token_f1_all_pct": 82.5,
+      "pure_token_precision_nondate_pct": 88.18,
+      "pure_token_f1_nondate_pct": 91.19,
+      "pure_token_f2_nondate_pct": 93.11,
+      "fp_token_breakdown": {
+        "clinical_dates": 188,
+        "six_digit_counts": 27,
+        "medication_dosages": 4,
+        "labs_vitals_acronyms": 1,
+        "general_prose_words": 77
+      },
+      "cluster_bootstrap_ci_95": {
+        "n_boot": 2000,
+        "cluster_unit": "clinical_note (M=60)",
+        "entity_recall_pct": {
+          "low_pct": 96.02,
+          "high_pct": 99.09
+        },
+        "clinical_preservation_nondate_pct": {
+          "low_pct": 82.82,
+          "high_pct": 89.91
+        },
+        "pure_token_recall_pct": {
+          "low_pct": 92.77,
+          "high_pct": 96.06
+        },
+        "pure_token_precision_nondate_pct": {
+          "low_pct": 85.61,
+          "high_pct": 90.58
+        },
+        "pure_token_f1_nondate_pct": {
+          "low_pct": 89.68,
+          "high_pct": 92.6
+        },
+        "pure_token_f2_nondate_pct": {
+          "low_pct": 91.65,
+          "high_pct": 94.41
+        }
+      },
+      "latency_ms_per_note": {
+        "mean": 52.97,
+        "p95": 52.97
+      },
+      "pii_by_category": {
+        "labeled_pii_and_dob": {
+          "total": 44,
+          "tp": 42,
+          "fn": 2,
+          "recall_pct": 95.45,
+          "ci_95": {
+            "low_pct": 84.87,
+            "high_pct": 98.74
+          }
+        },
+        "malaysian_mykad": {
+          "total": 52,
+          "tp": 52,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.12,
+            "high_pct": 100.0
+          }
+        },
+        "mrn_pid": {
+          "total": 49,
+          "tp": 49,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 92.73,
+            "high_pct": 100.0
+          }
+        },
+        "unlabeled_patient_name": {
+          "total": 44,
+          "tp": 41,
+          "fn": 3,
+          "recall_pct": 93.18,
+          "ci_95": {
+            "low_pct": 81.77,
+            "high_pct": 97.65
+          }
+        },
+        "phone": {
+          "total": 59,
+          "tp": 57,
+          "fn": 2,
+          "recall_pct": 96.61,
+          "ci_95": {
+            "low_pct": 88.46,
+            "high_pct": 99.07
+          }
+        },
+        "email": {
+          "total": 60,
+          "tp": 60,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.98,
+            "high_pct": 100.0
+          }
+        },
+        "passport_sg_id": {
+          "total": 8,
+          "tp": 8,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 67.56,
+            "high_pct": 100.0
+          }
+        },
+        "unlabeled_third_party_name": {
+          "total": 23,
+          "tp": 22,
+          "fn": 1,
+          "recall_pct": 95.65,
+          "ci_95": {
+            "low_pct": 79.01,
+            "high_pct": 99.23
+          }
+        }
+      },
+      "clinical_by_category": {
+        "clinical_date": {
+          "total": 70,
+          "preserved": 0,
+          "over_redacted": 70,
+          "preservation_pct": 0.0,
+          "ci_95": {
+            "low_pct": 0.0,
+            "high_pct": 5.2
+          }
+        },
+        "bp_ratio": {
+          "total": 60,
+          "preserved": 60,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.98,
+            "high_pct": 100.0
+          }
+        },
+        "lab_numeric": {
+          "total": 44,
+          "preserved": 44,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 91.97,
+            "high_pct": 100.0
+          }
+        },
+        "six_digit_count": {
+          "total": 27,
+          "preserved": 0,
+          "over_redacted": 27,
+          "preservation_pct": 0.0,
+          "ci_95": {
+            "low_pct": 0.0,
+            "high_pct": 12.46
+          }
+        },
+        "medication_dosage": {
+          "total": 68,
+          "preserved": 65,
+          "over_redacted": 3,
+          "preservation_pct": 95.59,
+          "ci_95": {
+            "low_pct": 87.81,
+            "high_pct": 98.49
+          }
+        },
+        "clinical_inequality": {
+          "total": 19,
+          "preserved": 18,
+          "over_redacted": 1,
+          "preservation_pct": 94.74,
+          "ci_95": {
+            "low_pct": 75.36,
+            "high_pct": 99.06
+          }
+        },
+        "clinical_acronym": {
+          "total": 10,
+          "preserved": 10,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 72.25,
+            "high_pct": 100.0
+          }
+        }
+      },
+      "sample_over_redacted": [
+        {
+          "note_id": 1,
+          "type": "clinical_date",
+          "value": "2026-08-14"
+        },
+        {
+          "note_id": 1,
+          "type": "clinical_date",
+          "value": "14/11/2026"
+        },
+        {
+          "note_id": 1,
+          "type": "six_digit_count",
+          "value": "245000"
+        },
+        {
+          "note_id": 2,
+          "type": "clinical_date",
+          "value": "02/09/2026"
+        },
+        {
+          "note_id": 2,
+          "type": "clinical_date",
+          "value": "16-09-2026"
+        },
+        {
+          "note_id": 2,
+          "type": "six_digit_count",
+          "value": "289000"
+        },
+        {
+          "note_id": 3,
+          "type": "clinical_date",
+          "value": "2026-07-19"
+        },
+        {
+          "note_id": 4,
+          "type": "clinical_date",
+          "value": "2026-09-05"
+        },
+        {
+          "note_id": 5,
+          "type": "clinical_date",
+          "value": "2026-06-11"
+        },
+        {
+          "note_id": 5,
+          "type": "clinical_date",
+          "value": "03/03/2026"
+        },
+        {
+          "note_id": 6,
+          "type": "clinical_date",
+          "value": "2026-08-22"
+        },
+        {
+          "note_id": 7,
+          "type": "clinical_date",
+          "value": "18/08/2026"
+        }
+      ],
+      "sample_missed_pii": [
+        {
+          "note_id": 4,
+          "type": "unlabeled_third_party_name",
+          "value": "Le Thi Lan"
+        },
+        {
+          "note_id": 6,
+          "type": "labeled_pii_and_dob",
+          "value": "No 18 Jalan Bukit Bintang 55100 Kuala Lumpur"
+        },
+        {
+          "note_id": 12,
+          "type": "phone",
+          "value": "+65 9123 4567"
+        },
+        {
+          "note_id": 22,
+          "type": "unlabeled_patient_name",
+          "value": "Lim Hui Fen"
+        },
+        {
+          "note_id": 28,
+          "type": "unlabeled_patient_name",
+          "value": "Ng Poh Yee"
+        },
+        {
+          "note_id": 41,
+          "type": "unlabeled_patient_name",
+          "value": "Ng"
+        },
+        {
+          "note_id": 49,
+          "type": "phone",
+          "value": "+65 9876 5432"
+        },
+        {
+          "note_id": 51,
+          "type": "labeled_pii_and_dob",
+          "value": "Lot 42 Jalan Ampang 50450 Kuala Lumpur"
+        }
+      ]
+    },
+    {
+      "pipeline": "UCSF Philter 1.0.3 (+ Profile Blocklist)",
+      "notes_evaluated": 60,
+      "total_pii_entities": 339,
+      "total_clinical_entities": 298,
+      "total_nondate_clinical_entities": 228,
+      "tp": 334,
+      "fn_leaked_pii": 5,
+      "fp_over_redacted_clinical": 101,
+      "fp_over_redacted_nondate_clinical": 31,
+      "tn_preserved_clinical": 197,
+      "tn_preserved_nondate_clinical": 197,
+      "recall_pct": 98.53,
+      "recall_ci_95": {
+        "low_pct": 96.59,
+        "high_pct": 99.37
+      },
+      "patient_owned_pii_tp": 312,
+      "patient_owned_pii_total": 316,
+      "patient_owned_pii_recall_pct": 98.73,
+      "third_party_pii_tp": 22,
+      "third_party_pii_total": 23,
+      "third_party_pii_recall_pct": 95.65,
+      "precision_annotated_all_pct": 76.78,
+      "f1_annotated_all_pct": 86.3,
+      "f2_annotated_all_pct": 93.24,
+      "clinical_preservation_all_pct": 66.11,
+      "precision_nondate_pct": 91.51,
+      "f1_nondate_pct": 94.89,
+      "f2_nondate_pct": 97.04,
+      "clinical_preservation_nondate_pct": 86.4,
+      "full_note_non_pii_tokens_all": 2477,
+      "full_note_fp_tokens_all": 296,
+      "full_note_precision_all_pct": 53.02,
+      "full_note_f1_all_pct": 68.94,
+      "full_note_non_pii_tokens_nondate": 2289,
+      "full_note_fp_tokens_nondate": 109,
+      "full_note_precision_nondate_pct": 75.4,
+      "full_note_f1_nondate_pct": 85.42,
+      "full_note_token_preservation_nondate_pct": 95.24,
+      "pure_token_total_pii": 861,
+      "pure_token_tp": 816,
+      "pure_token_fn": 45,
+      "pure_token_recall_pct": 94.77,
+      "pure_token_precision_all_pct": 73.38,
+      "pure_token_f1_all_pct": 82.72,
+      "pure_token_precision_nondate_pct": 88.22,
+      "pure_token_f1_nondate_pct": 91.38,
+      "pure_token_f2_nondate_pct": 93.39,
+      "fp_token_breakdown": {
+        "clinical_dates": 187,
+        "six_digit_counts": 27,
+        "medication_dosages": 4,
+        "labs_vitals_acronyms": 1,
+        "general_prose_words": 77
+      },
+      "cluster_bootstrap_ci_95": {
+        "n_boot": 2000,
+        "cluster_unit": "clinical_note (M=60)",
+        "entity_recall_pct": {
+          "low_pct": 97.31,
+          "high_pct": 99.7
+        },
+        "clinical_preservation_nondate_pct": {
+          "low_pct": 82.82,
+          "high_pct": 89.91
+        },
+        "pure_token_recall_pct": {
+          "low_pct": 93.13,
+          "high_pct": 96.4
+        },
+        "pure_token_precision_nondate_pct": {
+          "low_pct": 85.65,
+          "high_pct": 90.61
+        },
+        "pure_token_f1_nondate_pct": {
+          "low_pct": 89.91,
+          "high_pct": 92.75
+        },
+        "pure_token_f2_nondate_pct": {
+          "low_pct": 91.97,
+          "high_pct": 94.64
+        }
+      },
+      "latency_ms_per_note": {
+        "mean": 41.858,
+        "p95": 41.858
+      },
+      "pii_by_category": {
+        "labeled_pii_and_dob": {
+          "total": 44,
+          "tp": 42,
+          "fn": 2,
+          "recall_pct": 95.45,
+          "ci_95": {
+            "low_pct": 84.87,
+            "high_pct": 98.74
+          }
+        },
+        "malaysian_mykad": {
+          "total": 52,
+          "tp": 52,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.12,
+            "high_pct": 100.0
+          }
+        },
+        "mrn_pid": {
+          "total": 49,
+          "tp": 49,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 92.73,
+            "high_pct": 100.0
+          }
+        },
+        "unlabeled_patient_name": {
+          "total": 44,
+          "tp": 44,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 91.97,
+            "high_pct": 100.0
+          }
+        },
+        "phone": {
+          "total": 59,
+          "tp": 57,
+          "fn": 2,
+          "recall_pct": 96.61,
+          "ci_95": {
+            "low_pct": 88.46,
+            "high_pct": 99.07
+          }
+        },
+        "email": {
+          "total": 60,
+          "tp": 60,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.98,
+            "high_pct": 100.0
+          }
+        },
+        "passport_sg_id": {
+          "total": 8,
+          "tp": 8,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 67.56,
+            "high_pct": 100.0
+          }
+        },
+        "unlabeled_third_party_name": {
+          "total": 23,
+          "tp": 22,
+          "fn": 1,
+          "recall_pct": 95.65,
+          "ci_95": {
+            "low_pct": 79.01,
+            "high_pct": 99.23
+          }
+        }
+      },
+      "clinical_by_category": {
+        "clinical_date": {
+          "total": 70,
+          "preserved": 0,
+          "over_redacted": 70,
+          "preservation_pct": 0.0,
+          "ci_95": {
+            "low_pct": 0.0,
+            "high_pct": 5.2
+          }
+        },
+        "bp_ratio": {
+          "total": 60,
+          "preserved": 60,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.98,
+            "high_pct": 100.0
+          }
+        },
+        "lab_numeric": {
+          "total": 44,
+          "preserved": 44,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 91.97,
+            "high_pct": 100.0
+          }
+        },
+        "six_digit_count": {
+          "total": 27,
+          "preserved": 0,
+          "over_redacted": 27,
+          "preservation_pct": 0.0,
+          "ci_95": {
+            "low_pct": 0.0,
+            "high_pct": 12.46
+          }
+        },
+        "medication_dosage": {
+          "total": 68,
+          "preserved": 65,
+          "over_redacted": 3,
+          "preservation_pct": 95.59,
+          "ci_95": {
+            "low_pct": 87.81,
+            "high_pct": 98.49
+          }
+        },
+        "clinical_inequality": {
+          "total": 19,
+          "preserved": 18,
+          "over_redacted": 1,
+          "preservation_pct": 94.74,
+          "ci_95": {
+            "low_pct": 75.36,
+            "high_pct": 99.06
+          }
+        },
+        "clinical_acronym": {
+          "total": 10,
+          "preserved": 10,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 72.25,
+            "high_pct": 100.0
+          }
+        }
+      },
+      "sample_over_redacted": [
+        {
+          "note_id": 1,
+          "type": "clinical_date",
+          "value": "2026-08-14"
+        },
+        {
+          "note_id": 1,
+          "type": "clinical_date",
+          "value": "14/11/2026"
+        },
+        {
+          "note_id": 1,
+          "type": "six_digit_count",
+          "value": "245000"
+        },
+        {
+          "note_id": 2,
+          "type": "clinical_date",
+          "value": "02/09/2026"
+        },
+        {
+          "note_id": 2,
+          "type": "clinical_date",
+          "value": "16-09-2026"
+        },
+        {
+          "note_id": 2,
+          "type": "six_digit_count",
+          "value": "289000"
+        },
+        {
+          "note_id": 3,
+          "type": "clinical_date",
+          "value": "2026-07-19"
+        },
+        {
+          "note_id": 4,
+          "type": "clinical_date",
+          "value": "2026-09-05"
+        },
+        {
+          "note_id": 5,
+          "type": "clinical_date",
+          "value": "2026-06-11"
+        },
+        {
+          "note_id": 5,
+          "type": "clinical_date",
+          "value": "03/03/2026"
+        },
+        {
+          "note_id": 6,
+          "type": "clinical_date",
+          "value": "2026-08-22"
+        },
+        {
+          "note_id": 7,
+          "type": "clinical_date",
+          "value": "18/08/2026"
+        }
+      ],
+      "sample_missed_pii": [
+        {
+          "note_id": 4,
+          "type": "unlabeled_third_party_name",
+          "value": "Le Thi Lan"
+        },
+        {
+          "note_id": 6,
+          "type": "labeled_pii_and_dob",
+          "value": "No 18 Jalan Bukit Bintang 55100 Kuala Lumpur"
+        },
+        {
+          "note_id": 12,
+          "type": "phone",
+          "value": "+65 9123 4567"
+        },
+        {
+          "note_id": 49,
+          "type": "phone",
+          "value": "+65 9876 5432"
+        },
+        {
+          "note_id": 51,
+          "type": "labeled_pii_and_dob",
+          "value": "Lot 42 Jalan Ampang 50450 Kuala Lumpur"
+        }
+      ]
+    },
+    {
+      "pipeline": "Microsoft Presidio 2.2.366 (Default Blind)",
+      "notes_evaluated": 60,
+      "total_pii_entities": 339,
+      "total_clinical_entities": 298,
+      "total_nondate_clinical_entities": 228,
+      "tp": 262,
+      "fn_leaked_pii": 77,
+      "fp_over_redacted_clinical": 127,
+      "fp_over_redacted_nondate_clinical": 57,
+      "tn_preserved_clinical": 171,
+      "tn_preserved_nondate_clinical": 171,
+      "recall_pct": 77.29,
+      "recall_ci_95": {
+        "low_pct": 72.53,
+        "high_pct": 81.43
+      },
+      "patient_owned_pii_tp": 240,
+      "patient_owned_pii_total": 316,
+      "patient_owned_pii_recall_pct": 75.95,
+      "third_party_pii_tp": 22,
+      "third_party_pii_total": 23,
+      "third_party_pii_recall_pct": 95.65,
+      "precision_annotated_all_pct": 67.35,
+      "f1_annotated_all_pct": 71.98,
+      "f2_annotated_all_pct": 75.07,
+      "clinical_preservation_all_pct": 57.38,
+      "precision_nondate_pct": 82.13,
+      "f1_nondate_pct": 79.64,
+      "f2_nondate_pct": 78.21,
+      "clinical_preservation_nondate_pct": 75.0,
+      "full_note_non_pii_tokens_all": 2477,
+      "full_note_fp_tokens_all": 414,
+      "full_note_precision_all_pct": 38.76,
+      "full_note_f1_all_pct": 51.63,
+      "full_note_non_pii_tokens_nondate": 2289,
+      "full_note_fp_tokens_nondate": 227,
+      "full_note_precision_nondate_pct": 53.58,
+      "full_note_f1_nondate_pct": 63.29,
+      "full_note_token_preservation_nondate_pct": 90.08,
+      "pure_token_total_pii": 861,
+      "pure_token_tp": 562,
+      "pure_token_fn": 299,
+      "pure_token_recall_pct": 65.27,
+      "pure_token_precision_all_pct": 57.58,
+      "pure_token_f1_all_pct": 61.19,
+      "pure_token_precision_nondate_pct": 71.23,
+      "pure_token_f1_nondate_pct": 68.12,
+      "pure_token_f2_nondate_pct": 66.38,
+      "fp_token_breakdown": {
+        "clinical_dates": 187,
+        "six_digit_counts": 27,
+        "medication_dosages": 33,
+        "labs_vitals_acronyms": 2,
+        "general_prose_words": 165
+      },
+      "cluster_bootstrap_ci_95": {
+        "n_boot": 2000,
+        "cluster_unit": "clinical_note (M=60)",
+        "entity_recall_pct": {
+          "low_pct": 73.09,
+          "high_pct": 81.31
+        },
+        "clinical_preservation_nondate_pct": {
+          "low_pct": 70.56,
+          "high_pct": 79.56
+        },
+        "pure_token_recall_pct": {
+          "low_pct": 62.03,
+          "high_pct": 68.45
+        },
+        "pure_token_precision_nondate_pct": {
+          "low_pct": 67.77,
+          "high_pct": 74.93
+        },
+        "pure_token_f1_nondate_pct": {
+          "low_pct": 65.85,
+          "high_pct": 70.49
+        },
+        "pure_token_f2_nondate_pct": {
+          "low_pct": 63.7,
+          "high_pct": 69.08
+        }
+      },
+      "latency_ms_per_note": {
+        "mean": 30.131,
+        "p95": 41.732
+      },
+      "pii_by_category": {
+        "labeled_pii_and_dob": {
+          "total": 44,
+          "tp": 34,
+          "fn": 10,
+          "recall_pct": 77.27,
+          "ci_95": {
+            "low_pct": 63.01,
+            "high_pct": 87.16
+          }
+        },
+        "malaysian_mykad": {
+          "total": 52,
+          "tp": 52,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.12,
+            "high_pct": 100.0
+          }
+        },
+        "mrn_pid": {
+          "total": 49,
+          "tp": 30,
+          "fn": 19,
+          "recall_pct": 61.22,
+          "ci_95": {
+            "low_pct": 47.25,
+            "high_pct": 73.57
+          }
+        },
+        "unlabeled_patient_name": {
+          "total": 44,
+          "tp": 23,
+          "fn": 21,
+          "recall_pct": 52.27,
+          "ci_95": {
+            "low_pct": 37.94,
+            "high_pct": 66.25
+          }
+        },
+        "phone": {
+          "total": 59,
+          "tp": 59,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.89,
+            "high_pct": 100.0
+          }
+        },
+        "email": {
+          "total": 60,
+          "tp": 37,
+          "fn": 23,
+          "recall_pct": 61.67,
+          "ci_95": {
+            "low_pct": 49.02,
+            "high_pct": 72.91
+          }
+        },
+        "passport_sg_id": {
+          "total": 8,
+          "tp": 5,
+          "fn": 3,
+          "recall_pct": 62.5,
+          "ci_95": {
+            "low_pct": 30.57,
+            "high_pct": 86.32
+          }
+        },
+        "unlabeled_third_party_name": {
+          "total": 23,
+          "tp": 22,
+          "fn": 1,
+          "recall_pct": 95.65,
+          "ci_95": {
+            "low_pct": 79.01,
+            "high_pct": 99.23
+          }
+        }
+      },
+      "clinical_by_category": {
+        "clinical_date": {
+          "total": 70,
+          "preserved": 0,
+          "over_redacted": 70,
+          "preservation_pct": 0.0,
+          "ci_95": {
+            "low_pct": 0.0,
+            "high_pct": 5.2
+          }
+        },
+        "bp_ratio": {
+          "total": 60,
+          "preserved": 60,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.98,
+            "high_pct": 100.0
+          }
+        },
+        "lab_numeric": {
+          "total": 44,
+          "preserved": 44,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 91.97,
+            "high_pct": 100.0
+          }
+        },
+        "six_digit_count": {
+          "total": 27,
+          "preserved": 0,
+          "over_redacted": 27,
+          "preservation_pct": 0.0,
+          "ci_95": {
+            "low_pct": 0.0,
+            "high_pct": 12.46
+          }
+        },
+        "medication_dosage": {
+          "total": 68,
+          "preserved": 40,
+          "over_redacted": 28,
+          "preservation_pct": 58.82,
+          "ci_95": {
+            "low_pct": 46.96,
+            "high_pct": 69.74
+          }
+        },
+        "clinical_inequality": {
+          "total": 19,
+          "preserved": 18,
+          "over_redacted": 1,
+          "preservation_pct": 94.74,
+          "ci_95": {
+            "low_pct": 75.36,
+            "high_pct": 99.06
+          }
+        },
+        "clinical_acronym": {
+          "total": 10,
+          "preserved": 9,
+          "over_redacted": 1,
+          "preservation_pct": 90.0,
+          "ci_95": {
+            "low_pct": 59.58,
+            "high_pct": 98.21
+          }
+        }
+      },
+      "sample_over_redacted": [
+        {
+          "note_id": 1,
+          "type": "clinical_date",
+          "value": "2026-08-14"
+        },
+        {
+          "note_id": 1,
+          "type": "clinical_date",
+          "value": "14/11/2026"
+        },
+        {
+          "note_id": 1,
+          "type": "six_digit_count",
+          "value": "245000"
+        },
+        {
+          "note_id": 1,
+          "type": "medication_dosage",
+          "value": "Empagliflozin 10mg OD"
+        },
+        {
+          "note_id": 2,
+          "type": "clinical_date",
+          "value": "02/09/2026"
+        },
+        {
+          "note_id": 2,
+          "type": "clinical_date",
+          "value": "16-09-2026"
+        },
+        {
+          "note_id": 2,
+          "type": "six_digit_count",
+          "value": "289000"
+        },
+        {
+          "note_id": 3,
+          "type": "clinical_date",
+          "value": "2026-07-19"
+        },
+        {
+          "note_id": 3,
+          "type": "medication_dosage",
+          "value": "Carbimazole 15mg OD"
+        },
+        {
+          "note_id": 4,
+          "type": "clinical_date",
+          "value": "2026-09-05"
+        },
+        {
+          "note_id": 4,
+          "type": "medication_dosage",
+          "value": "Glargine 18 IU"
+        },
+        {
+          "note_id": 4,
+          "type": "medication_dosage",
+          "value": "Aspart 6 IU TDS"
+        }
+      ],
+      "sample_missed_pii": [
+        {
+          "note_id": 1,
+          "type": "labeled_pii_and_dob",
+          "value": "Ahmad Faizal bin Rahman"
+        },
+        {
+          "note_id": 1,
+          "type": "mrn_pid",
+          "value": "MRN-KLH90421"
+        },
+        {
+          "note_id": 1,
+          "type": "unlabeled_patient_name",
+          "value": "Ahmad Faizal"
+        },
+        {
+          "note_id": 1,
+          "type": "email",
+          "value": "faizal.rahman88@mail.example"
+        },
+        {
+          "note_id": 5,
+          "type": "mrn_pid",
+          "value": "MRN-IJN55102"
+        },
+        {
+          "note_id": 6,
+          "type": "labeled_pii_and_dob",
+          "value": "No 18 Jalan Bukit Bintang 55100 Kuala Lumpur"
+        },
+        {
+          "note_id": 7,
+          "type": "mrn_pid",
+          "value": "MRN882941"
+        },
+        {
+          "note_id": 7,
+          "type": "email",
+          "value": "sitihajar79@mail.test"
+        },
+        {
+          "note_id": 8,
+          "type": "unlabeled_patient_name",
+          "value": "David Henderson"
+        },
+        {
+          "note_id": 8,
+          "type": "email",
+          "value": "d.henderson@ukmail.test"
+        },
+        {
+          "note_id": 11,
+          "type": "mrn_pid",
+          "value": "MRN-QEH10294"
+        },
+        {
+          "note_id": 12,
+          "type": "passport_sg_id",
+          "value": "S8512345D"
+        }
+      ]
+    },
+    {
+      "pipeline": "Microsoft Presidio 2.2.366 (+ Profile Deny)",
+      "notes_evaluated": 60,
+      "total_pii_entities": 339,
+      "total_clinical_entities": 298,
+      "total_nondate_clinical_entities": 228,
+      "tp": 317,
+      "fn_leaked_pii": 22,
+      "fp_over_redacted_clinical": 127,
+      "fp_over_redacted_nondate_clinical": 57,
+      "tn_preserved_clinical": 171,
+      "tn_preserved_nondate_clinical": 171,
+      "recall_pct": 93.51,
+      "recall_ci_95": {
+        "low_pct": 90.37,
+        "high_pct": 95.68
+      },
+      "patient_owned_pii_tp": 294,
+      "patient_owned_pii_total": 316,
+      "patient_owned_pii_recall_pct": 93.04,
+      "third_party_pii_tp": 23,
+      "third_party_pii_total": 23,
+      "third_party_pii_recall_pct": 100.0,
+      "precision_annotated_all_pct": 71.4,
+      "f1_annotated_all_pct": 80.97,
+      "f2_annotated_all_pct": 88.06,
+      "clinical_preservation_all_pct": 57.38,
+      "precision_nondate_pct": 84.76,
+      "f1_nondate_pct": 88.92,
+      "f2_nondate_pct": 91.62,
+      "clinical_preservation_nondate_pct": 75.0,
+      "full_note_non_pii_tokens_all": 2477,
+      "full_note_fp_tokens_all": 416,
+      "full_note_precision_all_pct": 43.25,
+      "full_note_f1_all_pct": 59.14,
+      "full_note_non_pii_tokens_nondate": 2289,
+      "full_note_fp_tokens_nondate": 228,
+      "full_note_precision_nondate_pct": 58.17,
+      "full_note_f1_nondate_pct": 71.72,
+      "full_note_token_preservation_nondate_pct": 90.04,
+      "pure_token_total_pii": 861,
+      "pure_token_tp": 777,
+      "pure_token_fn": 84,
+      "pure_token_recall_pct": 90.24,
+      "pure_token_precision_all_pct": 65.13,
+      "pure_token_f1_all_pct": 75.66,
+      "pure_token_precision_nondate_pct": 77.31,
+      "pure_token_f1_nondate_pct": 83.28,
+      "pure_token_f2_nondate_pct": 87.32,
+      "fp_token_breakdown": {
+        "clinical_dates": 188,
+        "six_digit_counts": 27,
+        "medication_dosages": 33,
+        "labs_vitals_acronyms": 2,
+        "general_prose_words": 166
+      },
+      "cluster_bootstrap_ci_95": {
+        "n_boot": 2000,
+        "cluster_unit": "clinical_note (M=60)",
+        "entity_recall_pct": {
+          "low_pct": 91.12,
+          "high_pct": 95.77
+        },
+        "clinical_preservation_nondate_pct": {
+          "low_pct": 70.56,
+          "high_pct": 79.56
+        },
+        "pure_token_recall_pct": {
+          "low_pct": 88.26,
+          "high_pct": 91.86
+        },
+        "pure_token_precision_nondate_pct": {
+          "low_pct": 74.11,
+          "high_pct": 80.63
+        },
+        "pure_token_f1_nondate_pct": {
+          "low_pct": 81.28,
+          "high_pct": 85.31
+        },
+        "pure_token_f2_nondate_pct": {
+          "low_pct": 85.65,
+          "high_pct": 88.8
+        }
+      },
+      "latency_ms_per_note": {
+        "mean": 31.604,
+        "p95": 48.113
+      },
+      "pii_by_category": {
+        "labeled_pii_and_dob": {
+          "total": 44,
+          "tp": 41,
+          "fn": 3,
+          "recall_pct": 93.18,
+          "ci_95": {
+            "low_pct": 81.77,
+            "high_pct": 97.65
+          }
+        },
+        "malaysian_mykad": {
+          "total": 52,
+          "tp": 52,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.12,
+            "high_pct": 100.0
+          }
+        },
+        "mrn_pid": {
+          "total": 49,
+          "tp": 30,
+          "fn": 19,
+          "recall_pct": 61.22,
+          "ci_95": {
+            "low_pct": 47.25,
+            "high_pct": 73.57
+          }
+        },
+        "unlabeled_patient_name": {
+          "total": 44,
+          "tp": 44,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 91.97,
+            "high_pct": 100.0
+          }
+        },
+        "phone": {
+          "total": 59,
+          "tp": 59,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.89,
+            "high_pct": 100.0
+          }
+        },
+        "email": {
+          "total": 60,
+          "tp": 60,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.98,
+            "high_pct": 100.0
+          }
+        },
+        "passport_sg_id": {
+          "total": 8,
+          "tp": 8,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 67.56,
+            "high_pct": 100.0
+          }
+        },
+        "unlabeled_third_party_name": {
+          "total": 23,
+          "tp": 23,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 85.69,
+            "high_pct": 100.0
+          }
+        }
+      },
+      "clinical_by_category": {
+        "clinical_date": {
+          "total": 70,
+          "preserved": 0,
+          "over_redacted": 70,
+          "preservation_pct": 0.0,
+          "ci_95": {
+            "low_pct": 0.0,
+            "high_pct": 5.2
+          }
+        },
+        "bp_ratio": {
+          "total": 60,
+          "preserved": 60,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.98,
+            "high_pct": 100.0
+          }
+        },
+        "lab_numeric": {
+          "total": 44,
+          "preserved": 44,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 91.97,
+            "high_pct": 100.0
+          }
+        },
+        "six_digit_count": {
+          "total": 27,
+          "preserved": 0,
+          "over_redacted": 27,
+          "preservation_pct": 0.0,
+          "ci_95": {
+            "low_pct": 0.0,
+            "high_pct": 12.46
+          }
+        },
+        "medication_dosage": {
+          "total": 68,
+          "preserved": 40,
+          "over_redacted": 28,
+          "preservation_pct": 58.82,
+          "ci_95": {
+            "low_pct": 46.96,
+            "high_pct": 69.74
+          }
+        },
+        "clinical_inequality": {
+          "total": 19,
+          "preserved": 18,
+          "over_redacted": 1,
+          "preservation_pct": 94.74,
+          "ci_95": {
+            "low_pct": 75.36,
+            "high_pct": 99.06
+          }
+        },
+        "clinical_acronym": {
+          "total": 10,
+          "preserved": 9,
+          "over_redacted": 1,
+          "preservation_pct": 90.0,
+          "ci_95": {
+            "low_pct": 59.58,
+            "high_pct": 98.21
+          }
+        }
+      },
+      "sample_over_redacted": [
+        {
+          "note_id": 1,
+          "type": "clinical_date",
+          "value": "2026-08-14"
+        },
+        {
+          "note_id": 1,
+          "type": "clinical_date",
+          "value": "14/11/2026"
+        },
+        {
+          "note_id": 1,
+          "type": "six_digit_count",
+          "value": "245000"
+        },
+        {
+          "note_id": 1,
+          "type": "medication_dosage",
+          "value": "Empagliflozin 10mg OD"
+        },
+        {
+          "note_id": 2,
+          "type": "clinical_date",
+          "value": "02/09/2026"
+        },
+        {
+          "note_id": 2,
+          "type": "clinical_date",
+          "value": "16-09-2026"
+        },
+        {
+          "note_id": 2,
+          "type": "six_digit_count",
+          "value": "289000"
+        },
+        {
+          "note_id": 3,
+          "type": "clinical_date",
+          "value": "2026-07-19"
+        },
+        {
+          "note_id": 3,
+          "type": "medication_dosage",
+          "value": "Carbimazole 15mg OD"
+        },
+        {
+          "note_id": 4,
+          "type": "clinical_date",
+          "value": "2026-09-05"
+        },
+        {
+          "note_id": 4,
+          "type": "medication_dosage",
+          "value": "Glargine 18 IU"
+        },
+        {
+          "note_id": 4,
+          "type": "medication_dosage",
+          "value": "Aspart 6 IU TDS"
+        }
+      ],
+      "sample_missed_pii": [
+        {
+          "note_id": 1,
+          "type": "mrn_pid",
+          "value": "MRN-KLH90421"
+        },
+        {
+          "note_id": 5,
+          "type": "mrn_pid",
+          "value": "MRN-IJN55102"
+        },
+        {
+          "note_id": 6,
+          "type": "labeled_pii_and_dob",
+          "value": "No 18 Jalan Bukit Bintang 55100 Kuala Lumpur"
+        },
+        {
+          "note_id": 7,
+          "type": "mrn_pid",
+          "value": "MRN882941"
+        },
+        {
+          "note_id": 11,
+          "type": "mrn_pid",
+          "value": "MRN-QEH10294"
+        },
+        {
+          "note_id": 14,
+          "type": "mrn_pid",
+          "value": "MRN-SGH44901"
+        },
+        {
+          "note_id": 17,
+          "type": "mrn_pid",
+          "value": "MRN-HKL22891"
+        },
+        {
+          "note_id": 22,
+          "type": "mrn_pid",
+          "value": "MRN-HSA39104"
+        },
+        {
+          "note_id": 25,
+          "type": "mrn_pid",
+          "value": "MRN-IKN88321"
+        },
+        {
+          "note_id": 29,
+          "type": "mrn_pid",
+          "value": "MRN-HTAR7712"
+        },
+        {
+          "note_id": 33,
+          "type": "mrn_pid",
+          "value": "MRN-UMMC5409"
+        },
+        {
+          "note_id": 37,
+          "type": "mrn_pid",
+          "value": "MRN-HSB60192"
+        }
+      ]
+    },
+    {
+      "pipeline": "Microsoft Presidio 2.2.366 (+ Profile + Custom MY/MRN)",
+      "notes_evaluated": 60,
+      "total_pii_entities": 339,
+      "total_clinical_entities": 298,
+      "total_nondate_clinical_entities": 228,
+      "tp": 337,
+      "fn_leaked_pii": 2,
+      "fp_over_redacted_clinical": 127,
+      "fp_over_redacted_nondate_clinical": 57,
+      "tn_preserved_clinical": 171,
+      "tn_preserved_nondate_clinical": 171,
+      "recall_pct": 99.41,
+      "recall_ci_95": {
+        "low_pct": 97.87,
+        "high_pct": 99.84
+      },
+      "patient_owned_pii_tp": 314,
+      "patient_owned_pii_total": 316,
+      "patient_owned_pii_recall_pct": 99.37,
+      "third_party_pii_tp": 23,
+      "third_party_pii_total": 23,
+      "third_party_pii_recall_pct": 100.0,
+      "precision_annotated_all_pct": 72.63,
+      "f1_annotated_all_pct": 83.94,
+      "f2_annotated_all_pct": 92.58,
+      "clinical_preservation_all_pct": 57.38,
+      "precision_nondate_pct": 85.53,
+      "f1_nondate_pct": 91.95,
+      "f2_nondate_pct": 96.29,
+      "clinical_preservation_nondate_pct": 75.0,
+      "full_note_non_pii_tokens_all": 2477,
+      "full_note_fp_tokens_all": 417,
+      "full_note_precision_all_pct": 44.69,
+      "full_note_f1_all_pct": 61.67,
+      "full_note_non_pii_tokens_nondate": 2289,
+      "full_note_fp_tokens_nondate": 229,
+      "full_note_precision_nondate_pct": 59.54,
+      "full_note_f1_nondate_pct": 74.48,
+      "full_note_token_preservation_nondate_pct": 90.0,
+      "pure_token_total_pii": 861,
+      "pure_token_tp": 844,
+      "pure_token_fn": 17,
+      "pure_token_recall_pct": 98.03,
+      "pure_token_precision_all_pct": 66.93,
+      "pure_token_f1_all_pct": 79.55,
+      "pure_token_precision_nondate_pct": 78.66,
+      "pure_token_f1_nondate_pct": 87.28,
+      "pure_token_f2_nondate_pct": 93.42,
+      "fp_token_breakdown": {
+        "clinical_dates": 188,
+        "six_digit_counts": 27,
+        "medication_dosages": 33,
+        "labs_vitals_acronyms": 2,
+        "general_prose_words": 167
+      },
+      "cluster_bootstrap_ci_95": {
+        "n_boot": 2000,
+        "cluster_unit": "clinical_note (M=60)",
+        "entity_recall_pct": {
+          "low_pct": 98.52,
+          "high_pct": 100.0
+        },
+        "clinical_preservation_nondate_pct": {
+          "low_pct": 70.56,
+          "high_pct": 79.56
+        },
+        "pure_token_recall_pct": {
+          "low_pct": 96.09,
+          "high_pct": 99.53
+        },
+        "pure_token_precision_nondate_pct": {
+          "low_pct": 75.6,
+          "high_pct": 81.68
+        },
+        "pure_token_f1_nondate_pct": {
+          "low_pct": 85.37,
+          "high_pct": 89.17
+        },
+        "pure_token_f2_nondate_pct": {
+          "low_pct": 91.91,
+          "high_pct": 94.75
+        }
+      },
+      "latency_ms_per_note": {
+        "mean": 27.745,
+        "p95": 38.834
+      },
+      "pii_by_category": {
+        "labeled_pii_and_dob": {
+          "total": 44,
+          "tp": 42,
+          "fn": 2,
+          "recall_pct": 95.45,
+          "ci_95": {
+            "low_pct": 84.87,
+            "high_pct": 98.74
+          }
+        },
+        "malaysian_mykad": {
+          "total": 52,
+          "tp": 52,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.12,
+            "high_pct": 100.0
+          }
+        },
+        "mrn_pid": {
+          "total": 49,
+          "tp": 49,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 92.73,
+            "high_pct": 100.0
+          }
+        },
+        "unlabeled_patient_name": {
+          "total": 44,
+          "tp": 44,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 91.97,
+            "high_pct": 100.0
+          }
+        },
+        "phone": {
+          "total": 59,
+          "tp": 59,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.89,
+            "high_pct": 100.0
+          }
+        },
+        "email": {
+          "total": 60,
+          "tp": 60,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.98,
+            "high_pct": 100.0
+          }
+        },
+        "passport_sg_id": {
+          "total": 8,
+          "tp": 8,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 67.56,
+            "high_pct": 100.0
+          }
+        },
+        "unlabeled_third_party_name": {
+          "total": 23,
+          "tp": 23,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 85.69,
+            "high_pct": 100.0
+          }
+        }
+      },
+      "clinical_by_category": {
+        "clinical_date": {
+          "total": 70,
+          "preserved": 0,
+          "over_redacted": 70,
+          "preservation_pct": 0.0,
+          "ci_95": {
+            "low_pct": 0.0,
+            "high_pct": 5.2
+          }
+        },
+        "bp_ratio": {
+          "total": 60,
+          "preserved": 60,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.98,
+            "high_pct": 100.0
+          }
+        },
+        "lab_numeric": {
+          "total": 44,
+          "preserved": 44,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 91.97,
+            "high_pct": 100.0
+          }
+        },
+        "six_digit_count": {
+          "total": 27,
+          "preserved": 0,
+          "over_redacted": 27,
+          "preservation_pct": 0.0,
+          "ci_95": {
+            "low_pct": 0.0,
+            "high_pct": 12.46
+          }
+        },
+        "medication_dosage": {
+          "total": 68,
+          "preserved": 40,
+          "over_redacted": 28,
+          "preservation_pct": 58.82,
+          "ci_95": {
+            "low_pct": 46.96,
+            "high_pct": 69.74
+          }
+        },
+        "clinical_inequality": {
+          "total": 19,
+          "preserved": 18,
+          "over_redacted": 1,
+          "preservation_pct": 94.74,
+          "ci_95": {
+            "low_pct": 75.36,
+            "high_pct": 99.06
+          }
+        },
+        "clinical_acronym": {
+          "total": 10,
+          "preserved": 9,
+          "over_redacted": 1,
+          "preservation_pct": 90.0,
+          "ci_95": {
+            "low_pct": 59.58,
+            "high_pct": 98.21
+          }
+        }
+      },
+      "sample_over_redacted": [
+        {
+          "note_id": 1,
+          "type": "clinical_date",
+          "value": "2026-08-14"
+        },
+        {
+          "note_id": 1,
+          "type": "clinical_date",
+          "value": "14/11/2026"
+        },
+        {
+          "note_id": 1,
+          "type": "six_digit_count",
+          "value": "245000"
+        },
+        {
+          "note_id": 1,
+          "type": "medication_dosage",
+          "value": "Empagliflozin 10mg OD"
+        },
+        {
+          "note_id": 2,
+          "type": "clinical_date",
+          "value": "02/09/2026"
+        },
+        {
+          "note_id": 2,
+          "type": "clinical_date",
+          "value": "16-09-2026"
+        },
+        {
+          "note_id": 2,
+          "type": "six_digit_count",
+          "value": "289000"
+        },
+        {
+          "note_id": 3,
+          "type": "clinical_date",
+          "value": "2026-07-19"
+        },
+        {
+          "note_id": 3,
+          "type": "medication_dosage",
+          "value": "Carbimazole 15mg OD"
+        },
+        {
+          "note_id": 4,
+          "type": "clinical_date",
+          "value": "2026-09-05"
+        },
+        {
+          "note_id": 4,
+          "type": "medication_dosage",
+          "value": "Glargine 18 IU"
+        },
+        {
+          "note_id": 4,
+          "type": "medication_dosage",
+          "value": "Aspart 6 IU TDS"
+        }
+      ],
+      "sample_missed_pii": [
+        {
+          "note_id": 6,
+          "type": "labeled_pii_and_dob",
+          "value": "No 18 Jalan Bukit Bintang 55100 Kuala Lumpur"
+        },
+        {
+          "note_id": 51,
+          "type": "labeled_pii_and_dob",
+          "value": "Lot 42 Jalan Ampang 50450 Kuala Lumpur"
+        }
+      ]
+    },
+    {
+      "pipeline": "Scrubadub 2.0.1 (Default Blind)",
+      "notes_evaluated": 60,
+      "total_pii_entities": 339,
+      "total_clinical_entities": 298,
+      "total_nondate_clinical_entities": 228,
+      "tp": 122,
+      "fn_leaked_pii": 217,
+      "fp_over_redacted_clinical": 0,
+      "fp_over_redacted_nondate_clinical": 0,
+      "tn_preserved_clinical": 298,
+      "tn_preserved_nondate_clinical": 228,
+      "recall_pct": 35.99,
+      "recall_ci_95": {
+        "low_pct": 31.06,
+        "high_pct": 41.23
+      },
+      "patient_owned_pii_tp": 122,
+      "patient_owned_pii_total": 316,
+      "patient_owned_pii_recall_pct": 38.61,
+      "third_party_pii_tp": 0,
+      "third_party_pii_total": 23,
+      "third_party_pii_recall_pct": 0.0,
+      "precision_annotated_all_pct": 100.0,
+      "f1_annotated_all_pct": 52.93,
+      "f2_annotated_all_pct": 41.27,
+      "clinical_preservation_all_pct": 100.0,
+      "precision_nondate_pct": 100.0,
+      "f1_nondate_pct": 52.93,
+      "f2_nondate_pct": 41.27,
+      "clinical_preservation_nondate_pct": 100.0,
+      "full_note_non_pii_tokens_all": 2477,
+      "full_note_fp_tokens_all": 3,
+      "full_note_precision_all_pct": 97.6,
+      "full_note_f1_all_pct": 52.59,
+      "full_note_non_pii_tokens_nondate": 2289,
+      "full_note_fp_tokens_nondate": 3,
+      "full_note_precision_nondate_pct": 97.6,
+      "full_note_f1_nondate_pct": 52.59,
+      "full_note_token_preservation_nondate_pct": 99.87,
+      "pure_token_total_pii": 861,
+      "pure_token_tp": 401,
+      "pure_token_fn": 460,
+      "pure_token_recall_pct": 46.57,
+      "pure_token_precision_all_pct": 99.26,
+      "pure_token_f1_all_pct": 63.4,
+      "pure_token_precision_nondate_pct": 99.26,
+      "pure_token_f1_nondate_pct": 63.4,
+      "pure_token_f2_nondate_pct": 52.1,
+      "fp_token_breakdown": {
+        "clinical_dates": 0,
+        "six_digit_counts": 0,
+        "medication_dosages": 0,
+        "labs_vitals_acronyms": 0,
+        "general_prose_words": 3
+      },
+      "cluster_bootstrap_ci_95": {
+        "n_boot": 2000,
+        "cluster_unit": "clinical_note (M=60)",
+        "entity_recall_pct": {
+          "low_pct": 32.68,
+          "high_pct": 39.46
+        },
+        "clinical_preservation_nondate_pct": {
+          "low_pct": 100.0,
+          "high_pct": 100.0
+        },
+        "pure_token_recall_pct": {
+          "low_pct": 43.53,
+          "high_pct": 49.59
+        },
+        "pure_token_precision_nondate_pct": {
+          "low_pct": 97.74,
+          "high_pct": 100.0
+        },
+        "pure_token_f1_nondate_pct": {
+          "low_pct": 60.44,
+          "high_pct": 66.24
+        },
+        "pure_token_f2_nondate_pct": {
+          "low_pct": 48.99,
+          "high_pct": 55.15
+        }
+      },
+      "latency_ms_per_note": {
+        "mean": 0.799,
+        "p95": 1.439
+      },
+      "pii_by_category": {
+        "labeled_pii_and_dob": {
+          "total": 44,
+          "tp": 0,
+          "fn": 44,
+          "recall_pct": 0.0,
+          "ci_95": {
+            "low_pct": 0.0,
+            "high_pct": 8.03
+          }
+        },
+        "malaysian_mykad": {
+          "total": 52,
+          "tp": 40,
+          "fn": 12,
+          "recall_pct": 76.92,
+          "ci_95": {
+            "low_pct": 63.87,
+            "high_pct": 86.28
+          }
+        },
+        "mrn_pid": {
+          "total": 49,
+          "tp": 0,
+          "fn": 49,
+          "recall_pct": 0.0,
+          "ci_95": {
+            "low_pct": 0.0,
+            "high_pct": 7.27
+          }
+        },
+        "unlabeled_patient_name": {
+          "total": 44,
+          "tp": 0,
+          "fn": 44,
+          "recall_pct": 0.0,
+          "ci_95": {
+            "low_pct": 0.0,
+            "high_pct": 8.03
+          }
+        },
+        "phone": {
+          "total": 59,
+          "tp": 22,
+          "fn": 37,
+          "recall_pct": 37.29,
+          "ci_95": {
+            "low_pct": 26.08,
+            "high_pct": 50.05
+          }
+        },
+        "email": {
+          "total": 60,
+          "tp": 60,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.98,
+            "high_pct": 100.0
+          }
+        },
+        "passport_sg_id": {
+          "total": 8,
+          "tp": 0,
+          "fn": 8,
+          "recall_pct": 0.0,
+          "ci_95": {
+            "low_pct": 0.0,
+            "high_pct": 32.44
+          }
+        },
+        "unlabeled_third_party_name": {
+          "total": 23,
+          "tp": 0,
+          "fn": 23,
+          "recall_pct": 0.0,
+          "ci_95": {
+            "low_pct": 0.0,
+            "high_pct": 14.31
+          }
+        }
+      },
+      "clinical_by_category": {
+        "clinical_date": {
+          "total": 70,
+          "preserved": 70,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 94.8,
+            "high_pct": 100.0
+          }
+        },
+        "bp_ratio": {
+          "total": 60,
+          "preserved": 60,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.98,
+            "high_pct": 100.0
+          }
+        },
+        "lab_numeric": {
+          "total": 44,
+          "preserved": 44,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 91.97,
+            "high_pct": 100.0
+          }
+        },
+        "six_digit_count": {
+          "total": 27,
+          "preserved": 27,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 87.54,
+            "high_pct": 100.0
+          }
+        },
+        "medication_dosage": {
+          "total": 68,
+          "preserved": 68,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 94.65,
+            "high_pct": 100.0
+          }
+        },
+        "clinical_inequality": {
+          "total": 19,
+          "preserved": 19,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 83.18,
+            "high_pct": 100.0
+          }
+        },
+        "clinical_acronym": {
+          "total": 10,
+          "preserved": 10,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 72.25,
+            "high_pct": 100.0
+          }
+        }
+      },
+      "sample_over_redacted": [],
+      "sample_missed_pii": [
+        {
+          "note_id": 1,
+          "type": "labeled_pii_and_dob",
+          "value": "Ahmad Faizal bin Rahman"
+        },
+        {
+          "note_id": 1,
+          "type": "mrn_pid",
+          "value": "MRN-KLH90421"
+        },
+        {
+          "note_id": 1,
+          "type": "unlabeled_patient_name",
+          "value": "Ahmad Faizal"
+        },
+        {
+          "note_id": 2,
+          "type": "malaysian_mykad",
+          "value": "910925075182"
+        },
+        {
+          "note_id": 2,
+          "type": "mrn_pid",
+          "value": "PAT-773104"
+        },
+        {
+          "note_id": 2,
+          "type": "unlabeled_patient_name",
+          "value": "Tan Mei Ling"
+        },
+        {
+          "note_id": 2,
+          "type": "phone",
+          "value": "016-7789021"
+        },
+        {
+          "note_id": 3,
+          "type": "mrn_pid",
+          "value": "UHID-442918"
+        },
+        {
+          "note_id": 3,
+          "type": "unlabeled_patient_name",
+          "value": "Rajesh Kumar"
+        },
+        {
+          "note_id": 4,
+          "type": "passport_sg_id",
+          "value": "A54829103"
+        },
+        {
+          "note_id": 4,
+          "type": "mrn_pid",
+          "value": "PID-882011"
+        },
+        {
+          "note_id": 4,
+          "type": "unlabeled_patient_name",
+          "value": "Nguyen Minh Tuan"
+        }
+      ]
+    },
+    {
+      "pipeline": "spaCy en_core_web_sm + US Regex (Blind)",
+      "notes_evaluated": 60,
+      "total_pii_entities": 339,
+      "total_clinical_entities": 298,
+      "total_nondate_clinical_entities": 228,
+      "tp": 103,
+      "fn_leaked_pii": 236,
+      "fp_over_redacted_clinical": 3,
+      "fp_over_redacted_nondate_clinical": 3,
+      "tn_preserved_clinical": 295,
+      "tn_preserved_nondate_clinical": 225,
+      "recall_pct": 30.38,
+      "recall_ci_95": {
+        "low_pct": 25.73,
+        "high_pct": 35.48
+      },
+      "patient_owned_pii_tp": 85,
+      "patient_owned_pii_total": 316,
+      "patient_owned_pii_recall_pct": 26.9,
+      "third_party_pii_tp": 18,
+      "third_party_pii_total": 23,
+      "third_party_pii_recall_pct": 78.26,
+      "precision_annotated_all_pct": 97.17,
+      "f1_annotated_all_pct": 46.29,
+      "f2_annotated_all_pct": 35.23,
+      "clinical_preservation_all_pct": 98.99,
+      "precision_nondate_pct": 97.17,
+      "f1_nondate_pct": 46.29,
+      "f2_nondate_pct": 35.23,
+      "clinical_preservation_nondate_pct": 98.68,
+      "full_note_non_pii_tokens_all": 2477,
+      "full_note_fp_tokens_all": 32,
+      "full_note_precision_all_pct": 76.3,
+      "full_note_f1_all_pct": 43.46,
+      "full_note_non_pii_tokens_nondate": 2289,
+      "full_note_fp_tokens_nondate": 32,
+      "full_note_precision_nondate_pct": 76.3,
+      "full_note_f1_nondate_pct": 43.46,
+      "full_note_token_preservation_nondate_pct": 98.6,
+      "pure_token_total_pii": 861,
+      "pure_token_tp": 355,
+      "pure_token_fn": 506,
+      "pure_token_recall_pct": 41.23,
+      "pure_token_precision_all_pct": 91.73,
+      "pure_token_f1_all_pct": 56.89,
+      "pure_token_precision_nondate_pct": 91.73,
+      "pure_token_f1_nondate_pct": 56.89,
+      "pure_token_f2_nondate_pct": 46.33,
+      "fp_token_breakdown": {
+        "clinical_dates": 0,
+        "six_digit_counts": 0,
+        "medication_dosages": 2,
+        "labs_vitals_acronyms": 2,
+        "general_prose_words": 28
+      },
+      "cluster_bootstrap_ci_95": {
+        "n_boot": 2000,
+        "cluster_unit": "clinical_note (M=60)",
+        "entity_recall_pct": {
+          "low_pct": 28.06,
+          "high_pct": 32.74
+        },
+        "clinical_preservation_nondate_pct": {
+          "low_pct": 96.54,
+          "high_pct": 100.0
+        },
+        "pure_token_recall_pct": {
+          "low_pct": 38.64,
+          "high_pct": 43.84
+        },
+        "pure_token_precision_nondate_pct": {
+          "low_pct": 88.35,
+          "high_pct": 95.03
+        },
+        "pure_token_f1_nondate_pct": {
+          "low_pct": 54.34,
+          "high_pct": 59.35
+        },
+        "pure_token_f2_nondate_pct": {
+          "low_pct": 43.68,
+          "high_pct": 48.92
+        }
+      },
+      "latency_ms_per_note": {
+        "mean": 20.881,
+        "p95": 27.077
+      },
+      "pii_by_category": {
+        "labeled_pii_and_dob": {
+          "total": 44,
+          "tp": 7,
+          "fn": 37,
+          "recall_pct": 15.91,
+          "ci_95": {
+            "low_pct": 7.93,
+            "high_pct": 29.37
+          }
+        },
+        "malaysian_mykad": {
+          "total": 52,
+          "tp": 0,
+          "fn": 52,
+          "recall_pct": 0.0,
+          "ci_95": {
+            "low_pct": 0.0,
+            "high_pct": 6.88
+          }
+        },
+        "mrn_pid": {
+          "total": 49,
+          "tp": 0,
+          "fn": 49,
+          "recall_pct": 0.0,
+          "ci_95": {
+            "low_pct": 0.0,
+            "high_pct": 7.27
+          }
+        },
+        "unlabeled_patient_name": {
+          "total": 44,
+          "tp": 18,
+          "fn": 26,
+          "recall_pct": 40.91,
+          "ci_95": {
+            "low_pct": 27.69,
+            "high_pct": 55.59
+          }
+        },
+        "phone": {
+          "total": 59,
+          "tp": 0,
+          "fn": 59,
+          "recall_pct": 0.0,
+          "ci_95": {
+            "low_pct": 0.0,
+            "high_pct": 6.11
+          }
+        },
+        "email": {
+          "total": 60,
+          "tp": 60,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.98,
+            "high_pct": 100.0
+          }
+        },
+        "passport_sg_id": {
+          "total": 8,
+          "tp": 0,
+          "fn": 8,
+          "recall_pct": 0.0,
+          "ci_95": {
+            "low_pct": 0.0,
+            "high_pct": 32.44
+          }
+        },
+        "unlabeled_third_party_name": {
+          "total": 23,
+          "tp": 18,
+          "fn": 5,
+          "recall_pct": 78.26,
+          "ci_95": {
+            "low_pct": 58.1,
+            "high_pct": 90.34
+          }
+        }
+      },
+      "clinical_by_category": {
+        "clinical_date": {
+          "total": 70,
+          "preserved": 70,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 94.8,
+            "high_pct": 100.0
+          }
+        },
+        "bp_ratio": {
+          "total": 60,
+          "preserved": 60,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.98,
+            "high_pct": 100.0
+          }
+        },
+        "lab_numeric": {
+          "total": 44,
+          "preserved": 44,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 91.97,
+            "high_pct": 100.0
+          }
+        },
+        "six_digit_count": {
+          "total": 27,
+          "preserved": 27,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 87.54,
+            "high_pct": 100.0
+          }
+        },
+        "medication_dosage": {
+          "total": 68,
+          "preserved": 66,
+          "over_redacted": 2,
+          "preservation_pct": 97.06,
+          "ci_95": {
+            "low_pct": 89.9,
+            "high_pct": 99.19
+          }
+        },
+        "clinical_inequality": {
+          "total": 19,
+          "preserved": 18,
+          "over_redacted": 1,
+          "preservation_pct": 94.74,
+          "ci_95": {
+            "low_pct": 75.36,
+            "high_pct": 99.06
+          }
+        },
+        "clinical_acronym": {
+          "total": 10,
+          "preserved": 10,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 72.25,
+            "high_pct": 100.0
+          }
+        }
+      },
+      "sample_over_redacted": [
+        {
+          "note_id": 4,
+          "type": "medication_dosage",
+          "value": "Glargine 18 IU"
+        },
+        {
+          "note_id": 4,
+          "type": "medication_dosage",
+          "value": "Aspart 6 IU TDS"
+        },
+        {
+          "note_id": 46,
+          "type": "clinical_inequality",
+          "value": "hs-TnT <14 ng/L"
+        }
+      ],
+      "sample_missed_pii": [
+        {
+          "note_id": 1,
+          "type": "malaysian_mykad",
+          "value": "880412-10-5421"
+        },
+        {
+          "note_id": 1,
+          "type": "mrn_pid",
+          "value": "MRN-KLH90421"
+        },
+        {
+          "note_id": 1,
+          "type": "phone",
+          "value": "+6012-3456789"
+        },
+        {
+          "note_id": 2,
+          "type": "malaysian_mykad",
+          "value": "910925075182"
+        },
+        {
+          "note_id": 2,
+          "type": "mrn_pid",
+          "value": "PAT-773104"
+        },
+        {
+          "note_id": 2,
+          "type": "phone",
+          "value": "016-7789021"
+        },
+        {
+          "note_id": 3,
+          "type": "malaysian_mykad",
+          "value": "751103-08-6315"
+        },
+        {
+          "note_id": 3,
+          "type": "mrn_pid",
+          "value": "UHID-442918"
+        },
+        {
+          "note_id": 3,
+          "type": "phone",
+          "value": "+60198812345"
+        },
+        {
+          "note_id": 4,
+          "type": "passport_sg_id",
+          "value": "A54829103"
+        },
+        {
+          "note_id": 4,
+          "type": "mrn_pid",
+          "value": "PID-882011"
+        },
+        {
+          "note_id": 4,
+          "type": "phone",
+          "value": "011-23456789"
+        }
+      ]
+    },
+    {
+      "pipeline": "MEDeLIFE Regex-Only (Blind Ablation)",
+      "notes_evaluated": 60,
+      "total_pii_entities": 339,
+      "total_clinical_entities": 298,
+      "total_nondate_clinical_entities": 228,
+      "tp": 270,
+      "fn_leaked_pii": 69,
+      "fp_over_redacted_clinical": 0,
+      "fp_over_redacted_nondate_clinical": 0,
+      "tn_preserved_clinical": 298,
+      "tn_preserved_nondate_clinical": 228,
+      "recall_pct": 79.65,
+      "recall_ci_95": {
+        "low_pct": 75.04,
+        "high_pct": 83.59
+      },
+      "patient_owned_pii_tp": 270,
+      "patient_owned_pii_total": 316,
+      "patient_owned_pii_recall_pct": 85.44,
+      "third_party_pii_tp": 0,
+      "third_party_pii_total": 23,
+      "third_party_pii_recall_pct": 0.0,
+      "precision_annotated_all_pct": 100.0,
+      "f1_annotated_all_pct": 88.67,
+      "f2_annotated_all_pct": 83.03,
+      "clinical_preservation_all_pct": 100.0,
+      "precision_nondate_pct": 100.0,
+      "f1_nondate_pct": 88.67,
+      "f2_nondate_pct": 83.03,
+      "clinical_preservation_nondate_pct": 100.0,
+      "full_note_non_pii_tokens_all": 2477,
+      "full_note_fp_tokens_all": 3,
+      "full_note_precision_all_pct": 98.9,
+      "full_note_f1_all_pct": 88.24,
+      "full_note_non_pii_tokens_nondate": 2289,
+      "full_note_fp_tokens_nondate": 3,
+      "full_note_precision_nondate_pct": 98.9,
+      "full_note_f1_nondate_pct": 88.24,
+      "full_note_token_preservation_nondate_pct": 99.87,
+      "pure_token_total_pii": 861,
+      "pure_token_tp": 718,
+      "pure_token_fn": 143,
+      "pure_token_recall_pct": 83.39,
+      "pure_token_precision_all_pct": 99.58,
+      "pure_token_f1_all_pct": 90.77,
+      "pure_token_precision_nondate_pct": 99.58,
+      "pure_token_f1_nondate_pct": 90.77,
+      "pure_token_f2_nondate_pct": 86.19,
+      "fp_token_breakdown": {
+        "clinical_dates": 0,
+        "six_digit_counts": 0,
+        "medication_dosages": 0,
+        "labs_vitals_acronyms": 0,
+        "general_prose_words": 3
+      },
+      "cluster_bootstrap_ci_95": {
+        "n_boot": 2000,
+        "cluster_unit": "clinical_note (M=60)",
+        "entity_recall_pct": {
+          "low_pct": 76.88,
+          "high_pct": 82.58
+        },
+        "clinical_preservation_nondate_pct": {
+          "low_pct": 100.0,
+          "high_pct": 100.0
+        },
+        "pure_token_recall_pct": {
+          "low_pct": 80.45,
+          "high_pct": 86.45
+        },
+        "pure_token_precision_nondate_pct": {
+          "low_pct": 99.07,
+          "high_pct": 100.0
+        },
+        "pure_token_f1_nondate_pct": {
+          "low_pct": 89.0,
+          "high_pct": 92.55
+        },
+        "pure_token_f2_nondate_pct": {
+          "low_pct": 83.67,
+          "high_pct": 88.79
+        }
+      },
+      "latency_ms_per_note": {
+        "mean": 0.019,
+        "p95": 0.019
+      },
+      "pii_by_category": {
+        "labeled_pii_and_dob": {
+          "total": 44,
+          "tp": 42,
+          "fn": 2,
+          "recall_pct": 95.45,
+          "ci_95": {
+            "low_pct": 84.87,
+            "high_pct": 98.74
+          }
+        },
+        "malaysian_mykad": {
+          "total": 52,
+          "tp": 52,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.12,
+            "high_pct": 100.0
+          }
+        },
+        "mrn_pid": {
+          "total": 49,
+          "tp": 49,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 92.73,
+            "high_pct": 100.0
+          }
+        },
+        "unlabeled_patient_name": {
+          "total": 44,
+          "tp": 0,
+          "fn": 44,
+          "recall_pct": 0.0,
+          "ci_95": {
+            "low_pct": 0.0,
+            "high_pct": 8.03
+          }
+        },
+        "phone": {
+          "total": 59,
+          "tp": 59,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.89,
+            "high_pct": 100.0
+          }
+        },
+        "email": {
+          "total": 60,
+          "tp": 60,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.98,
+            "high_pct": 100.0
+          }
+        },
+        "passport_sg_id": {
+          "total": 8,
+          "tp": 8,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 67.56,
+            "high_pct": 100.0
+          }
+        },
+        "unlabeled_third_party_name": {
+          "total": 23,
+          "tp": 0,
+          "fn": 23,
+          "recall_pct": 0.0,
+          "ci_95": {
+            "low_pct": 0.0,
+            "high_pct": 14.31
+          }
+        }
+      },
+      "clinical_by_category": {
+        "clinical_date": {
+          "total": 70,
+          "preserved": 70,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 94.8,
+            "high_pct": 100.0
+          }
+        },
+        "bp_ratio": {
+          "total": 60,
+          "preserved": 60,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.98,
+            "high_pct": 100.0
+          }
+        },
+        "lab_numeric": {
+          "total": 44,
+          "preserved": 44,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 91.97,
+            "high_pct": 100.0
+          }
+        },
+        "six_digit_count": {
+          "total": 27,
+          "preserved": 27,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 87.54,
+            "high_pct": 100.0
+          }
+        },
+        "medication_dosage": {
+          "total": 68,
+          "preserved": 68,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 94.65,
+            "high_pct": 100.0
+          }
+        },
+        "clinical_inequality": {
+          "total": 19,
+          "preserved": 19,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 83.18,
+            "high_pct": 100.0
+          }
+        },
+        "clinical_acronym": {
+          "total": 10,
+          "preserved": 10,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 72.25,
+            "high_pct": 100.0
+          }
+        }
+      },
+      "sample_over_redacted": [],
+      "sample_missed_pii": [
+        {
+          "note_id": 1,
+          "type": "labeled_pii_and_dob",
+          "value": "Ahmad Faizal bin Rahman"
+        },
+        {
+          "note_id": 1,
+          "type": "unlabeled_patient_name",
+          "value": "Ahmad Faizal"
+        },
+        {
+          "note_id": 2,
+          "type": "unlabeled_patient_name",
+          "value": "Tan Mei Ling"
+        },
+        {
+          "note_id": 3,
+          "type": "unlabeled_patient_name",
+          "value": "Rajesh Kumar"
+        },
+        {
+          "note_id": 4,
+          "type": "unlabeled_patient_name",
+          "value": "Nguyen Minh Tuan"
+        },
+        {
+          "note_id": 4,
+          "type": "unlabeled_third_party_name",
+          "value": "Le Thi Lan"
+        },
+        {
+          "note_id": 7,
+          "type": "unlabeled_patient_name",
+          "value": "Siti Hajar"
+        },
+        {
+          "note_id": 8,
+          "type": "unlabeled_patient_name",
+          "value": "David Henderson"
+        },
+        {
+          "note_id": 10,
+          "type": "unlabeled_patient_name",
+          "value": "Zulkifli bin Othman"
+        },
+        {
+          "note_id": 11,
+          "type": "unlabeled_patient_name",
+          "value": "Chong Hui Yin"
+        },
+        {
+          "note_id": 12,
+          "type": "unlabeled_patient_name",
+          "value": "Liew Jun Hao"
+        },
+        {
+          "note_id": 12,
+          "type": "unlabeled_third_party_name",
+          "value": "Marcus Tan"
+        }
+      ]
+    },
+    {
+      "pipeline": "MEDeLIFE Deterministic (Profile+MY)",
+      "notes_evaluated": 60,
+      "total_pii_entities": 339,
+      "total_clinical_entities": 298,
+      "total_nondate_clinical_entities": 228,
+      "tp": 316,
+      "fn_leaked_pii": 23,
+      "fp_over_redacted_clinical": 1,
+      "fp_over_redacted_nondate_clinical": 0,
+      "tn_preserved_clinical": 297,
+      "tn_preserved_nondate_clinical": 228,
+      "recall_pct": 93.22,
+      "recall_ci_95": {
+        "low_pct": 90.03,
+        "high_pct": 95.44
+      },
+      "patient_owned_pii_tp": 316,
+      "patient_owned_pii_total": 316,
+      "patient_owned_pii_recall_pct": 100.0,
+      "third_party_pii_tp": 0,
+      "third_party_pii_total": 23,
+      "third_party_pii_recall_pct": 0.0,
+      "precision_annotated_all_pct": 99.68,
+      "f1_annotated_all_pct": 96.34,
+      "f2_annotated_all_pct": 94.44,
+      "clinical_preservation_all_pct": 99.66,
+      "precision_nondate_pct": 100.0,
+      "f1_nondate_pct": 96.49,
+      "f2_nondate_pct": 94.5,
+      "clinical_preservation_nondate_pct": 100.0,
+      "full_note_non_pii_tokens_all": 2477,
+      "full_note_fp_tokens_all": 4,
+      "full_note_precision_all_pct": 98.75,
+      "full_note_f1_all_pct": 95.9,
+      "full_note_non_pii_tokens_nondate": 2289,
+      "full_note_fp_tokens_nondate": 3,
+      "full_note_precision_nondate_pct": 99.06,
+      "full_note_f1_nondate_pct": 96.05,
+      "full_note_token_preservation_nondate_pct": 99.87,
+      "pure_token_total_pii": 861,
+      "pure_token_tp": 813,
+      "pure_token_fn": 48,
+      "pure_token_recall_pct": 94.43,
+      "pure_token_precision_all_pct": 99.51,
+      "pure_token_f1_all_pct": 96.9,
+      "pure_token_precision_nondate_pct": 99.63,
+      "pure_token_f1_nondate_pct": 96.96,
+      "pure_token_f2_nondate_pct": 95.42,
+      "fp_token_breakdown": {
+        "clinical_dates": 1,
+        "six_digit_counts": 0,
+        "medication_dosages": 0,
+        "labs_vitals_acronyms": 0,
+        "general_prose_words": 3
+      },
+      "cluster_bootstrap_ci_95": {
+        "n_boot": 2000,
+        "cluster_unit": "clinical_note (M=60)",
+        "entity_recall_pct": {
+          "low_pct": 91.33,
+          "high_pct": 95.36
+        },
+        "clinical_preservation_nondate_pct": {
+          "low_pct": 100.0,
+          "high_pct": 100.0
+        },
+        "pure_token_recall_pct": {
+          "low_pct": 92.71,
+          "high_pct": 96.21
+        },
+        "pure_token_precision_nondate_pct": {
+          "low_pct": 99.17,
+          "high_pct": 100.0
+        },
+        "pure_token_f1_nondate_pct": {
+          "low_pct": 96.04,
+          "high_pct": 97.93
+        },
+        "pure_token_f2_nondate_pct": {
+          "low_pct": 94.02,
+          "high_pct": 96.91
+        }
+      },
+      "latency_ms_per_note": {
+        "mean": 0.191,
+        "p95": 0.191
+      },
+      "pii_by_category": {
+        "labeled_pii_and_dob": {
+          "total": 44,
+          "tp": 44,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 91.97,
+            "high_pct": 100.0
+          }
+        },
+        "malaysian_mykad": {
+          "total": 52,
+          "tp": 52,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.12,
+            "high_pct": 100.0
+          }
+        },
+        "mrn_pid": {
+          "total": 49,
+          "tp": 49,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 92.73,
+            "high_pct": 100.0
+          }
+        },
+        "unlabeled_patient_name": {
+          "total": 44,
+          "tp": 44,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 91.97,
+            "high_pct": 100.0
+          }
+        },
+        "phone": {
+          "total": 59,
+          "tp": 59,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.89,
+            "high_pct": 100.0
+          }
+        },
+        "email": {
+          "total": 60,
+          "tp": 60,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.98,
+            "high_pct": 100.0
+          }
+        },
+        "passport_sg_id": {
+          "total": 8,
+          "tp": 8,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 67.56,
+            "high_pct": 100.0
+          }
+        },
+        "unlabeled_third_party_name": {
+          "total": 23,
+          "tp": 0,
+          "fn": 23,
+          "recall_pct": 0.0,
+          "ci_95": {
+            "low_pct": 0.0,
+            "high_pct": 14.31
+          }
+        }
+      },
+      "clinical_by_category": {
+        "clinical_date": {
+          "total": 70,
+          "preserved": 69,
+          "over_redacted": 1,
+          "preservation_pct": 98.57,
+          "ci_95": {
+            "low_pct": 92.34,
+            "high_pct": 99.75
+          }
+        },
+        "bp_ratio": {
+          "total": 60,
+          "preserved": 60,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.98,
+            "high_pct": 100.0
+          }
+        },
+        "lab_numeric": {
+          "total": 44,
+          "preserved": 44,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 91.97,
+            "high_pct": 100.0
+          }
+        },
+        "six_digit_count": {
+          "total": 27,
+          "preserved": 27,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 87.54,
+            "high_pct": 100.0
+          }
+        },
+        "medication_dosage": {
+          "total": 68,
+          "preserved": 68,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 94.65,
+            "high_pct": 100.0
+          }
+        },
+        "clinical_inequality": {
+          "total": 19,
+          "preserved": 19,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 83.18,
+            "high_pct": 100.0
+          }
+        },
+        "clinical_acronym": {
+          "total": 10,
+          "preserved": 10,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 72.25,
+            "high_pct": 100.0
+          }
+        }
+      },
+      "sample_over_redacted": [
+        {
+          "note_id": 50,
+          "type": "clinical_date",
+          "value": "May 2026"
+        }
+      ],
+      "sample_missed_pii": [
+        {
+          "note_id": 4,
+          "type": "unlabeled_third_party_name",
+          "value": "Le Thi Lan"
+        },
+        {
+          "note_id": 12,
+          "type": "unlabeled_third_party_name",
+          "value": "Marcus Tan"
+        },
+        {
+          "note_id": 18,
+          "type": "unlabeled_third_party_name",
+          "value": "Goh Wei Jian"
+        },
+        {
+          "note_id": 30,
+          "type": "unlabeled_third_party_name",
+          "value": "Lim Siew Choo"
+        },
+        {
+          "note_id": 35,
+          "type": "unlabeled_third_party_name",
+          "value": "Zarina Salleh"
+        },
+        {
+          "note_id": 38,
+          "type": "unlabeled_third_party_name",
+          "value": "Daniel Khoo"
+        },
+        {
+          "note_id": 40,
+          "type": "unlabeled_third_party_name",
+          "value": "Faridah Mansor"
+        },
+        {
+          "note_id": 41,
+          "type": "unlabeled_third_party_name",
+          "value": "Kenneth Choo"
+        },
+        {
+          "note_id": 42,
+          "type": "unlabeled_third_party_name",
+          "value": "Hasnah Omar"
+        },
+        {
+          "note_id": 43,
+          "type": "unlabeled_third_party_name",
+          "value": "Ramesh Pillai"
+        },
+        {
+          "note_id": 44,
+          "type": "unlabeled_third_party_name",
+          "value": "Fatimah Zahra"
+        },
+        {
+          "note_id": 45,
+          "type": "unlabeled_third_party_name",
+          "value": "Hafizuddin Mazlan"
+        }
+      ]
+    },
+    {
+      "pipeline": "MEDeLIFE Det.+NER (Profile+MY+spaCy)",
+      "notes_evaluated": 60,
+      "total_pii_entities": 339,
+      "total_clinical_entities": 298,
+      "total_nondate_clinical_entities": 228,
+      "tp": 335,
+      "fn_leaked_pii": 4,
+      "fp_over_redacted_clinical": 4,
+      "fp_over_redacted_nondate_clinical": 3,
+      "tn_preserved_clinical": 294,
+      "tn_preserved_nondate_clinical": 225,
+      "recall_pct": 98.82,
+      "recall_ci_95": {
+        "low_pct": 97.01,
+        "high_pct": 99.54
+      },
+      "patient_owned_pii_tp": 316,
+      "patient_owned_pii_total": 316,
+      "patient_owned_pii_recall_pct": 100.0,
+      "third_party_pii_tp": 19,
+      "third_party_pii_total": 23,
+      "third_party_pii_recall_pct": 82.61,
+      "precision_annotated_all_pct": 98.82,
+      "f1_annotated_all_pct": 98.82,
+      "f2_annotated_all_pct": 98.82,
+      "clinical_preservation_all_pct": 98.66,
+      "precision_nondate_pct": 99.11,
+      "f1_nondate_pct": 98.97,
+      "f2_nondate_pct": 98.88,
+      "clinical_preservation_nondate_pct": 98.68,
+      "full_note_non_pii_tokens_all": 2477,
+      "full_note_fp_tokens_all": 36,
+      "full_note_precision_all_pct": 90.3,
+      "full_note_f1_all_pct": 94.37,
+      "full_note_non_pii_tokens_nondate": 2289,
+      "full_note_fp_tokens_nondate": 35,
+      "full_note_precision_nondate_pct": 90.54,
+      "full_note_f1_nondate_pct": 94.5,
+      "full_note_token_preservation_nondate_pct": 98.47,
+      "pure_token_total_pii": 861,
+      "pure_token_tp": 849,
+      "pure_token_fn": 12,
+      "pure_token_recall_pct": 98.61,
+      "pure_token_precision_all_pct": 95.93,
+      "pure_token_f1_all_pct": 97.25,
+      "pure_token_precision_nondate_pct": 96.04,
+      "pure_token_f1_nondate_pct": 97.31,
+      "pure_token_f2_nondate_pct": 98.08,
+      "fp_token_breakdown": {
+        "clinical_dates": 1,
+        "six_digit_counts": 0,
+        "medication_dosages": 2,
+        "labs_vitals_acronyms": 2,
+        "general_prose_words": 31
+      },
+      "cluster_bootstrap_ci_95": {
+        "n_boot": 2000,
+        "cluster_unit": "clinical_note (M=60)",
+        "entity_recall_pct": {
+          "low_pct": 97.65,
+          "high_pct": 99.71
+        },
+        "clinical_preservation_nondate_pct": {
+          "low_pct": 96.54,
+          "high_pct": 100.0
+        },
+        "pure_token_recall_pct": {
+          "low_pct": 97.39,
+          "high_pct": 99.65
+        },
+        "pure_token_precision_nondate_pct": {
+          "low_pct": 94.41,
+          "high_pct": 97.61
+        },
+        "pure_token_f1_nondate_pct": {
+          "low_pct": 96.13,
+          "high_pct": 98.36
+        },
+        "pure_token_f2_nondate_pct": {
+          "low_pct": 96.98,
+          "high_pct": 99.06
+        }
+      },
+      "latency_ms_per_note": {
+        "mean": 14.1,
+        "p95": 19.303
+      },
+      "pii_by_category": {
+        "labeled_pii_and_dob": {
+          "total": 44,
+          "tp": 44,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 91.97,
+            "high_pct": 100.0
+          }
+        },
+        "malaysian_mykad": {
+          "total": 52,
+          "tp": 52,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.12,
+            "high_pct": 100.0
+          }
+        },
+        "mrn_pid": {
+          "total": 49,
+          "tp": 49,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 92.73,
+            "high_pct": 100.0
+          }
+        },
+        "unlabeled_patient_name": {
+          "total": 44,
+          "tp": 44,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 91.97,
+            "high_pct": 100.0
+          }
+        },
+        "phone": {
+          "total": 59,
+          "tp": 59,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.89,
+            "high_pct": 100.0
+          }
+        },
+        "email": {
+          "total": 60,
+          "tp": 60,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.98,
+            "high_pct": 100.0
+          }
+        },
+        "passport_sg_id": {
+          "total": 8,
+          "tp": 8,
+          "fn": 0,
+          "recall_pct": 100.0,
+          "ci_95": {
+            "low_pct": 67.56,
+            "high_pct": 100.0
+          }
+        },
+        "unlabeled_third_party_name": {
+          "total": 23,
+          "tp": 19,
+          "fn": 4,
+          "recall_pct": 82.61,
+          "ci_95": {
+            "low_pct": 62.86,
+            "high_pct": 93.02
+          }
+        }
+      },
+      "clinical_by_category": {
+        "clinical_date": {
+          "total": 70,
+          "preserved": 69,
+          "over_redacted": 1,
+          "preservation_pct": 98.57,
+          "ci_95": {
+            "low_pct": 92.34,
+            "high_pct": 99.75
+          }
+        },
+        "bp_ratio": {
+          "total": 60,
+          "preserved": 60,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 93.98,
+            "high_pct": 100.0
+          }
+        },
+        "lab_numeric": {
+          "total": 44,
+          "preserved": 44,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 91.97,
+            "high_pct": 100.0
+          }
+        },
+        "six_digit_count": {
+          "total": 27,
+          "preserved": 27,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 87.54,
+            "high_pct": 100.0
+          }
+        },
+        "medication_dosage": {
+          "total": 68,
+          "preserved": 66,
+          "over_redacted": 2,
+          "preservation_pct": 97.06,
+          "ci_95": {
+            "low_pct": 89.9,
+            "high_pct": 99.19
+          }
+        },
+        "clinical_inequality": {
+          "total": 19,
+          "preserved": 18,
+          "over_redacted": 1,
+          "preservation_pct": 94.74,
+          "ci_95": {
+            "low_pct": 75.36,
+            "high_pct": 99.06
+          }
+        },
+        "clinical_acronym": {
+          "total": 10,
+          "preserved": 10,
+          "over_redacted": 0,
+          "preservation_pct": 100.0,
+          "ci_95": {
+            "low_pct": 72.25,
+            "high_pct": 100.0
+          }
+        }
+      },
+      "sample_over_redacted": [
+        {
+          "note_id": 4,
+          "type": "medication_dosage",
+          "value": "Glargine 18 IU"
+        },
+        {
+          "note_id": 4,
+          "type": "medication_dosage",
+          "value": "Aspart 6 IU TDS"
+        },
+        {
+          "note_id": 46,
+          "type": "clinical_inequality",
+          "value": "hs-TnT <14 ng/L"
+        },
+        {
+          "note_id": 50,
+          "type": "clinical_date",
+          "value": "May 2026"
+        }
+      ],
+      "sample_missed_pii": [
+        {
+          "note_id": 4,
+          "type": "unlabeled_third_party_name",
+          "value": "Le Thi Lan"
+        },
+        {
+          "note_id": 30,
+          "type": "unlabeled_third_party_name",
+          "value": "Lim Siew Choo"
+        },
+        {
+          "note_id": 49,
+          "type": "unlabeled_third_party_name",
+          "value": "Amanda Chow"
+        },
+        {
+          "note_id": 60,
+          "type": "unlabeled_third_party_name",
+          "value": "Bernard Wong"
+        }
+      ]
+    }
+  ]
+}

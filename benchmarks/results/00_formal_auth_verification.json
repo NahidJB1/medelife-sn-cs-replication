@@ -1,0 +1,117 @@
+{
+  "verification": "00_formal_auth_invariant_verification",
+  "exhaustive_model_check": {
+    "auth_states_checked": 19312,
+    "vital_card_states_checked": 160,
+    "total_states_checked": 19472,
+    "total_violations": 0,
+    "violations_by_invariant": {},
+    "first_counterexample": null,
+    "elapsed_ms": 44.35
+  },
+  "z3_smt_verification": {
+    "available": true,
+    "z3_version": "5.5.0",
+    "all_proved": true,
+    "invariants_proved": 11,
+    "invariants_total": 11,
+    "results": {
+      "Inv-1_HardVetoDominance": "PROVED_UNSAT",
+      "Inv-2_CredentialVerificationGate": "PROVED_UNSAT",
+      "Inv-3_DoctorsOnlyConfidentiality": "PROVED_UNSAT",
+      "Inv-4_DoctorIssuedSingleDispenseRxIsolation": "PROVED_UNSAT",
+      "Inv-5_CaregiverCoupledEmergencyIntegrity": "PROVED_UNSAT",
+      "Inv-6_PinExpiryRevocationLockoutIsolation": "PROVED_UNSAT",
+      "Inv-7_FamilyLeastPrivilegeAndAiIsolation": "PROVED_UNSAT",
+      "Inv-7b_AiSummaryDerivedRoleScopeIsolation": "PROVED_UNSAT",
+      "Inv-8_PendingFollowUpNonRegression": "PROVED_UNSAT",
+      "Inv-9_DeclinedAppointmentRevocationSafety": "PROVED_UNSAT",
+      "Inv-10_VitalCardLeastExposure": "PROVED_UNSAT"
+    },
+    "elapsed_ms": 51.88
+  },
+  "differential_conformance": {
+    "available": true,
+    "doctor_configurations": 2304,
+    "doctor_mismatches": 0,
+    "family_configurations": 6,
+    "family_mismatches": 0,
+    "pharmacy_configurations": 256,
+    "pharmacy_mismatches": 0,
+    "ai_scope_configurations": 32,
+    "ai_scope_mismatches": 0,
+    "total_configurations": 2598,
+    "total_mismatches": 0,
+    "first_mismatches": [],
+    "php_allow_count": 331
+  },
+  "mutation_detection": {
+    "injected_faults": 6,
+    "detected_faults": 6,
+    "details": [
+      {
+        "fault_id": "rx_missing_issuer",
+        "description": "Omit uploaded_by='doctor' check in Mode 6 pharmacy dispense",
+        "detected": true,
+        "violating_states": 1,
+        "violated_invariants": [
+          "Inv-4_DoctorIssuedSingleDispenseRxIsolation"
+        ],
+        "counterexample_decision": "ALLOW_RX"
+      },
+      {
+        "fault_id": "rx_allow_doctors_only",
+        "description": "Omit privacy_level!='doctors_only' check in Mode 6 pharmacy",
+        "detected": true,
+        "violating_states": 2,
+        "violated_invariants": [
+          "Inv-3_DoctorsOnlyConfidentiality",
+          "Inv-4_DoctorIssuedSingleDispenseRxIsolation"
+        ],
+        "counterexample_decision": "ALLOW_RX"
+      },
+      {
+        "fault_id": "family_ai_bypass",
+        "description": "Allow accepted family delegate to invoke AI summary without perm_history=1",
+        "detected": true,
+        "violating_states": 1,
+        "violated_invariants": [
+          "Inv-7_FamilyLeastPrivilegeAndAiIsolation"
+        ],
+        "counterexample_decision": "ALLOW_PAT"
+      },
+      {
+        "fault_id": "veto_after_emergency",
+        "description": "Evaluate blocked_doctors veto AFTER active emergency grant",
+        "detected": true,
+        "violating_states": 936,
+        "violated_invariants": [
+          "Inv-1_HardVetoDominance"
+        ],
+        "counterexample_decision": "ALLOW_FULL"
+      },
+      {
+        "fault_id": "missing_caregiver_cascade",
+        "description": "Omit active caregiver-link check on active emergency grant",
+        "detected": true,
+        "violating_states": 480,
+        "violated_invariants": [
+          "Inv-5_CaregiverCoupledEmergencyIntegrity",
+          "Inv-6_PinExpiryRevocationLockoutIsolation",
+          "Inv-9_DeclinedAppointmentRevocationSafety"
+        ],
+        "counterexample_decision": "ALLOW_FULL"
+      },
+      {
+        "fault_id": "pending_clobbers_30d",
+        "description": "Check latest.status=='accepted' instead of non-declined + 30d accepted",
+        "detected": true,
+        "violating_states": 210,
+        "violated_invariants": [
+          "Inv-8_PendingFollowUpNonRegression"
+        ],
+        "counterexample_decision": "DENY_403"
+      }
+    ]
+  }
+}

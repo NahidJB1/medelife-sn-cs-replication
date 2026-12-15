@@ -1,0 +1,1303 @@
+/* Dark mode theme styles */
+
+/* CSS Variable Overrides */
+body.dark-mode {
+    --white: #181818;
+    --dark: #ededed;
+    --light: #1f1f1f;
+    --gray: #b3b3b3;
+    --body-bg: #000000;
+    --border-color: #313131;
+    --shadow: none;
+
+    background-color: var(--body-bg) !important;
+    color: var(--dark) !important;
+}
+
+/* Body & Global Backgrounds */
+body.dark-mode .main-content,
+body.dark-mode .main-container {
+    background-color: transparent !important;
+}
+
+/* Sidebar (Dashboard + Community Sidebar) */
+body.dark-mode .sidebar {
+    background: var(--white) !important;
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .sidebar #sideName {
+    color: var(--dark) !important;
+}
+/* Fix the "e" in "MEDeLIFE" logo in sidebar and navbar */
+body.dark-mode .sidebar .brand span[style*="color: #000"],
+body.dark-mode .sidebar .brand div span[style*="color: #000"],
+body.dark-mode #navLogo div span[style*="color: #000"] {
+    color: var(--dark) !important;
+}
+body.dark-mode .nav-item {
+    color: var(--gray) !important;
+}
+body.dark-mode .nav-item:hover {
+    background: rgba(239, 68, 68, 0.1) !important;
+    color: var(--primary) !important;
+}
+body.dark-mode .nav-item.active {
+    background: var(--primary) !important;
+    color: white !important;
+}
+body.dark-mode .user-mini-profile {
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .user-mini-profile:hover {
+    background: var(--light) !important;
+}
+body.dark-mode .mini-avatar {
+    border-color: var(--secondary) !important;
+}
+
+/* Top Navbar (Community/Messages/Insights) */
+body.dark-mode .navbar {
+    background: rgba(17, 24, 39, 0.95) !important;
+    border-bottom-color: var(--border-color) !important;
+}
+body.dark-mode .nav-links {
+    background: var(--white) !important;
+    border-top-color: var(--border-color) !important;
+}
+body.dark-mode .nav-links a {
+    color: var(--gray) !important;
+}
+body.dark-mode .nav-links a:hover,
+body.dark-mode .nav-links a.active {
+    color: var(--primary) !important;
+    background: rgba(239, 68, 68, 0.1) !important;
+}
+body.dark-mode .desktop-search-icon,
+body.dark-mode .top-search-icon,
+body.dark-mode .top-message-icon {
+    background: var(--light) !important;
+    color: var(--dark) !important;
+}
+body.dark-mode .desktop-search-icon:hover,
+body.dark-mode .top-search-icon:hover,
+body.dark-mode .top-message-icon:hover {
+    background: #374151 !important;
+}
+body.dark-mode .mobile-menu-btn {
+    color: var(--dark) !important;
+}
+
+/* Notification Dropdown */
+body.dark-mode .notifications-dropdown {
+    background: var(--white) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Cards, Panels & Containers */
+body.dark-mode .action-card,
+body.dark-mode .post-card,
+body.dark-mode .create-post-card,
+body.dark-mode .dashboard-modal,
+body.dark-mode .notification-card,
+body.dark-mode .rx-paper,
+body.dark-mode .widget,
+body.dark-mode .stat-card,
+body.dark-mode .doctor-card,
+body.dark-mode .doc-card,
+body.dark-mode .list-item,
+body.dark-mode .profile-container,
+body.dark-mode .ai-card,
+body.dark-mode .modal-content,
+body.dark-mode .slim-post-trigger,
+body.dark-mode .single-comment,
+body.dark-mode .options-dropdown,
+body.dark-mode .form-section,
+body.dark-mode .angel-item,
+body.dark-mode .profile-header-card,
+body.dark-mode .verification-box {
+    background: var(--light) !important;
+    border-color: var(--border-color) !important;
+    color: var(--dark) !important;
+}
+
+/* Hover states for cards */
+body.dark-mode .action-card:hover,
+body.dark-mode .list-item:hover,
+body.dark-mode .doctor-card:hover,
+body.dark-mode .doc-card:hover {
+    background: #272727 !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Community Profile Page */
+body.dark-mode .profile-bio,
+body.dark-mode .cred-item {
+    color: var(--gray) !important;
+}
+body.dark-mode .profile-titles h1,
+body.dark-mode .section-header h3 {
+    color: var(--dark) !important;
+}
+body.dark-mode .icon-btn:hover {
+    background: var(--light) !important;
+    color: var(--dark) !important;
+}
+
+/* Messages Page */
+body.dark-mode .msg-layout {
+    background: var(--white) !important;
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .msg-list-pane {
+    background: var(--light) !important;
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .msg-list-header {
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .msg-chat-pane {
+    background: var(--white) !important;
+}
+body.dark-mode .chat-header {
+    background: var(--white) !important;
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .chat-history {
+    background: var(--body-bg) !important;
+}
+body.dark-mode .chat-input-area {
+    background: var(--white) !important;
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .convo-item {
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .convo-item:hover,
+body.dark-mode .convo-item.active {
+    background: rgba(239, 68, 68, 0.1) !important;
+}
+body.dark-mode .convo-meta h4 {
+    color: var(--dark) !important;
+}
+body.dark-mode .empty-chat-state i {
+    color: var(--gray) !important;
+}
+body.dark-mode .request-barrier {
+    background: rgba(239, 68, 68, 0.1) !important;
+    border-color: var(--border-color) !important;
+    color: var(--dark) !important;
+}
+body.dark-mode .chat-date-divider span {
+    background: var(--light) !important;
+    color: var(--gray) !important;
+}
+body.dark-mode .msg-list-header .icon-btn,
+body.dark-mode .msg-header-options .icon-btn {
+    color: var(--gray) !important;
+}
+body.dark-mode .msg-list-header .icon-btn:hover,
+body.dark-mode .msg-header-options .icon-btn:hover {
+    color: var(--dark) !important;
+    background: var(--light) !important;
+}
+
+/* Inputs, Textareas, Selects & Search Fields */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select,
+body.dark-mode .form-input,
+body.dark-mode .search-input-field,
+body.dark-mode .msg-search input,
+body.dark-mode .comment-input-box input,
+body.dark-mode .chat-input-area input,
+body.dark-mode .rx-input,
+body.dark-mode .post-title-input,
+body.dark-mode .search-wrapper input,
+body.dark-mode .modern-search-bar {
+    background-color: var(--white) !important;
+    color: var(--dark) !important;
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .modern-search-bar {
+    box-shadow: none !important;
+}
+body.dark-mode .slim-post-trigger .trigger-input {
+    background: var(--white) !important;
+    color: var(--gray) !important;
+}
+
+/* Select / Dropdown options */
+body.dark-mode option {
+    background: var(--white) !important;
+    color: var(--dark) !important;
+}
+
+/* All Text Elements */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6,
+body.dark-mode .section-title,
+body.dark-mode .page-title,
+body.dark-mode .welcome-text h1,
+body.dark-mode .meta h4,
+body.dark-mode .doc-details h4,
+body.dark-mode .stat-info h3,
+body.dark-mode strong,
+body.dark-mode label,
+body.dark-mode .collapsible-header h3 {
+    color: var(--dark) !important;
+}
+
+body.dark-mode p,
+body.dark-mode .meta span,
+body.dark-mode .welcome-text p,
+body.dark-mode .doc-details p,
+body.dark-mode .stat-info p,
+body.dark-mode .post-content p,
+body.dark-mode .rx-meta {
+    color: var(--gray) !important;
+}
+
+/* Specific text content that uses hardcoded dark colors */
+body.dark-mode .post-content h3 {
+    color: var(--dark) !important;
+}
+
+/* Buttons & Interactive Elements */
+body.dark-mode .btn-logout,
+body.dark-mode .btn-back,
+body.dark-mode .btn-filter-toggle,
+body.dark-mode .dual-btn-row button,
+body.dark-mode .collapsible-header {
+    background: var(--white) !important;
+    color: var(--dark) !important;
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .btn-logout:hover,
+body.dark-mode .btn-back:hover {
+    background: rgba(239, 68, 68, 0.1) !important;
+    border-color: var(--primary) !important;
+    color: var(--primary) !important;
+}
+body.dark-mode .action-btn {
+    color: var(--gray) !important;
+}
+body.dark-mode .action-btn:hover {
+    color: var(--dark) !important;
+}
+body.dark-mode .action-btn.liked {
+    color: var(--primary) !important;
+}
+body.dark-mode .options-dropdown button {
+    color: var(--dark) !important;
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .options-dropdown button:hover {
+    background: var(--white) !important;
+}
+
+/* Tabs */
+body.dark-mode .tab-item,
+body.dark-mode .cp-tab,
+body.dark-mode .p-tab,
+body.dark-mode .report-tab,
+body.dark-mode .m-tab-item,
+body.dark-mode .comment-tab {
+    color: var(--gray) !important;
+}
+body.dark-mode .tab-item.active,
+body.dark-mode .cp-tab.active,
+body.dark-mode .p-tab.active,
+body.dark-mode .report-tab.active,
+body.dark-mode .m-tab-item.active {
+    color: var(--primary) !important;
+}
+body.dark-mode .m-tab-item.active,
+body.dark-mode .report-tab:hover {
+    background: rgba(239, 68, 68, 0.1) !important;
+}
+body.dark-mode .dashboard-tabs,
+body.dark-mode .report-nav,
+body.dark-mode .modal-tabs {
+    border-color: var(--border-color) !important;
+}
+
+/* Comments & Answers Sections */
+body.dark-mode .comments-section {
+    background: var(--white) !important;
+}
+body.dark-mode .comment-tab {
+    background: var(--light) !important;
+}
+body.dark-mode .comment-tab.active {
+    background: var(--primary) !important;
+    color: white !important;
+}
+body.dark-mode .answers-section {
+    background: rgba(34, 197, 94, 0.1) !important;
+    border-color: rgba(34, 197, 94, 0.3) !important;
+}
+
+/* Badges & Tags */
+body.dark-mode .topic-tag {
+    background: var(--light) !important;
+    color: var(--dark) !important;
+}
+body.dark-mode .topic-tag:hover {
+    background: #374151 !important;
+}
+body.dark-mode .role-patient {
+    background: rgba(2, 132, 199, 0.15) !important;
+}
+body.dark-mode .role-doctor {
+    background: rgba(22, 163, 74, 0.15) !important;
+}
+body.dark-mode .role-pharmacy {
+    background: rgba(147, 51, 234, 0.15) !important;
+}
+body.dark-mode .chip {
+    background: var(--light) !important;
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .chip:hover {
+    background: rgba(239, 68, 68, 0.1) !important;
+}
+
+/* Modals & Overlays */
+body.dark-mode .dashboard-modal {
+    background: var(--white) !important;
+}
+
+/* Profile Page Specifics */
+body.dark-mode .form-section {
+    background: var(--light) !important;
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .collapsible-content {
+    background: transparent !important;
+}
+body.dark-mode .angel-info-box {
+    background: rgba(239, 68, 68, 0.08) !important;
+    border-color: rgba(239, 68, 68, 0.2) !important;
+}
+body.dark-mode .btn-logout-profile {
+    border-color: var(--border-color) !important;
+}
+
+/* Patient Reports */
+body.dark-mode .doc-icon {
+    background: rgba(59, 130, 246, 0.15) !important;
+}
+body.dark-mode .btn-view {
+    background: rgba(59, 130, 246, 0.15) !important;
+}
+body.dark-mode .btn-delete {
+    background: rgba(239, 68, 68, 0.15) !important;
+}
+body.dark-mode .access-denied-box {
+    background: var(--light) !important;
+    border-color: var(--gray) !important;
+}
+
+/* Patient Dashboard Specifics */
+body.dark-mode .action-card {
+    border-color: var(--border-color) !important;
+    background: var(--light) !important;
+}
+body.dark-mode .header-actions .btn-logout {
+    background: transparent !important;
+}
+
+/* Insights Page */
+body.dark-mode .top-post-item {
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .top-post-stats {
+    background: var(--white) !important;
+}
+
+/* Search Modals */
+body.dark-mode .search-modal-overlay .search-modal-content,
+body.dark-mode .search-modal {
+    background: var(--white) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Avatar Placeholders */
+body.dark-mode .avatar {
+    background: var(--light) !important;
+    color: var(--gray) !important;
+}
+
+/* Scrollbar Styling */
+body.dark-mode ::-webkit-scrollbar {
+    width: 8px;
+}
+body.dark-mode ::-webkit-scrollbar-track {
+    background: var(--white);
+}
+body.dark-mode ::-webkit-scrollbar-thumb {
+    background: #4B5563;
+    border-radius: 4px;
+}
+body.dark-mode ::-webkit-scrollbar-thumb:hover {
+    background: #6B7280;
+}
+
+/* Border Fixes */
+body.dark-mode .interaction-bar,
+body.dark-mode .cp-tabs,
+body.dark-mode .cp-footer,
+body.dark-mode .profile-tabs {
+    border-color: var(--border-color) !important;
+}
+
+/* Single Post Page */
+body.dark-mode .back-btn {
+    background: var(--light) !important;
+    color: var(--dark) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Inline Style Overrides (For Spans With Color:#000 Etc) */
+body.dark-mode [style*="color:#000"],
+body.dark-mode [style*="color: #000"],
+body.dark-mode [style*="color:black"],
+body.dark-mode [style*="color: black"] {
+    color: var(--dark) !important;
+}
+body.dark-mode [style*="background:#F3F4F6"],
+body.dark-mode [style*="background: #F3F4F6"],
+body.dark-mode [style*="background-color:#F3F4F6"],
+body.dark-mode [style*="background-color: #F3F4F6"] {
+    background-color: var(--white) !important;
+}
+
+/* Misc Hardcoded Colors Cleanup */
+body.dark-mode .post-tag {
+    background: rgba(239, 68, 68, 0.15) !important;
+}
+body.dark-mode .btn-upload {
+    background: var(--light) !important;
+    border-color: var(--border-color) !important;
+    color: var(--dark) !important;
+}
+body.dark-mode .image-preview img {
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .sort-wrapper select {
+    background: var(--white) !important;
+    color: var(--dark) !important;
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .specialties-collapse {
+    background: var(--white) !important;
+}
+
+/* Booking Modal (Find Doctors) */
+body.dark-mode .dashboard-modal {
+    background: var(--white) !important;
+    color: var(--dark) !important;
+}
+body.dark-mode .dashboard-modal h2,
+body.dark-mode .dashboard-modal h3,
+body.dark-mode .dashboard-modal label {
+    color: var(--dark) !important;
+}
+body.dark-mode .dashboard-modal p {
+    color: var(--gray) !important;
+}
+/* Booking modal inner container (uses inline background:#fff) */
+body.dark-mode .dashboard-modal [style*="background:#fff"],
+body.dark-mode .dashboard-modal [style*="background: #fff"],
+body.dark-mode .dashboard-modal [style*="background:white"],
+body.dark-mode .dashboard-modal [style*="background: white"],
+body.dark-mode .dashboard-modal div[style*="background:#F9FAFB"],
+body.dark-mode .dashboard-modal div[style*="background: #F9FAFB"] {
+    background: var(--light) !important;
+    color: var(--dark) !important;
+}
+body.dark-mode .dashboard-modal [style*="border:1px solid #E5E7EB"],
+body.dark-mode .dashboard-modal [style*="border: 1px solid #E5E7EB"] {
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .dashboard-modal [style*="border-bottom:1px solid #E5E7EB"],
+body.dark-mode .dashboard-modal [style*="border-bottom: 1px solid"] {
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .dashboard-modal span[style*="font-size:0.9rem"] {
+    color: var(--dark) !important;
+}
+/* Modern select inside booking modal */
+body.dark-mode .modern-select,
+body.dark-mode .modern-select-wrapper select {
+    background: var(--light) !important;
+    color: var(--dark) !important;
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .modern-select option {
+    background: var(--white) !important;
+    color: var(--dark) !important;
+}
+/* Medical Records Access radio labels */
+body.dark-mode label[style*="background:#F9FAFB"],
+body.dark-mode label[style*="background: #F9FAFB"] {
+    background: var(--light) !important;
+    border-color: var(--border-color) !important;
+    color: var(--dark) !important;
+}
+
+/* Search Modal (Community) */
+body.dark-mode .search-result-item {
+    background: var(--light) !important;
+    border-color: var(--border-color) !important;
+    color: var(--dark) !important;
+}
+body.dark-mode .search-result-item:hover {
+    border-color: var(--gray) !important;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2) !important;
+}
+body.dark-mode .search-title {
+    color: var(--dark) !important;
+}
+body.dark-mode .search-meta {
+    color: var(--gray) !important;
+}
+body.dark-mode .search-avatar {
+    background: var(--white) !important;
+    border-color: var(--border-color) !important;
+    color: var(--gray) !important;
+}
+body.dark-mode .search-section-title {
+    color: var(--gray) !important;
+}
+/* Search highlight fix — make highlighted text readable in dark mode */
+body.dark-mode .search-result-item strong[style*="background: #FEF2F2"],
+body.dark-mode .search-result-item strong[style*="background:#FEF2F2"] {
+    background: rgba(239, 68, 68, 0.25) !important;
+    color: #f87171 !important;
+}
+
+/* Notifications Dropdown */
+body.dark-mode .notifications-dropdown {
+    background: var(--white) !important;
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .notification-item {
+    border-color: var(--border-color) !important;
+    color: var(--dark) !important;
+}
+body.dark-mode .notification-item:hover {
+    background: var(--light) !important;
+}
+body.dark-mode .notification-item.unread {
+    background: #272727 !important;
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .notification-badge {
+    border-color: var(--white) !important;
+}
+
+/* Personalisation / Interest Modal */
+body.dark-mode .interest-modal-content {
+    background: var(--white) !important;
+    color: var(--dark) !important;
+}
+body.dark-mode .interest-modal-content .modal-header h2 {
+    color: var(--dark) !important;
+}
+body.dark-mode .interest-modal-content .modal-header p {
+    color: var(--gray) !important;
+}
+body.dark-mode .interest-pill {
+    background: var(--light) !important;
+    border-color: var(--border-color) !important;
+    color: var(--gray) !important;
+}
+body.dark-mode .interest-pill:hover {
+    border-color: var(--gray) !important;
+}
+body.dark-mode .interest-pill.active {
+    background: rgba(239, 68, 68, 0.15) !important;
+    color: var(--primary) !important;
+    border-color: var(--primary) !important;
+}
+body.dark-mode .interest-pill.blocked {
+    background: #272727 !important;
+    color: #b3b3b3 !important;
+    border-color: #313131 !important;
+}
+body.dark-mode .btn-skip {
+    color: var(--gray) !important;
+}
+body.dark-mode .btn-skip:hover {
+    color: var(--dark) !important;
+}
+
+/* Feed Sort Toggle */
+body.dark-mode .feed-sort-toggle {
+    background: rgba(31, 41, 55, 0.7) !important;
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .feed-sort-toggle.is-sticky {
+    background: rgba(31, 41, 55, 0.95) !important;
+}
+body.dark-mode .sort-bg {
+    background: var(--white) !important;
+}
+body.dark-mode .sort-btn {
+    color: var(--gray) !important;
+}
+body.dark-mode .sort-btn.active {
+    color: var(--primary) !important;
+}
+
+/* Rich Text Editor */
+body.dark-mode .editor-toolbar {
+    background: var(--white) !important;
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .editor-toolbar button {
+    color: var(--gray) !important;
+}
+body.dark-mode .editor-toolbar button:hover {
+    background: var(--light) !important;
+    color: var(--dark) !important;
+}
+body.dark-mode .rich-editor {
+    background: var(--white) !important;
+    color: var(--dark) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Anonymous Posting */
+body.dark-mode .anonymous-toggle-container {
+    background: var(--light) !important;
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .anon-info-box {
+    background: rgba(2, 132, 199, 0.1) !important;
+    border-color: rgba(2, 132, 199, 0.3) !important;
+}
+body.dark-mode .anon-info-box p,
+body.dark-mode .anon-info-box small {
+    color: #7dd3fc !important;
+}
+body.dark-mode .comment-anon-wrapper {
+    background: var(--light) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Comment Action Buttons */
+body.dark-mode .comment-action-btn {
+    color: var(--gray) !important;
+}
+body.dark-mode .comment-action-btn:hover {
+    color: var(--dark) !important;
+}
+body.dark-mode .comment-action-btn.liked {
+    color: var(--primary) !important;
+}
+body.dark-mode .comment-options-trigger {
+    color: var(--gray) !important;
+}
+body.dark-mode .comment-options-trigger:hover {
+    background: var(--light) !important;
+    color: var(--dark) !important;
+}
+body.dark-mode .comment-dropdown {
+    background: var(--white) !important;
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .comment-dropdown button {
+    color: var(--dark) !important;
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .comment-dropdown button:hover {
+    background: var(--light) !important;
+}
+
+/* Mini Reply Box */
+body.dark-mode .mini-reply-input {
+    background: var(--light) !important;
+    border-color: var(--border-color) !important;
+    color: var(--dark) !important;
+}
+body.dark-mode .mini-reply-input:focus {
+    background: var(--white) !important;
+}
+
+/* Patient Dashboard Modals (Upload Document Etc.) */
+body.dark-mode .modal-overlay .dashboard-modal,
+body.dark-mode .modal-overlay.active .dashboard-modal {
+    background: var(--white) !important;
+    color: var(--dark) !important;
+}
+
+/* Global Inline Style Overrides */
+/* Override hardcoded light element backgrounds */
+body.dark-mode [style*="background: white"],
+body.dark-mode [style*="background:white"],
+body.dark-mode [style*="background: #ffffff"],
+body.dark-mode [style*="background:#ffffff"],
+body.dark-mode [style*="background: #fff"],
+body.dark-mode [style*="background:#fff"] {
+    background: var(--light) !important;
+}
+body.dark-mode [style*="background: #F9FAFB"],
+body.dark-mode [style*="background:#F9FAFB"],
+body.dark-mode [style*="background: #f9fafb"],
+body.dark-mode [style*="background:#f9fafb"] {
+    background: var(--white) !important;
+}
+body.dark-mode [style*="color: #000"],
+body.dark-mode [style*="color:#000"],
+body.dark-mode [style*="color: black"],
+body.dark-mode [style*="color:black"] {
+    color: var(--dark) !important;
+}
+body.dark-mode [style*="color: #111827"],
+body.dark-mode [style*="color:#111827"] {
+    color: var(--dark) !important;
+}
+body.dark-mode [style*="color: #374151"],
+body.dark-mode [style*="color:#374151"] {
+    color: var(--gray) !important;
+}
+body.dark-mode [style*="color: #4B5563"],
+body.dark-mode [style*="color:#4B5563"] {
+    color: var(--gray) !important;
+}
+body.dark-mode [style*="border: 1px solid #E5E7EB"],
+body.dark-mode [style*="border:1px solid #E5E7EB"],
+body.dark-mode [style*="border-bottom: 1px solid #E5E7EB"],
+body.dark-mode [style*="border-bottom:1px solid #E5E7EB"] {
+    border-color: var(--border-color) !important;
+}
+
+/* Toast Box */
+body.dark-mode #toast-box {
+    background: var(--dark) !important;
+    color: var(--white) !important;
+}
+
+/* Comment Text (Was #374151 - Invisible On Dark) */
+body.dark-mode .comment-text-content {
+    color: var(--dark) !important;
+}
+body.dark-mode .comment-author {
+    color: var(--dark) !important;
+}
+body.dark-mode .comment-avatar {
+    background: var(--light) !important;
+    color: var(--gray) !important;
+}
+
+/* Answers Section (Green-Tinted) */
+body.dark-mode .answers-section {
+    background: rgba(34, 197, 94, 0.08) !important;
+    border-color: rgba(34, 197, 94, 0.2) !important;
+}
+body.dark-mode .answers-section .comment-text-content,
+body.dark-mode .answers-section .single-comment .comment-text-content,
+body.dark-mode .answer-list .comment-text-content {
+    color: #d1d5db !important;
+}
+body.dark-mode .answers-section .single-comment {
+    background: rgba(34, 197, 94, 0.06) !important;
+    border-color: rgba(34, 197, 94, 0.15) !important;
+}
+body.dark-mode .answers-section .comment-author {
+    color: var(--dark) !important;
+}
+body.dark-mode .answers-section .comment-time {
+    color: var(--gray) !important;
+}
+
+/* Toggle Switch */
+body.dark-mode .slider {
+    background-color: #4B5563 !important;
+}
+body.dark-mode .slider:before {
+    background-color: #d1d5db !important;
+}
+body.dark-mode input:checked + .slider {
+    background-color: var(--primary) !important;
+}
+body.dark-mode input:checked + .slider:before {
+    background-color: white !important;
+}
+
+/* Booking Modal — Schedule Pills (#Fef2f2 Bg) */
+body.dark-mode [style*="background: #FEF2F2"],
+body.dark-mode [style*="background:#FEF2F2"] {
+    background: rgba(239, 68, 68, 0.12) !important;
+}
+body.dark-mode [style*="border: 1px solid #FECACA"],
+body.dark-mode [style*="border:1px solid #FECACA"] {
+    border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+/* Upload Document Modal */
+body.dark-mode .modal-header-custom h2 {
+    color: var(--dark) !important;
+}
+body.dark-mode .modal-header-custom p {
+    color: var(--gray) !important;
+}
+body.dark-mode .icon-circle {
+    background: rgba(239, 68, 68, 0.12) !important;
+}
+body.dark-mode .modern-upload-box {
+    background: var(--white) !important;
+    border-color: var(--gray) !important;
+}
+body.dark-mode .modern-upload-box:hover {
+    background: rgba(239, 68, 68, 0.08) !important;
+    border-color: var(--primary) !important;
+}
+body.dark-mode .modern-upload-box p {
+    color: var(--dark) !important;
+}
+/* File selected confirmation */
+body.dark-mode #fileSelectedName,
+body.dark-mode [id="fileSelectedName"] {
+    background: rgba(34, 197, 94, 0.1) !important;
+    border-color: rgba(34, 197, 94, 0.3) !important;
+}
+body.dark-mode #fNameText {
+    color: #4ade80 !important;
+}
+/* Modern input */
+body.dark-mode .modern-input {
+    background: var(--light) !important;
+    color: var(--dark) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Comment Input Box */
+body.dark-mode .comment-input-box input {
+    background: var(--white) !important;
+    color: var(--dark) !important;
+    border-color: var(--border-color) !important;
+}
+/* Inline-styled comment input in community.js */
+body.dark-mode [id^="comment-input-"],
+body.dark-mode [id^="answer-input-"] {
+    background: var(--white) !important;
+    color: var(--dark) !important;
+    border-color: var(--border-color) !important;
+}
+body.dark-mode .btn-send {
+    /* Keep send button visible */
+}
+
+/* Close Modal X Button */
+body.dark-mode .close-modal {
+    color: var(--gray) !important;
+}
+body.dark-mode .close-modal:hover {
+    color: var(--dark) !important;
+}
+
+/* Post Content Text */
+body.dark-mode .post-text,
+body.dark-mode .post-text p,
+body.dark-mode .post-content {
+    color: var(--dark) !important;
+}
+
+/* Single Post Page Error/Loading States */
+body.dark-mode .single-post-container .loading-spinner {
+    color: var(--gray) !important;
+}
+
+/* Chip Hover State (Find-Doctors Specialties) */
+body.dark-mode .chip:hover {
+    background: rgba(239, 68, 68, 0.1) !important;
+    border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+/* Reply Nested Comments */
+body.dark-mode .single-comment.is-reply {
+    background: var(--white) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Profile Page Camera Button */
+body.dark-mode .camera-btn {
+    background: var(--light) !important;
+    color: var(--gray) !important;
+    border-color: var(--body-bg) !important;
+}
+body.dark-mode .camera-btn:hover {
+    background: var(--primary) !important;
+    color: white !important;
+}
+
+/* Profile Logout Button */
+body.dark-mode .btn-logout-profile {
+    background: rgba(239, 68, 68, 0.1) !important;
+    border-color: rgba(239, 68, 68, 0.2) !important;
+    color: var(--primary) !important;
+}
+body.dark-mode .btn-logout-profile:hover {
+    background: rgba(239, 68, 68, 0.2) !important;
+}
+
+/* Profile Install App Button */
+body.dark-mode #btnInstallPWA {
+    background: rgba(37, 99, 235, 0.1) !important;
+    border-color: rgba(37, 99, 235, 0.2) !important;
+    color: #3b82f6 !important;
+}
+body.dark-mode #btnInstallPWA:hover {
+    background: rgba(37, 99, 235, 0.2) !important;
+}
+
+/* Disabled Inputs */
+body.dark-mode input:disabled,
+body.dark-mode textarea:disabled {
+    background: var(--light) !important;
+    color: var(--gray) !important;
+    border-color: var(--border-color) !important;
+}
+
+
+
+/* Appointment Pages & QR Scanner/Generator */
+body.dark-mode .appointments-page-panel,
+body.dark-mode .page-count-pill {
+    background: var(--light) !important;
+    border-color: var(--border-color) !important;
+    color: var(--dark) !important;
+}
+body.dark-mode .qr-plus-btn,
+body.dark-mode .qr-header-btn,
+body.dark-mode .btn-secondary-outline,
+body.dark-mode .qr-scan-alt-btn,
+body.dark-mode .qr-mode-chip {
+    background: var(--light) !important;
+    border-color: var(--border-color) !important;
+    color: var(--dark) !important;
+}
+body.dark-mode .qr-plus-btn:hover,
+body.dark-mode .qr-header-btn:hover {
+    background: var(--primary) !important;
+    border-color: var(--primary) !important;
+    color: #ffffff !important;
+}
+body.dark-mode .qr-mode-chip.active {
+    background: rgba(239, 68, 68, 0.16) !important;
+    border-color: var(--primary) !important;
+    color: var(--primary) !important;
+}
+body.dark-mode .qr-code-paper {
+    background: #ffffff !important;
+    border-color: #d1d5db !important;
+}
+
+/* Family Care Workspace & Controls */
+body.dark-mode .form-section,
+body.dark-mode .angel-list-card,
+body.dark-mode .family-candidate-card {
+    background: var(--light) !important;
+    border-color: var(--border-color) !important;
+    color: var(--dark) !important;
+}
+
+body.dark-mode .section-intro-box,
+body.dark-mode .family-add-card,
+body.dark-mode .angel-item,
+body.dark-mode .family-toggle-row,
+body.dark-mode .family-upload-card,
+body.dark-mode .log-stat-card,
+body.dark-mode .log-entry-card,
+body.dark-mode .family-ai-summary-text {
+    background: var(--body-bg) !important;
+    border-color: var(--border-color) !important;
+    color: var(--dark) !important;
+}
+
+body.dark-mode .form-input,
+body.dark-mode .btn-outline,
+body.dark-mode .btn-family-outline,
+body.dark-mode .btn-log-refresh,
+body.dark-mode .a-nav-item,
+body.dark-mode .f-nav-item {
+    background: var(--light) !important;
+    border-color: var(--border-color) !important;
+    color: var(--dark) !important;
+}
+
+body.dark-mode .a-nav-item.active,
+body.dark-mode .f-nav-item.active {
+    background: rgba(239, 68, 68, 0.16) !important;
+    border-color: var(--primary) !important;
+    color: var(--primary) !important;
+}
+
+body.dark-mode .family-slot-pill,
+body.dark-mode .btn-family-qr-scan,
+body.dark-mode .family-source-pill,
+body.dark-mode .family-booking-banner {
+    background: rgba(59, 130, 246, 0.15) !important;
+    border-color: rgba(59, 130, 246, 0.35) !important;
+    color: #93C5FD !important;
+}
+
+body.dark-mode .family-perm-badge {
+    background: rgba(16, 185, 129, 0.16) !important;
+    border-color: rgba(16, 185, 129, 0.35) !important;
+    color: #6EE7B7 !important;
+}
+
+body.dark-mode .family-perm-badge.locked {
+    background: var(--light) !important;
+    border-color: var(--border-color) !important;
+    color: var(--gray) !important;
+}
+
+body.dark-mode .family-toggle-slider {
+    background: #4B5563 !important;
+}
+
+body.dark-mode .family-toggle-switch input:checked + .family-toggle-slider {
+    background: var(--secondary) !important;
+}
+
+body.dark-mode .family-inline-alert {
+    background: var(--light) !important;
+    border-color: var(--border-color) !important;
+    color: var(--dark) !important;
+}
+
+body.dark-mode .family-inline-alert.error,
+body.dark-mode .btn-decline,
+body.dark-mode .btn-remove {
+    background: rgba(239, 68, 68, 0.16) !important;
+    border-color: rgba(239, 68, 68, 0.38) !important;
+    color: #FCA5A5 !important;
+}
+
+body.dark-mode .family-inline-alert.success {
+    background: rgba(16, 185, 129, 0.16) !important;
+    border-color: rgba(16, 185, 129, 0.38) !important;
+    color: #6EE7B7 !important;
+}
+
+body.dark-mode .family-limit-banner,
+body.dark-mode .family-muted-note,
+body.dark-mode .family-share-locked-note {
+    background: rgba(245, 158, 11, 0.16) !important;
+    border-color: rgba(245, 158, 11, 0.38) !important;
+    color: #FCD34D !important;
+}
+
+
+
+/* --- Find Doctor, Book Appointment & My Schedule Subpages Dark Mode --- */
+body.dark-mode .find-doc-toolbar-card,
+body.dark-mode .specialties-collapse,
+body.dark-mode .doctor-card,
+body.dark-mode .booking-doctor-card,
+body.dark-mode .booking-form-card,
+body.dark-mode .booking-empty-card,
+body.dark-mode .appointments-page-panel,
+body.dark-mode .qr-plus-btn {
+    background: var(--white) !important;
+    border-color: var(--border-color) !important;
+    color: var(--dark) !important;
+}
+
+body.dark-mode .search-wrapper input,
+body.dark-mode .sort-wrapper .modern-select,
+body.dark-mode .btn-filter-toggle,
+body.dark-mode .specialty-search-box input,
+body.dark-mode .chip,
+body.dark-mode .booking-meta-pill,
+body.dark-mode .booking-radio-card,
+body.dark-mode .schedule-filter-pill,
+body.dark-mode .schedule-card,
+body.dark-mode .btn-back,
+body.dark-mode .btn-secondary-outline,
+body.dark-mode .qr-mode-chip,
+body.dark-mode .qr-scan-alt-btn {
+    background: var(--light) !important;
+    border-color: var(--border-color) !important;
+    color: var(--dark) !important;
+}
+
+body.dark-mode .btn-filter-toggle.active {
+    background: var(--white) !important;
+    border-color: var(--primary) !important;
+    color: var(--dark) !important;
+}
+
+body.dark-mode .chip.active,
+body.dark-mode .schedule-filter-pill.active {
+    background: var(--primary) !important;
+    border-color: var(--primary) !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .btn-filter-toggle:hover,
+body.dark-mode .btn-back:hover,
+body.dark-mode .btn-secondary-outline:hover {
+    border-color: var(--primary) !important;
+    color: var(--primary) !important;
+}
+
+body.dark-mode .booking-radio-card:has(input:checked),
+body.dark-mode .qr-mode-chip.active,
+body.dark-mode .active-filter-pill,
+body.dark-mode .page-count-pill {
+    background: rgba(239, 68, 68, 0.16) !important;
+    border-color: rgba(239, 68, 68, 0.4) !important;
+    color: #FCA5A5 !important;
+}
+
+body.dark-mode .doc-spec-badge {
+    background: rgba(59, 130, 246, 0.18) !important;
+    color: #93C5FD !important;
+}
+
+body.dark-mode .schedule-status-pill.confirmed,
+body.dark-mode .qr-verified-connect-pill,
+body.dark-mode .booking-walkin-notice,
+body.dark-mode .booking-post-success {
+    background: rgba(16, 185, 129, 0.16) !important;
+    border-color: rgba(16, 185, 129, 0.36) !important;
+    color: #6EE7B7 !important;
+}
+
+body.dark-mode .schedule-status-pill.pending,
+body.dark-mode .schedule-access-banner {
+    background: rgba(245, 158, 11, 0.16) !important;
+    border-color: rgba(245, 158, 11, 0.36) !important;
+    color: #FCD34D !important;
+}
+
+body.dark-mode .schedule-status-pill.rejected {
+    background: rgba(239, 68, 68, 0.18) !important;
+    border-color: rgba(239, 68, 68, 0.4) !important;
+    color: #FCA5A5 !important;
+}
+
+body.dark-mode .booking-radio-title,
+body.dark-mode .schedule-doc-title,
+body.dark-mode .specialty-popover-title,
+body.dark-mode .booking-label {
+    color: var(--dark) !important;
+}
+
+body.dark-mode .booking-radio-desc,
+body.dark-mode .schedule-meta-row,
+body.dark-mode .doc-meta-item,
+body.dark-mode .active-filters-bar {
+    color: var(--gray) !important;
+}
+
+
+/* Medical Records & Clinical View */
+body.dark-mode .kpi-card,
+body.dark-mode .report-nav,
+body.dark-mode .records-toolbar,
+body.dark-mode .records-section-card,
+body.dark-mode .rx-share-card,
+body.dark-mode .clinical-summary-header,
+body.dark-mode .clinical-mini-stat,
+body.dark-mode .doctor-upload-panel,
+body.dark-mode .header-date-chip,
+body.dark-mode .mobile-menu-btn,
+body.dark-mode .btn-outline-soft,
+body.dark-mode .privacy-dropdown,
+body.dark-mode .modal-tabs {
+    background: var(--white) !important;
+    border-color: var(--border-color) !important;
+}
+
+body.dark-mode .doc-card,
+body.dark-mode .list-item,
+body.dark-mode .viewer-file-card,
+body.dark-mode .section-count-pill,
+body.dark-mode .subfilter-pill,
+body.dark-mode .records-search-box input,
+body.dark-mode .modern-select,
+body.dark-mode .modern-input,
+body.dark-mode .modern-text-input,
+body.dark-mode .rx-select,
+body.dark-mode .rx-input,
+body.dark-mode .dropdown-header,
+body.dark-mode .btn-dots,
+body.dark-mode .empty-state {
+    background: var(--light) !important;
+    border-color: var(--border-color) !important;
+    color: var(--dark) !important;
+}
+
+body.dark-mode .kpi-value,
+body.dark-mode .doc-category-title,
+body.dark-mode .doc-title-text,
+body.dark-mode .clinical-name-row h2,
+body.dark-mode .page-patient-heading,
+body.dark-mode .clinical-mini-stat strong,
+body.dark-mode .dropdown-item,
+body.dark-mode .doc-details h4 {
+    color: var(--dark) !important;
+}
+
+body.dark-mode .kpi-label,
+body.dark-mode .section-subtitle,
+body.dark-mode .page-sub-note,
+body.dark-mode .doc-details p,
+body.dark-mode .doc-meta-sub,
+body.dark-mode .clinical-demographics,
+body.dark-mode .clinical-mini-stat span {
+    color: var(--gray) !important;
+}
+
+body.dark-mode .report-tab.active,
+body.dark-mode .m-tab-item.active,
+body.dark-mode .subfilter-pill.active {
+    background: var(--primary) !important;
+    border-color: var(--primary) !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .doc-format-pill.rx,
+body.dark-mode .privacy-pill.public,
+body.dark-mode .access-status-pill.granted,
+body.dark-mode .rx-status-active,
+body.dark-mode .btn-share-rx,
+body.dark-mode .rx-code-banner,
+body.dark-mode .rx-code-chip {
+    background: rgba(16, 185, 129, 0.16) !important;
+    border-color: rgba(16, 185, 129, 0.36) !important;
+    color: #6EE7B7 !important;
+}
+
+body.dark-mode .doc-format-pill.doctor,
+body.dark-mode .btn-view {
+    background: rgba(59, 130, 246, 0.18) !important;
+    border-color: rgba(59, 130, 246, 0.36) !important;
+    color: #93C5FD !important;
+}
+
+body.dark-mode .doc-format-pill.patient,
+body.dark-mode .privacy-pill.restricted,
+body.dark-mode .blood-pill,
+body.dark-mode .btn-delete {
+    background: rgba(239, 68, 68, 0.18) !important;
+    border-color: rgba(239, 68, 68, 0.4) !important;
+    color: #FCA5A5 !important;
+}
+
+body.dark-mode .access-status-pill.restricted {
+    background: rgba(245, 158, 11, 0.16) !important;
+    border-color: rgba(245, 158, 11, 0.36) !important;
+    color: #FCD34D !important;
+}

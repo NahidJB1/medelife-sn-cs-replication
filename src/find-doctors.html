@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="js/safe-render.js?v=20261118d"></script>
+    <meta name="app-root" content="./">
+    <script src="js/api-client.js"></script>
+    <script src="js/dashboard-support.js?v=20261010"></script>
+    <link rel="stylesheet" href="css/dashboard-support.css?v=20261010">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Doctors | MEDeLIFE</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/patient-dashboard.css?v=20261116g">
+    <link rel="stylesheet" href="css/find-doctors.css?v=20261116g">
+
+    <script>
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.addEventListener('DOMContentLoaded', () => document.body.classList.add('dark-mode'));
+        }
+    </script>
+    <link rel="stylesheet" href="css/dark-mode.css?v=20261116g">
+    <link rel="stylesheet" href="css/site-foundation.css?v=20261118a">
+</head>
+<body>
+    <a class="site-skip-link" href="#main-content">Skip to content</a>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand" onclick="window.location.href='patient-dashboard'">
+            <svg class="brand-mark" width="30" height="30" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M 13 7 A 4 4 0 0 1 17 3 H 22 A 4 4 0 0 1 26 7 V 8.2 C 26 11.3 23.9 13.6 21.1 13.6 A 6.5 6.5 0 1 0 26.4 18.9 Q 26.7 18.5 27.6 18.5 H 33.2 A 3.8 3.8 0 0 1 37 22.3 V 23.2 A 3.8 3.8 0 0 1 33.2 27 H 27 V 33 A 4 4 0 0 1 23 37 H 17 A 4 4 0 0 1 13 33 V 27 H 7 A 4 4 0 0 1 3 23 V 17 A 4 4 0 0 1 7 13 H 13 V 7 Z" fill="#c43b35" />
+                <circle cx="20" cy="20" r="3.1" fill="#258354" />
+                <path d="M 20 20 L 27.5 12.5" fill="none" stroke="#258354" stroke-width="3" stroke-linecap="round" />
+                <path d="M 25.5 10.2 C 25.5 6.5 28.5 3.5 32.2 3.5 H 35.5 A 1.5 1.5 0 0 1 37 5 V 8.3 C 37 12 34 15 30.3 15 H 27 A 1.5 1.5 0 0 1 25.5 13.5 Z" fill="#258354" />
+            </svg>
+            <span class="brand-wordmark"><span class="brand-med">MED</span><span class="brand-e">e</span><span class="brand-life">LIFE</span></span>
+        </div>
+
+        <div class="nav-items">
+            <div class="nav-item" onclick="window.location.href='patient-dashboard'">
+                <i class="fas fa-home"></i> Home
+            </div>
+            <div class="nav-item active" onclick="window.location.href='find-doctors'">
+                <i class="fas fa-user-md"></i> Find Doctors
+            </div>
+            <div class="nav-item" onclick="window.location.href='my-schedule'">
+                <i class="fas fa-calendar-alt"></i> My Schedule
+            </div>
+            <div class="nav-item" onclick="window.location.href='patient-reports'">
+                <i class="fas fa-file-medical"></i> My Reports
+            </div>
+            <div class="nav-item" onclick="window.location.href='community'">
+                <i class="fas fa-users"></i> Community
+            </div>
+        </div>
+
+        <div class="user-mini-profile" onclick="window.location.href='profile'" style="cursor: pointer;">
+            <img id="sideAvatar" src="avatar-placeholder.svg" alt="Profile avatar" class="mini-avatar">
+            <div>
+                <h4 id="sideName" style="font-size: 0.9rem;">User</h4>
+                <p id="sideRole" style="font-size: 0.75rem; color: var(--gray);">Patient Account</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="main-content" tabindex="-1">
+        <header class="find-doc-header">
+            <div class="find-doc-header-left">
+                <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+                <div class="welcome-text">
+                    <h1 style="font-size: 1.8rem; margin-bottom: 4px;">Find a Doctor</h1>
+                    <p style="color: var(--gray); margin: 0;">Search by name, specialty, or clinic.</p>
+                </div>
+            </div>
+            <div class="header-actions find-doc-header-actions">
+                <a href="my-schedule" class="btn-secondary-outline">
+                    <i class="fas fa-calendar-alt"></i> My Schedule
+                </a>
+                <button type="button" id="scanDoctorQrBtn" class="qr-plus-btn" onclick="openQrScannerModal(event)" title="Scan Doctor QR Code" aria-label="Scan Doctor QR Code">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <section class="find-doc-toolbar-card" aria-label="Search and filter doctors">
+            <div class="search-sort-container">
+                <div class="search-wrapper">
+                    <i class="fas fa-search search-icon" aria-hidden="true"></i>
+                    <input type="text" id="doctorSearch" placeholder="Search doctors, clinics..." oninput="handleDoctorSearchInput()" aria-label="Search doctors">
+                    <button type="button" id="clearSearchBtn" class="search-clear-btn" onclick="clearDoctorSearch()" aria-label="Clear search">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="filter-panel-wrapper" id="specialtyFilterWrapper">
+                    <button type="button" class="btn-filter-toggle" id="specialtyToggleBtn" onclick="toggleSpecialties()" aria-expanded="false" aria-controls="specialtiesCollapse">
+                        <span class="btn-filter-toggle-label">
+                            <i class="fas fa-stethoscope" style="color: var(--primary);" aria-hidden="true"></i>
+                            <span>Specialty: <strong id="activeSpecialtyText">All</strong></span>
+                        </span>
+                        <i class="fas fa-chevron-down transition-icon" id="specialtyToggleIcon" aria-hidden="true"></i>
+                    </button>
+                    <div class="specialties-collapse" id="specialtiesCollapse" role="region" aria-label="Doctor specialties">
+                        <div class="specialty-popover-header">
+                            <p class="specialty-popover-title">Choose a specialty</p>
+                            <button type="button" class="specialty-popover-reset" onclick="selectCategory('All')">Show All</button>
+                        </div>
+                        <div class="specialty-search-box">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                            <input type="text" id="specialtyFilterInput" placeholder="Filter specialties..." oninput="filterSpecialtyChips()" aria-label="Filter specialties">
+                        </div>
+                        <div class="categories-grid" id="categoryChips"></div>
+                    </div>
+                </div>
+
+                <div class="sort-wrapper">
+                    <select id="doctorSort" class="modern-select" onchange="applyFilters()" aria-label="Sort doctors">
+                        <option value="availability">Earliest Available</option>
+                        <option value="name_asc">Name (A-Z)</option>
+                    </select>
+                </div>
+            </div>
+            <div id="activeFiltersSummary" class="active-filters-bar" aria-live="polite">
+                <span id="directoryCountLabel">Loading doctors...</span>
+                <div id="activeFilterPills" class="active-filter-pills"></div>
+            </div>
+        </section>
+
+        <div class="doctors-grid" id="doctorsGrid"></div>
+
+        <div id="scrollSpinner" class="loading-spinner">
+            <i class="fas fa-spinner fa-spin fa-2x"></i>
+            <p>Loading more doctors...</p>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="qrScannerModal">
+        <div class="dashboard-modal">
+            <span class="close-modal" onclick="closeQrScannerModal()">&times;</span>
+            <div class="qr-scanner-panel">
+                <h2 style="margin: 0;">Scan Doctor QR</h2>
+                <p id="qrScanStatus" class="qr-scan-status">Starting camera...</p>
+                <div class="qr-camera-stage">
+                    <video id="qrCameraVideo" class="qr-camera-video" autoplay playsinline muted></video>
+                    <div class="qr-scan-reticle" aria-hidden="true"></div>
+                    <div id="qrCameraFallback" class="qr-camera-fallback">
+                        <p id="qrFallbackMsg" style="margin: 0;">Camera preview unavailable.</p>
+                        <button type="button" id="retryQrCameraBtn" class="qr-scan-alt-btn" onclick="startQrCamera()">Retry Camera</button>
+                    </div>
+                </div>
+                <input type="file" id="qrImageFileInput" accept="image/*" hidden onchange="scanQrFromFile(this)">
+                <div class="qr-scan-controls">
+                    <button type="button" id="flipQrCameraBtn" class="qr-scan-alt-btn" onclick="flipQrCamera()" style="display: none;">
+                        <i class="fas fa-sync-alt"></i> Switch Camera
+                    </button>
+                    <button type="button" id="uploadQrImageBtn" class="qr-scan-alt-btn" onclick="document.getElementById('qrImageFileInput').click()">
+                        <i class="fas fa-image"></i> Scan from QR Image
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-box"><i class="fas fa-info-circle"></i> <span id="toast-msg"></span></div>
+    <script src="js/vendor/jsQR.js"></script>
+    <script src="js/find-doctors.js?v=20261116g"></script>
+</body>
+</html>

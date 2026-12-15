@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="js/safe-render.js?v=20261118d"></script>
+    <meta name="app-root" content="./">
+    <script src="js/api-client.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Clinical Records | MEDeLIFE</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/doctor-patient-view.css?v=20261117b">
+    <script>
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.addEventListener('DOMContentLoaded', () => document.body.classList.add('dark-mode'));
+        }
+    </script>
+    <link rel="stylesheet" href="css/dark-mode.css?v=3">
+    <link rel="stylesheet" href="css/site-foundation.css?v=20261118a">
+</head>
+<body>
+    <a class="site-skip-link" href="#main-content">Skip to content</a>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand" onclick="window.location.href='doctor-dashboard'">
+            <svg class="brand-mark" width="30" height="30" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M 13 7 A 4 4 0 0 1 17 3 H 22 A 4 4 0 0 1 26 7 V 8.2 C 26 11.3 23.9 13.6 21.1 13.6 A 6.5 6.5 0 1 0 26.4 18.9 Q 26.7 18.5 27.6 18.5 H 33.2 A 3.8 3.8 0 0 1 37 22.3 V 23.2 A 3.8 3.8 0 0 1 33.2 27 H 27 V 33 A 4 4 0 0 1 23 37 H 17 A 4 4 0 0 1 13 33 V 27 H 7 A 4 4 0 0 1 3 23 V 17 A 4 4 0 0 1 7 13 H 13 V 7 Z" fill="#c43b35" />
+                <circle cx="20" cy="20" r="3.1" fill="#258354" />
+                <path d="M 20 20 L 27.5 12.5" fill="none" stroke="#258354" stroke-width="3" stroke-linecap="round" />
+                <path d="M 25.5 10.2 C 25.5 6.5 28.5 3.5 32.2 3.5 H 35.5 A 1.5 1.5 0 0 1 37 5 V 8.3 C 37 12 34 15 30.3 15 H 27 A 1.5 1.5 0 0 1 25.5 13.5 Z" fill="#258354" />
+            </svg>
+            <span class="brand-wordmark"><span class="brand-med">MED</span><span class="brand-e">e</span><span class="brand-life">LIFE</span></span>
+        </div>
+
+        <div class="nav-items">
+            <div class="nav-item active" onclick="window.location.href='doctor-dashboard'"><i class="fas fa-home"></i> Home</div>
+            <div class="nav-item" onclick="window.location.href='doctor-clinic'"><i class="fas fa-hospital"></i> Clinic</div>
+            <div class="nav-item" onclick="window.location.href='community'"><i class="fas fa-users"></i> Community</div>
+        </div>
+
+        <div class="user-mini-profile" onclick="window.location.href='profile'" style="cursor: pointer;">
+            <img id="sideAvatar" src="avatar-placeholder.svg" alt="Profile avatar" class="mini-avatar">
+            <div>
+                <h4 id="sideName" style="font-size: 0.9rem;">Doctor</h4>
+                <p id="sideRole" style="font-size: 0.75rem; color: var(--gray);">Medical Professional</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="main-content" tabindex="-1">
+        <header class="page-header-row">
+            <div class="page-header-left">
+                <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <a href="doctor-dashboard" class="btn-back"><i class="fas fa-arrow-left"></i> Back</a>
+                <div class="page-title-block">
+                    <h1 id="headerPatientName" class="page-patient-heading">Patient Profile</h1>
+                    <p class="page-sub-note">Clinical record &amp; prescription workspace</p>
+                </div>
+            </div>
+            <div id="headerDate" class="header-date-chip"></div>
+        </header>
+
+        <div id="mainProfileContainer" class="profile-container">
+            <div style="text-align:center; padding:50px;">
+                <i class="fas fa-circle-notch fa-spin" style="font-size:2rem; color:var(--primary);"></i>
+                <p style="margin-top:15px;">Loading Patient Records...</p>
+            </div>
+        </div>
+    </main>
+
+    <input type="file" id="docUploadInput" hidden accept="image/jpeg,image/png,image/webp,application/pdf" onchange="handleDocUpload(this)">
+    <input type="hidden" id="uploadType">
+
+    <div class="modal-overlay" id="documentViewerModal" style="z-index: 3000;">
+        <div class="dashboard-modal">
+            <span class="close-modal" onclick="closeDocViewer()">&times;</span>
+            <div id="docViewerContent" style="flex: 1; overflow-y: auto; padding: 20px;"></div>
+        </div>
+    </div>
+
+    <div id="toast-box"><i class="fas fa-info-circle"></i> <span id="toast-msg">Notification</span></div>
+
+    <script src="js/components.js"></script>
+    <script src="js/vendor/pdf.min.js" defer></script>
+    <script src="js/doctor-patient-view.js?v=20261117b"></script>
+
+    <button type="button" class="ai-fab" id="aiFabBtn" onclick="generateSmartSummary()" title="Record overview by AI" hidden>
+        <i class="fas fa-wand-magic-sparkles"></i>
+    </button>
+
+    <div class="ai-modal-overlay" id="aiModal" onclick="if(event.target===this)this.classList.remove('active')">
+        <div class="ai-card ai-card-wide" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+            <span class="close-modal" onclick="document.getElementById('aiModal').classList.remove('active')" role="button" tabindex="0" aria-label="Close AI Overview">&times;</span>
+            <div class="ai-modal-head">
+                <div>
+                    <h3 id="aiModalTitle"><i class="fas fa-wand-magic-sparkles"></i> Record overview by AI</h3>
+                    <p class="ai-modal-sub" id="aiModalSubtitle">Customize clinical focus, filter or pick specific documents, and reuse saved overviews without extra AI token usage.</p>
+                </div>
+            </div>
+
+            <div class="ai-studio-controls" id="aiControlsPanel">
+                <div class="ai-mode-pills" id="aiModePills" role="radiogroup" aria-label="Overview focus mode">
+                    <button type="button" class="ai-mode-pill active" data-mode="clinical_brief" onclick="setAiMode('clinical_brief')">Clinical Brief</button>
+                    <button type="button" class="ai-mode-pill" data-mode="medications" onclick="setAiMode('medications')">Medications &amp; Rx</button>
+                    <button type="button" class="ai-mode-pill" data-mode="labs_trends" onclick="setAiMode('labs_trends')">Labs &amp; Trends</button>
+                    <button type="button" class="ai-mode-pill" data-mode="timeline" onclick="setAiMode('timeline')">Visit Timeline</button>
+                    <button type="button" class="ai-mode-pill" data-mode="custom" onclick="setAiMode('custom')">Custom Focus</button>
+                </div>
+
+                <div class="ai-filter-row">
+                    <select id="aiSourceFilter" class="ai-select" aria-label="Record type filter" onchange="onAiFilterChanged()">
+                        <option value="all">All Accessible Docs</option>
+                        <option value="prescriptions">Doctor Prescriptions</option>
+                        <option value="reports">Reports &amp; Tests</option>
+                        <option value="uploads">Patient Uploads</option>
+                    </select>
+                    <select id="aiDateRangeFilter" class="ai-select" aria-label="Date range filter" onchange="onAiFilterChanged()">
+                        <option value="all">All Dates</option>
+                        <option value="30d">Last 30 Days</option>
+                        <option value="90d">Last 90 Days</option>
+                        <option value="180d">Last 6 Months</option>
+                        <option value="365d">Last Year</option>
+                    </select>
+                    <button type="button" class="ai-picker-toggle" id="btnToggleAiDocPicker" onclick="toggleAiDocPicker()">
+                        <i class="fas fa-check-square"></i> Documents (<span id="aiSelectedDocsCount">0</span>)
+                    </button>
+                </div>
+
+                <div class="ai-doc-picker" id="aiDocPickerBox" hidden>
+                    <div class="ai-doc-picker-head">
+                        <span>Choose specific records to analyze</span>
+                        <div class="ai-doc-picker-actions">
+                            <button type="button" onclick="selectAllAiDocs(true)">Select all</button>
+                            <button type="button" onclick="resetAiDocSelectionToFilter()">Match filters</button>
+                        </div>
+                    </div>
+                    <div class="ai-doc-picker-list" id="aiDocPickerList"></div>
+                </div>
+
+                <div class="ai-prompt-row">
+                    <input type="text" id="aiCustomPromptInput" class="ai-custom-prompt-input" maxlength="300" placeholder="Optional clinical focus or question (e.g. compare recent blood results, check meds)..." onkeydown="if(event.key==='Enter'){event.preventDefault();runCustomizedAiOverview(false);}">
+                    <button type="button" id="btnGenerateAiOverview" class="btn-ai-generate" onclick="runCustomizedAiOverview(false)">
+                        <i class="fas fa-bolt"></i> Generate
+                    </button>
+                </div>
+
+                <div class="ai-prompt-chips">
+                    <button type="button" class="ai-quick-chip" onclick="applyAiPromptPreset('labs_trends', 'Highlight abnormal lab or test values and changes over time')">Abnormal labs</button>
+                    <button type="button" class="ai-quick-chip" onclick="applyAiPromptPreset('medications', 'Summarize active medications, dosages, and potential duplications')">Active medications</button>
+                    <button type="button" class="ai-quick-chip" onclick="applyAiPromptPreset('clinical_brief', 'Compare the latest report against previous clinical records')">Compare latest vs prior</button>
+                </div>
+
+                <div class="ai-saved-jobs" id="aiSavedJobsWrap" hidden></div>
+            </div>
+
+            <div id="aiSummaryContent" class="ai-content"></div>
+
+            <div class="ai-modal-footer">
+                <button type="button" class="list-btn ai-close-btn" onclick="document.getElementById('aiModal').classList.remove('active')">Close</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

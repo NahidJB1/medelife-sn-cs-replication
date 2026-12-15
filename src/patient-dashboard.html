@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="js/safe-render.js?v=20261118d"></script>
+    <meta name="app-root" content="./">
+    <script src="js/api-client.js"></script>
+    <script src="js/dashboard-support.js?v=20261010"></script>
+    <link rel="stylesheet" href="css/dashboard-support.css?v=20261010">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard | MEDeLIFE</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/patient-dashboard.css?v=20261116g">
+    <script>
+        // Dark Mode Initialization
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.addEventListener('DOMContentLoaded', () => document.body.classList.add('dark-mode'));
+        }
+    </script>
+    <link rel="stylesheet" href="css/dark-mode.css?v=20261116g">
+    <link rel="manifest" href="manifest.json">
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+        }
+    </script>
+    <link rel="stylesheet" href="css/site-foundation.css?v=20261118a">
+</head>
+<body>
+    <a class="site-skip-link" href="#main-content">Skip to content</a>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand" onclick="location.reload()">
+    <svg class="brand-mark" width="30" height="30" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M 13 7 A 4 4 0 0 1 17 3 H 22 A 4 4 0 0 1 26 7 V 8.2 C 26 11.3 23.9 13.6 21.1 13.6 A 6.5 6.5 0 1 0 26.4 18.9 Q 26.7 18.5 27.6 18.5 H 33.2 A 3.8 3.8 0 0 1 37 22.3 V 23.2 A 3.8 3.8 0 0 1 33.2 27 H 27 V 33 A 4 4 0 0 1 23 37 H 17 A 4 4 0 0 1 13 33 V 27 H 7 A 4 4 0 0 1 3 23 V 17 A 4 4 0 0 1 7 13 H 13 V 7 Z" fill="#c43b35" />
+                <circle cx="20" cy="20" r="3.1" fill="#258354" />
+                <path d="M 20 20 L 27.5 12.5" fill="none" stroke="#258354" stroke-width="3" stroke-linecap="round" />
+                <path d="M 25.5 10.2 C 25.5 6.5 28.5 3.5 32.2 3.5 H 35.5 A 1.5 1.5 0 0 1 37 5 V 8.3 C 37 12 34 15 30.3 15 H 27 A 1.5 1.5 0 0 1 25.5 13.5 Z" fill="#258354" />
+            </svg>
+    <span class="brand-wordmark"><span class="brand-wordmark"><span class="brand-med">MED</span><span class="brand-e">e</span><span class="brand-life">LIFE</span></span></span>
+</div>
+
+        <div class="nav-items">
+            <div class="nav-item active" onclick="switchMainTab(this, 'home')"><i class="fas fa-home"></i> Home</div>
+            <div class="nav-item" onclick="window.location.href='community'"><i class="fas fa-users"></i> Community</div>
+            <div class="nav-item p-nav-item" onclick="switchMainTab(this, 'family')"><i class="fas fa-user-friends"></i> Family <span id="familySidebarBadge" class="family-sidebar-badge" style="display:none;">0</span></div>
+            <div class="nav-item p-nav-item" onclick="switchMainTab(this, 'angel')"><i class="fas fa-shield-alt"></i> Angel Protocol</div>
+            <div class="nav-item p-nav-item" onclick="switchMainTab(this, 'log')"><i class="fas fa-history"></i> Log</div>
+        </div>
+<div class="user-mini-profile" onclick="window.location.href='profile'" style="cursor: pointer;">
+            <img id="sideAvatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23F3F4F6'/%3E%3Ccircle cx='50' cy='35' r='18' fill='%239CA3AF'/%3E%3Cpath d='M15 100v-15a35 35 0 0170 0v15' fill='%239CA3AF'/%3E%3C/svg%3E" alt="Profile avatar" class="mini-avatar">
+            <div>
+                <h4 id="sideName" style="font-size: 0.9rem;">User</h4>
+                <p id="sideRole" style="font-size: 0.75rem; color: var(--gray);">Patient Account</p>
+            </div>
+        </div>
+        
+    </aside>
+
+    <main class="main-content" id="main-content" tabindex="-1">
+        <header>
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <button class="mobile-menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <div class="welcome-text">
+                    <h1 id="welcomeTitle">Welcome Back!</h1>
+                    <p id="currentDate">Loading date...</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                
+            </div>
+        </header>
+
+        <div class="dashboard-tabs" id="mainTabs">
+            <div class="tab-item active" onclick="switchMainTab(this, 'home')"><i class="fas fa-home"></i> Home</div>
+            <div class="tab-item" onclick="switchMainTab(this, 'notifications')"><i class="fas fa-bell"></i> Notifications</div>
+        </div>
+
+        <div id="tabContentArea">
+            <div class="action-section">
+                <div class="section-title">Quick Actions</div>
+                <div class="quick-actions" id="actionGrid">
+                    <div class="action-card" onclick="openUploadModal()">
+    <i class="fas fa-file-upload"></i>
+    <h4>Upload Report</h4>
+    <p>X-Ray, ECG, etc.</p>
+</div>
+
+<div class="action-card" onclick="window.location.href='find-doctors'">
+    <i class="fas fa-user-md"></i>
+    <h4>Find Doctors</h4>
+    <p>Book Appointment</p>
+</div>
+
+<button type="button" class="action-card" id="btnQuickPharmacy" onclick="window.location.href='patient-pharmacy'">
+    <i class="fas fa-clinic-medical"></i>
+    <h4>Pharmacy and Clinic</h4>
+    <p>Find Pharmacies, Clinics &amp; Rx Code</p>
+</button>
+
+<div class="action-card" onclick="openPatientSchedule()">
+    <i class="fas fa-calendar-alt"></i>
+    <h4>View Schedule</h4>
+    <p>Check Appointments</p>
+</div>
+
+<div class="action-card" onclick="window.location.href='patient-reports'">
+    <i class="fas fa-file-medical-alt"></i>
+    <h4>My Reports</h4>
+    <p>View History</p>
+</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="familyTab" class="form-section" style="display:none;">
+            <div id="familyHomeView">
+                <div class="section-intro-box family-intro-box">
+                    <div class="family-intro-copy">
+                        <h2 class="section-heading-title">Family Care</h2>
+                        <p id="familyIntroSubtitle" class="section-heading-subtitle">Add up to 3 family members via QR scan or email search (up to 6 for verified accounts). Choose the exact permissions you want to maintain before sending each request, and remove access at any time.</p>
+                    </div>
+                    <div class="family-header-actions">
+                        <span id="familySlotPill" class="family-slot-pill">Managing 0 / 3</span>
+                        <button type="button" id="showMyFamilyQrBtn" class="btn-family-outline" onclick="openMyFamilyQrModal(event)">
+                            <i class="fas fa-qrcode"></i> My Family QR
+                        </button>
+                    </div>
+                </div>
+
+                <div class="family-add-card">
+                    <div class="family-add-card-head">
+                        <h3>Add Family Member</h3>
+                        <span class="family-add-hint">Search by exact email ID or scan their MEDeLIFE Family QR code</span>
+                    </div>
+                    <div id="familyLimitNotice" class="family-limit-banner" style="display:none;">
+                        <i class="fas fa-info-circle"></i>
+                        <span id="familyLimitNoticeText">You have reached the maximum of 3 active or pending family member accounts. Remove a member or cancel a pending request to add someone new.</span>
+                    </div>
+                    <div class="family-add-controls">
+                        <div class="family-email-search-group">
+                            <input type="email" id="familySearchEmail" class="form-input" placeholder="Enter family member's email ID..." aria-label="Family member email ID">
+                            <button type="button" id="btnSearchFamilyEmail" class="btn-save family-search-btn" onclick="searchFamilyByEmail(event)">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+                        <button type="button" id="btnScanFamilyQr" class="btn-family-qr-scan" onclick="openFamilyQrScannerModal(event)">
+                            <i class="fas fa-camera"></i> Scan QR
+                        </button>
+                    </div>
+                    <div id="familySearchResult" class="family-search-result"></div>
+                </div>
+
+                <div class="angel-sub-nav">
+                    <div class="f-nav-item family-sub-item active" data-family-tab="managing" onclick="switchFamilySubTab('managing', this)">
+                        Family Members <span id="familyCountManaging" class="log-tab-count">0</span>
+                    </div>
+                    <div class="f-nav-item family-sub-item" data-family-tab="watchers" onclick="switchFamilySubTab('watchers', this)">
+                        Managing My Account <span id="familyCountWatchers" class="log-tab-count">0</span>
+                    </div>
+                    <div class="f-nav-item family-sub-item" data-family-tab="pending" onclick="switchFamilySubTab('pending', this)">
+                        Pending Requests <span id="familyCountPending" class="log-tab-count">0</span>
+                    </div>
+                </div>
+
+                <div class="angel-list-card">
+                    <div id="familyView_managing" class="family-view-panel" style="display:block;">
+                        <div id="familyManagingList" class="angel-items-container">
+                            <p class="empty-list-msg">Loading...</p>
+                        </div>
+                    </div>
+                    <div id="familyView_watchers" class="family-view-panel" style="display:none;">
+                        <div id="familyWatchersList" class="angel-items-container">
+                            <p class="empty-list-msg">Loading...</p>
+                        </div>
+                    </div>
+                    <div id="familyView_pending" class="family-view-panel" style="display:none;">
+                        <div id="familyPendingList" class="angel-items-container">
+                            <p class="empty-list-msg">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="familyWorkspaceView" style="display:none;">
+                <div class="family-workspace-header">
+                    <button type="button" id="btnBackToFamilyList" class="btn-family-outline" onclick="closeFamilyWorkspace()">
+                        <i class="fas fa-arrow-left"></i> Back to Family
+                    </button>
+                    <div class="family-workspace-identity">
+                        <img id="fwMemberAvatar" src="avatar-placeholder.svg" alt="Family member avatar" class="family-ws-avatar">
+                        <div>
+                            <h2 id="fwMemberName" class="section-heading-title">Family Member</h2>
+                            <div id="fwGrantedSummary" class="family-perm-chips"></div>
+                            <div id="fwLockedSummary" class="family-locked-note"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="familyWorkspaceTabs" class="angel-sub-nav"></div>
+                <div id="familyWorkspaceBody" class="family-workspace-body"></div>
+            </div>
+        </div>
+
+        <div id="angelTab" class="form-section" style="display:none;">
+            <div class="section-intro-box">
+                <h2 class="section-heading-title">The Angel Protocol</h2>
+                <p class="section-heading-subtitle">Assign trusted relatives or friends as your Angels. In life threatening emergencies, your Angels can approve emergency access for doctors to view your medical history when you cannot speak for yourself.</p>
+            </div>
+            
+            <div class="form-group" style="position: relative; margin-bottom: 24px;">
+                <label for="angelSearchEmail">Add an Angel</label>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" id="angelSearchEmail" class="form-input" placeholder="Search user by name..." style="flex: 1;">
+                    <button type="button" class="btn-save" style="margin-top: 0; padding: 8px 16px;" onclick="searchAngelUser()">Search</button>
+                </div>
+            </div>
+            
+            <div id="angelSearchResult" style="margin-bottom: 24px;"></div>
+
+            <div class="angel-sub-nav">
+                <div class="a-nav-item active" onclick="switchAngelTab('active', this)">My Active Angels</div>
+                <div class="a-nav-item" onclick="switchAngelTab('to', this)">I'm Angel To</div>
+                <div class="a-nav-item" onclick="switchAngelTab('pending', this)">Pending Requests</div>
+            </div>
+
+            <div class="angel-list-card">
+                <div id="angelView_active" class="angel-view active">
+                    <div id="activeAngelsList" class="angel-items-container">
+                        <p class="empty-list-msg">Loading...</p>
+                    </div>
+                </div>
+
+                <div id="angelView_to" class="angel-view" style="display:none;">
+                    <div id="angelToList" class="angel-items-container">
+                        <p class="empty-list-msg">Loading...</p>
+                    </div>
+                </div>
+
+                <div id="angelView_pending" class="angel-view" style="display:none;">
+                    <div id="pendingAngelsList" class="angel-items-container">
+                        <p class="empty-list-msg">Loading...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="logTab" class="form-section" style="display:none;">
+            <div class="details-toolbar">
+                <div class="details-toolbar-info">
+                    <h2 class="section-heading-title">Activity and audit log</h2>
+                    <p class="section-heading-subtitle">Record of clinical accesses, appointments, prescriptions, uploads, Angel events, and profile updates.</p>
+                </div>
+                <button type="button" id="btnRefreshLogs" class="btn-log-refresh" onclick="loadPlatformLogs(true)">
+                    Refresh Log
+                </button>
+            </div>
+
+            <div class="log-stats-grid">
+                <div class="log-stat-card" onclick="switchLogTab('all', document.querySelector('[data-log-tab=&quot;all&quot;]'))">
+                    <span class="log-stat-label">Total activities</span>
+                    <strong id="logStatTotal" class="log-stat-value">0</strong>
+                </div>
+                <div class="log-stat-card" onclick="switchLogTab('viewed', document.querySelector('[data-log-tab=&quot;viewed&quot;]'))">
+                    <span class="log-stat-label">Audit and access</span>
+                    <strong id="logStatViews" class="log-stat-value">0</strong>
+                </div>
+                <div class="log-stat-card" onclick="switchLogTab('appointment', document.querySelector('[data-log-tab=&quot;appointment&quot;]'))">
+                    <span class="log-stat-label">Appointments</span>
+                    <strong id="logStatAppointments" class="log-stat-value">0</strong>
+                </div>
+                <div class="log-stat-card" onclick="switchLogTab('upload', document.querySelector('[data-log-tab=&quot;upload&quot;]'))">
+                    <span class="log-stat-label">Documents and Rx</span>
+                    <strong id="logStatUploads" class="log-stat-value">0</strong>
+                </div>
+            </div>
+
+            <div class="log-filter-bar">
+                <div class="log-search-wrap">
+                    <input type="search" id="logSearchInput" class="form-input log-search-input" placeholder="Search logs by doctor, activity, category, status, or date..." oninput="filterLogs()">
+                </div>
+                <select id="logCategoryFilter" class="form-input log-category-select" onchange="filterLogs()">
+                    <option value="all">All Categories</option>
+                    <option value="access">Record & Profile Access</option>
+                    <option value="appointment">Appointments</option>
+                    <option value="document">Documents & Prescriptions</option>
+                    <option value="angel">Angel & Emergency Protocol</option>
+                    <option value="account">Account & Profile Updates</option>
+                </select>
+            </div>
+
+            <div class="angel-sub-nav">
+                <div class="a-nav-item active log-sub-item" data-log-tab="viewed" onclick="switchLogTab('viewed', this)">
+                    Documents viewed by <span id="badgeCountViewed" class="log-tab-count">0</span>
+                </div>
+                <div class="a-nav-item log-sub-item" data-log-tab="all" onclick="switchLogTab('all', this)">
+                    All Activity <span id="badgeCountAll" class="log-tab-count">0</span>
+                </div>
+                <div class="a-nav-item log-sub-item" data-log-tab="appointment" onclick="switchLogTab('appointment', this)">
+                    Appointment <span id="badgeCountAppointment" class="log-tab-count">0</span>
+                </div>
+                <div class="a-nav-item log-sub-item" data-log-tab="upload" onclick="switchLogTab('upload', this)">
+                    Upload <span id="badgeCountUpload" class="log-tab-count">0</span>
+                </div>
+            </div>
+
+            <div class="angel-list-card log-card-wrapper">
+                <div id="logView_viewed" class="log-view-panel" style="display:block;">
+                    <div id="viewedLogList" class="angel-items-container log-items-container">
+                        <p class="empty-list-msg">Loading file access history...</p>
+                    </div>
+                </div>
+
+                <div id="logView_all" class="log-view-panel" style="display:none;">
+                    <div id="allLogList" class="angel-items-container log-items-container">
+                        <p class="empty-list-msg">Loading complete activity timeline...</p>
+                    </div>
+                </div>
+
+                <div id="logView_appointment" class="log-view-panel" style="display:none;">
+                    <div id="appointmentLogList" class="angel-items-container log-items-container">
+                        <p class="empty-list-msg">Loading appointment records...</p>
+                    </div>
+                </div>
+
+                <div id="logView_upload" class="log-view-panel" style="display:none;">
+                    <div id="uploadLogList" class="angel-items-container log-items-container">
+                        <p class="empty-list-msg">Loading document upload tracking updates...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="dashboardModal">
+        <div class="dashboard-modal">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="familyQrScannerModal">
+        <div class="dashboard-modal family-qr-modal">
+            <span class="close-modal" onclick="closeFamilyQrScannerModal()">&times;</span>
+            <h3 style="margin-bottom: 6px; color: var(--secondary);"><i class="fas fa-qrcode"></i> Scan Family Member QR</h3>
+            <p class="family-qr-sub">Point your camera at your family member's MEDeLIFE Family QR code or upload a QR image.</p>
+            <div class="family-qr-stage">
+                <video id="familyQrVideo" autoplay playsinline muted></video>
+                <div class="family-qr-scan-frame" aria-hidden="true"></div>
+                <div id="familyQrCamOverlay" class="family-qr-overlay">
+                    <i class="fas fa-camera"></i>
+                    <span id="familyQrCamMsg">Starting camera...</span>
+                </div>
+            </div>
+            <canvas id="familyQrCanvas" style="display:none;"></canvas>
+            <div id="familyQrStatus" class="family-qr-status">Ready to scan...</div>
+            <div class="family-qr-actions">
+                <button type="button" class="btn-outline" id="flipFamilyCamBtn" onclick="flipFamilyQrCamera()">
+                    <i class="fas fa-sync-alt"></i> Switch Camera
+                </button>
+                <button type="button" class="btn-outline" onclick="document.getElementById('familyQrFileInput').click()">
+                    <i class="fas fa-image"></i> Upload QR Image
+                </button>
+                <input type="file" id="familyQrFileInput" accept="image/*" style="display:none;" onchange="scanFamilyQrFromFile(this)">
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="familyMyQrModal">
+        <div class="dashboard-modal family-qr-modal">
+            <span class="close-modal" onclick="closeMyFamilyQrModal()">&times;</span>
+            <h3 style="margin-bottom: 6px; color: var(--secondary);"><i class="fas fa-qrcode"></i> My Family QR Code</h3>
+            <p class="family-qr-sub">Let a trusted family member scan this QR code to request access. You still choose whether to approve their selected permissions.</p>
+            <div id="familyMyQrRenderBox" class="qr-code-paper"></div>
+            <p id="familyMyQrOwnerName" style="font-weight:700; color:var(--dark); margin-top:8px;"></p>
+            <p id="familyMyQrStatus" style="font-size:0.82rem; color:var(--gray); margin-top:4px;"></p>
+            <div class="family-qr-actions">
+                <button type="button" class="btn-outline" onclick="copyMyFamilyQrLink()">
+                    <i class="fas fa-link"></i> Copy Invite Link
+                </button>
+                <button type="button" class="btn-save" onclick="downloadMyFamilyQr()">
+                    <i class="fas fa-download"></i> Download QR
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-box"><i class="fas fa-info-circle"></i> <span id="toast-msg">Notification</span></div>
+
+    <script src="js/vendor/qrcode.js?v=20261116"></script>
+    <script src="js/vendor/jsQR.js?v=20261116"></script>
+    <script src="js/patient-dashboard.js?v=20261117a"></script>
+    <script src="js/angel-log.js?v=20261116"></script>
+    <script src="js/family.js?v=20261116"></script>
+
+    <div class="modal-overlay" id="documentViewerModal" style="z-index: 3000;">
+    <div class="dashboard-modal" style="width: 90%; height: 85%; max-width: 900px; display: flex; flex-direction: column;">
+        <span class="close-modal" onclick="closeDocViewer()">&times;</span>
+        <div id="docViewerContent" style="flex: 1; display: flex; flex-direction: column; overflow-y: auto; padding-right: 5px;">
+            </div>
+    </div>
+</div>
+</body>
+</html>
+

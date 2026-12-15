@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 540" width="880" height="540" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif" text-rendering="geometricPrecision">
+  <defs>
+    <marker id="aK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+    <pattern id="patDeg" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#F8F8F8"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#DCDCDC" stroke-width="1.8"/>
+    </pattern>
+  </defs>
+
+  <rect width="880" height="540" fill="#FFFFFF"/>
+  <text x="20" y="30" font-size="15.6" font-weight="700" fill="#111111">MEDeLIFE Pre-LLM Redacted On-Server OCR &amp; Two-Level AI Pipeline (Algorithm 2)</text>
+  <line x1="20" y1="40" x2="860" y2="40" stroke="#333333" stroke-width="1.3"/>
+
+  <!-- Step 1 -->
+  <rect x="20" y="56" width="212" height="142" rx="5" fill="#F8F8F8" stroke="#222222" stroke-width="1.4"/>
+  <text x="126" y="77" text-anchor="middle" font-size="12.0" font-weight="700" fill="#111111">1. Auth &amp; Byte Hash</text>
+  <text x="32" y="98" font-size="10.9" fill="#222222">• Alg. 1 (Family: perm_history)</text>
+  <text x="32" y="116" font-size="10.9" font-weight="700" fill="#111111">• Isolate doctors_only</text>
+  <text x="32" y="134" font-size="10.9" fill="#222222">• fp:v4 (ct, file, H_tok, NER)</text>
+  <text x="32" y="152" font-size="10.9" fill="#222222">• Versioned H_scope</text>
+  <text x="38" y="170" font-size="10.3" fill="#444444">(model, prompt, scrub, NER)</text>
+  <text x="38" y="186" font-size="10.1" fill="#555555">Adding contact busts cache</text>
+
+  <line x1="232" y1="126" x2="260" y2="126" stroke="#111111" stroke-width="1.7" marker-end="url(#aK)"/>
+
+  <!-- Step 2: L2 Cache -->
+  <rect x="264" y="56" width="218" height="142" rx="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+  <text x="373" y="77" text-anchor="middle" font-size="12.0" font-weight="700" fill="#111111">2. Level 2 Summary Cache</text>
+  <line x1="278" y1="87" x2="468" y2="87" stroke="#999999" stroke-width="1.0"/>
+  <text x="278" y="108" font-size="10.9" fill="#222222">Key: (patient, role, H_scope)</text>
+  <text x="278" y="128" font-size="10.9" fill="#222222">• Length-prefixed AEAD</text>
+  <text x="278" y="148" font-size="10.9" fill="#222222">• Auto-invalidated on +1</text>
+  <text x="278" y="168" font-size="10.9" font-weight="700" fill="#111111">• 0% cross-role leakage</text>
+  <text x="278" y="186" font-size="10.4" fill="#444444">• Isolated by use_ner</text>
+
+  <!-- L2 Hit Fast Path -->
+  <line x1="482" y1="108" x2="554" y2="108" stroke="#111111" stroke-width="2" marker-end="url(#aK)"/>
+  <rect x="490" y="82" width="56" height="20" rx="10" fill="#1A1A1A"/>
+  <text x="518" y="96" text-anchor="middle" font-size="10.8" font-weight="700" fill="#FFFFFF">HIT</text>
+
+  <rect x="558" y="56" width="302" height="106" rx="6" fill="#1A1A1A"/>
+  <text x="709" y="81" text-anchor="middle" font-size="13.0" font-weight="700" fill="#FFFFFF">Warm Cache Recall (L2 Hit)</text>
+  <text x="709" y="104" text-anchor="middle" font-size="12.0" font-weight="700" fill="#F0F0F0">106.2 ms (p95: 143.4) · 0 Tokens</text>
+  <text x="709" y="125" text-anchor="middle" font-size="11.0" fill="#DCDCDC">56.0× same-run speedup vs. Cold HTTP</text>
+  <text x="709" y="145" text-anchor="middle" font-size="10.8" fill="#CCCCCC">Decrypt L2 JSON · Fail-Closed Audit</text>
+
+  <!-- L2 Miss Path Down -->
+  <line x1="373" y1="198" x2="373" y2="236" stroke="#111111" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#aK)"/>
+  <rect x="312" y="206" width="122" height="20" rx="10" fill="#E8E8E8" stroke="#222222" stroke-width="1"/>
+  <text x="373" y="220" text-anchor="middle" font-size="10.6" font-weight="700" fill="#111111">L2 MISS (+1 / Cold)</text>
+
+  <!-- Step 3: Strictly On-Server L1 Cache & OCR/Scrub -->
+  <rect x="20" y="240" width="514" height="224" rx="6" fill="#F5F5F5" stroke="#111111" stroke-width="1.6"/>
+  <text x="34" y="262" font-size="12.0" font-weight="700" fill="#111111">3. Level 1 Digest Cache &amp; On-Server OCR / PII Redaction Boundary</text>
+
+  <!-- L1 Hit -->
+  <rect x="34" y="276" width="150" height="172" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+  <text x="109" y="298" text-anchor="middle" font-size="11.6" font-weight="700" fill="#111111">Unchanged Doc</text>
+  <text x="109" y="316" text-anchor="middle" font-size="10.6" fill="#444444">fp:v4 Matches L1</text>
+  <line x1="46" y1="326" x2="172" y2="326" stroke="#BBBBBB" stroke-width="1"/>
+  <text x="109" y="348" text-anchor="middle" font-size="11.3" font-weight="700" fill="#111111">REUSE DIGEST</text>
+  <text x="109" y="368" text-anchor="middle" font-size="10.8" fill="#333333">0.05–0.15 ms</text>
+  <text x="109" y="386" text-anchor="middle" font-size="10.8" fill="#333333">0 ms re-OCR</text>
+  <text x="109" y="404" text-anchor="middle" font-size="10.8" fill="#333333">0 LLM tokens</text>
+  <text x="109" y="426" text-anchor="middle" font-size="10.6" font-weight="700" fill="#111111">Saves 0.75–3.64 s</text>
+
+  <!-- L1 Miss: On-server OCR + Scrub -->
+  <rect x="196" y="276" width="324" height="172" rx="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+  <text x="358" y="298" text-anchor="middle" font-size="11.6" font-weight="700" fill="#111111">New / Edited Doc (0 LLM Tokens for L1)</text>
+  <text x="208" y="320" font-size="10.8" fill="#222222">1. Decrypt v3b: in /dev/shm → pdftotext / Tesseract 5.3</text>
+  <text x="208" y="339" font-size="10.8" fill="#222222">2. Best-effort overwrite+unlink · Keep &lt;10, &lt;0.01, &gt;90</text>
+  <text x="208" y="358" font-size="10.8" fill="#222222">3. MEDeLIFE Det.+NER (MY + Profile + spaCy PERSON)</text>
+  <text x="208" y="377" font-size="10.8" fill="#222222">4. Tag source_author → Encrypt &amp; store L1 digest</text>
+  <rect x="208" y="394" width="300" height="40" rx="4" fill="#222222"/>
+  <text x="358" y="411" text-anchor="middle" font-size="10.8" font-weight="700" fill="#FFFFFF">122/122 Header PII Scrubbed (18/18 Clean+Deg.)</text>
+  <text x="358" y="427" text-anchor="middle" font-size="10.0" fill="#DCDCDC">0 Raw Binary Bytes Out · Text 3rd-Party Residual: 4/23</text>
+
+  <!-- Arrow Step 3 -> Step 4 -->
+  <line x1="534" y1="348" x2="554" y2="348" stroke="#111111" stroke-width="1.7" marker-end="url(#aK)"/>
+
+  <!-- Step 4: Synthesis vs Fallback -->
+  <rect x="558" y="176" width="302" height="288" rx="6" fill="#F5F5F5" stroke="#111111" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="572" y="198" font-size="11.8" font-weight="700" fill="#111111">4. Delimited Synthesis &amp; Fallback</text>
+
+  <rect x="572" y="210" width="274" height="138" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+  <text x="709" y="231" text-anchor="middle" font-size="11.6" font-weight="700" fill="#111111">Swappable LLM (Redacted Digests)</text>
+  <text x="584" y="251" font-size="10.6" fill="#222222">• &lt;UNTRUSTED_CLINICAL_DATA&gt; fence</text>
+  <text x="584" y="269" font-size="10.6" fill="#222222">• Pinned gemini-3.5-flash-lite (T=0.0)</text>
+  <text x="584" y="287" font-size="10.6" font-weight="700" fill="#111111">• 15/18 (83.3%) Pilot (6/6 haz.)</text>
+  <text x="584" y="305" font-size="10.6" fill="#222222">• Derived role_scope · 0/35 Leaks</text>
+  <text x="584" y="323" font-size="10.2" fill="#555555">(vs. Raw MM: 18/18 but 35/35 headers out)</text>
+  <text x="584" y="339" font-size="10.0" fill="#555555">(Exploratory M=6, R=1 automated rubric)</text>
+
+  <rect x="572" y="360" width="274" height="92" rx="5" fill="url(#patDeg)" stroke="#222222" stroke-width="1.3" stroke-dasharray="4,2"/>
+  <text x="709" y="381" text-anchor="middle" font-size="11.6" font-weight="700" fill="#111111">Server-Local Fallback (Degraded)</text>
+  <text x="584" y="401" font-size="10.6" fill="#222222">• API outage / disabled continuity</text>
+  <text x="584" y="419" font-size="10.6" font-weight="700" fill="#111111">• Explicit degraded_mode=true banner</text>
+  <text x="584" y="437" font-size="10.6" fill="#333333">• 0.03 ms · 98.3% atomic · 3/18 causal</text>
+
+  <!-- Footer -->
+  <rect x="20" y="482" width="840" height="44" rx="5" fill="#F2F2F2" stroke="#444444" stroke-width="1.1"/>
+  <text x="440" y="501" text-anchor="middle" font-size="11.0" font-weight="700" fill="#111111">R=10 10-Visit Cost: −44.2% to −53.7% USD vs. R1 · −7.7% to −22.5% Total USD (−42.3% to −54.2% Input) vs. R2</text>
+  <text x="440" y="518" text-anchor="middle" font-size="10.3" fill="#444444">Total USD savings ($0.0021–$0.0076/10 visits; N=10 Holm p=0.089 ns) come from text+L2; L1 saves 0.75–3.64 s incremental OCR</text>
+</svg>

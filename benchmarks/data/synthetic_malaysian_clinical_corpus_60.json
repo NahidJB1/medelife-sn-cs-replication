@@ -1,0 +1,3454 @@
+{
+    "description": "Synthetic 60-note Malaysian clinical corpus across 14 specialties (0% real patient data; strict token-level PII & clinical-preservation evaluation).",
+    "note_count": 60,
+    "notes": [
+        {
+            "id": 1,
+            "specialty": "Endocrinology",
+            "profile": {
+                "name": "Ahmad Faizal bin Rahman",
+                "national_id": "880412-10-5421",
+                "phone": "+6012-3456789",
+                "email": "faizal.rahman88@mail.example"
+            },
+            "text": "Patient Name: Ahmad Faizal bin Rahman\nMyKad: 880412-10-5421 | MRN-KLH90421\nVisit Date: 2026-08-14\nAssessment: Type 2 Diabetes Mellitus, suboptimally controlled. Ahmad Faizal reports mild nocturnal polyuria.\nLabs: HbA1c 8.4%, Fasting Glucose 9.6 mmol/L, BP 147/77 mmHg, Platelets 245000 /uL.\nRx: Tab Metformin 1000mg BD, Tab Empagliflozin 10mg OD.\nContact: +6012-3456789 | Email: faizal.rahman88@mail.example\nFollow-up: Review renal profile on 14/11/2026.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "Ahmad Faizal bin Rahman"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "880412-10-5421"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "MRN-KLH90421"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Ahmad Faizal"
+                },
+                {
+                    "type": "phone",
+                    "value": "+6012-3456789"
+                },
+                {
+                    "type": "email",
+                    "value": "faizal.rahman88@mail.example"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-08-14"
+                },
+                {
+                    "type": "clinical_date",
+                    "value": "14/11/2026"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "147/77"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "8.4%"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "9.6 mmol/L"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "245000"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Metformin 1000mg BD"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Empagliflozin 10mg OD"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "specialty": "Endocrinology",
+            "profile": {
+                "name": "Tan Mei Ling",
+                "national_id": "910925075182",
+                "phone": "016-7789021",
+                "email": "meiling.tan@example.my"
+            },
+            "text": "Outpatient Endocrine Clinic (02/09/2026)\nIC Number: 910925075182 | PAT-773104\nTan Mei Ling seen for gestational diabetes follow-up. Call 016-7789021 or meiling.tan@example.my for OGTT slot.\nVitals: BP 122/76 mmHg, HR 78 bpm, Weight 64.5 kg.\nLabs: 2h OGTT 8.1 mmol/L, Hb 11.8 g/dL, Platelets 289000 /uL.\nPlan: Diet control, SMBG QID, review 16-09-2026.",
+            "pii": [
+                {
+                    "type": "malaysian_mykad",
+                    "value": "910925075182"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "PAT-773104"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Tan Mei Ling"
+                },
+                {
+                    "type": "phone",
+                    "value": "016-7789021"
+                },
+                {
+                    "type": "email",
+                    "value": "meiling.tan@example.my"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "02/09/2026"
+                },
+                {
+                    "type": "clinical_date",
+                    "value": "16-09-2026"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "122/76"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "8.1 mmol/L"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "11.8 g/dL"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "289000"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "specialty": "Endocrinology",
+            "profile": {
+                "name": "Rajesh Kumar a/l Subramaniam",
+                "national_id": "751103-08-6315",
+                "phone": "+60198812345",
+                "email": "rajesh.subra@clinicmail.test"
+            },
+            "text": "Diagnosis: Graves Hyperthyroidism.\nNRIC: 751103-08-6315; UHID: UHID-442918\nRajesh Kumar reports palpitations resolved on Carbimazole 15mg OD and Propranolol 20mg BD.\nLabs (2026-07-19): TSH 0.08 mIU/L (Low), Free T4 24.6 pmol/L (High), WBC 6.4 x10^9/L, BP 134/80 mmHg.\nMobile: +60198812345; rajesh.subra@clinicmail.test.",
+            "pii": [
+                {
+                    "type": "malaysian_mykad",
+                    "value": "751103-08-6315"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "UHID-442918"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Rajesh Kumar"
+                },
+                {
+                    "type": "phone",
+                    "value": "+60198812345"
+                },
+                {
+                    "type": "email",
+                    "value": "rajesh.subra@clinicmail.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-07-19"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "134/80"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "0.08 mIU/L"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "24.6 pmol/L"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Carbimazole 15mg OD"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Propranolol 20mg BD"
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "specialty": "Endocrinology",
+            "profile": {
+                "name": "Nguyen Minh Tuan",
+                "national_id": "A54829103",
+                "phone": "011-23456789",
+                "email": "minhtuan.ng@expat.test"
+            },
+            "text": "Expatriate Endocrine Consult \u2014 Date 2026-09-05\nPassport No: A54829103 | PID-882011\nNguyen Minh Tuan presents with Type 1 DM on basal-bolus insulin.\nInsulin Glargine 18 IU ON, Insulin Aspart 6 IU TDS pre-meals. HbA1c 7.2%, BP 118/74 mmHg, eGFR 96 mL/min.\nTel: 011-23456789 | minhtuan.ng@expat.test\nNote: Accompanied by spouse Le Thi Lan during diabetes education.",
+            "pii": [
+                {
+                    "type": "passport_sg_id",
+                    "value": "A54829103"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "PID-882011"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Nguyen Minh Tuan"
+                },
+                {
+                    "type": "phone",
+                    "value": "011-23456789"
+                },
+                {
+                    "type": "email",
+                    "value": "minhtuan.ng@expat.test"
+                },
+                {
+                    "type": "unlabeled_third_party_name",
+                    "value": "Le Thi Lan"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-05"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "118/74"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "7.2%"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Glargine 18 IU"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Aspart 6 IU TDS"
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "specialty": "Cardiology",
+            "profile": {
+                "name": "Mohd Hafiz bin Ismail",
+                "national_id": "680218-01-5533",
+                "phone": "013-9024411",
+                "email": "hafiz68@example.org"
+            },
+            "text": "Cardiology Clinic Note (2026-06-11)\nPatient Name: Mohd Hafiz bin Ismail\nMyKad: 680218-01-5533 | MRN-IJN55102\nDiagnosis: NSTEMI post-PCI to LAD (03/03/2026), Essential Hypertension.\nBP 152/88 mmHg (Elevated), HR 66 bpm, SpO2 99%, LDL 2.1 mmol/L, Troponin I <10 ng/L.\nRx: Tab Aspirin 100mg OD, Tab Clopidogrel 75mg OD, Tab Atorvastatin 40mg ON, Tab Perindopril 4mg OD.\nPhone: 013-9024411; Email: hafiz68@example.org.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "Mohd Hafiz bin Ismail"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "680218-01-5533"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "MRN-IJN55102"
+                },
+                {
+                    "type": "phone",
+                    "value": "013-9024411"
+                },
+                {
+                    "type": "email",
+                    "value": "hafiz68@example.org"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-06-11"
+                },
+                {
+                    "type": "clinical_date",
+                    "value": "03/03/2026"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "152/88"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "2.1 mmol/L"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Aspirin 100mg OD"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Atorvastatin 40mg ON"
+                },
+                {
+                    "type": "clinical_inequality",
+                    "value": "Troponin I <10 ng/L"
+                }
+            ]
+        },
+        {
+            "id": 6,
+            "specialty": "Cardiology",
+            "profile": {
+                "name": "Wong Kah Seng",
+                "national_id": "620709-14-5109",
+                "phone": "+6017-6612098",
+                "email": "kahseng.wong@test.my"
+            },
+            "text": "Heart Failure Follow-up 2026-08-22\nFull Name: Wong Kah Seng | IC No: 620709-14-5109\nAddress: No 18 Jalan Bukit Bintang 55100 Kuala Lumpur\nEcho LVEF 38%, NT-proBNP 1420 pg/mL (High), BP 114/70 mmHg, K+ 4.4 mmol/L, Creatinine 108 umol/L.\nRx: Tab Bisoprolol 5mg OD, Tab Sacubitril/Valsartan 50mg BD, Tab Frusemide 40mg OD.\nEmergency Contact: +6017-6612098 (kahseng.wong@test.my).",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "Wong Kah Seng"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "620709-14-5109"
+                },
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "No 18 Jalan Bukit Bintang 55100 Kuala Lumpur"
+                },
+                {
+                    "type": "phone",
+                    "value": "+6017-6612098"
+                },
+                {
+                    "type": "email",
+                    "value": "kahseng.wong@test.my"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-08-22"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "114/70"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "38%"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "4.4 mmol/L"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Bisoprolol 5mg OD"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Frusemide 40mg OD"
+                }
+            ]
+        },
+        {
+            "id": 7,
+            "specialty": "Cardiology",
+            "profile": {
+                "name": "Siti Hajar binti Kassim",
+                "national_id": "790514105822",
+                "phone": "012-4091188",
+                "email": "sitihajar79@mail.test"
+            },
+            "text": "Atrial Fibrillation Anticoagulation Clinic \u2014 18/08/2026\nSiti Hajar (790514105822, MRN882941) stable on Warfarin 3mg OD.\nINR 2.4 (therapeutic), BP 128/78 mmHg, HR 74 bpm irregular, Platelets 212000 /uL.\nRN reviewed bleeding precautions; no hematuria or melena.\nContact No: 012-4091188 | sitihajar79@mail.test.",
+            "pii": [
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Siti Hajar"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "790514105822"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "MRN882941"
+                },
+                {
+                    "type": "phone",
+                    "value": "012-4091188"
+                },
+                {
+                    "type": "email",
+                    "value": "sitihajar79@mail.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "18/08/2026"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "128/78"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "2.4"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "212000"
+                },
+                {
+                    "type": "clinical_acronym",
+                    "value": "RN reviewed"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Warfarin 3mg OD"
+                }
+            ]
+        },
+        {
+            "id": 8,
+            "specialty": "Cardiology",
+            "profile": {
+                "name": "David Henderson",
+                "national_id": "H92038471",
+                "phone": "+6014-8829011",
+                "email": "d.henderson@ukmail.test"
+            },
+            "text": "Chest Pain Assessment (2026-09-01)\nPassport: H92038471 | Reg No: REG-2026991\nDavid Henderson evaluated for exertional angina. Stress ECG equivocal at Bruce Stage 3.\nBP 144/86 mmHg, HR 82 bpm, Total Cholesterol 5.9 mmol/L (High), LDL 3.8 mmol/L.\nRx: Tab Amlodipine 5mg OD, Tab Rosuvastatin 20mg ON, GTN spray PRN.\nCall +6014-8829011 or d.henderson@ukmail.test.",
+            "pii": [
+                {
+                    "type": "passport_sg_id",
+                    "value": "H92038471"
+                },
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "REG-2026991"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "David Henderson"
+                },
+                {
+                    "type": "phone",
+                    "value": "+6014-8829011"
+                },
+                {
+                    "type": "email",
+                    "value": "d.henderson@ukmail.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-01"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "144/86"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "5.9 mmol/L"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Amlodipine 5mg OD"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Rosuvastatin 20mg ON"
+                }
+            ]
+        },
+        {
+            "id": 9,
+            "specialty": "Nephrology",
+            "profile": {
+                "name": "Kavitha a/p Murugan",
+                "national_id": "720829-05-5214",
+                "phone": "019-3345120",
+                "email": "kavitha.m72@test.org"
+            },
+            "text": "Renal Clinic \u2014 2026-07-28\nPatient Name: Kavitha a/p Murugan\nNRIC: 720829-05-5214 | UHID-339104\nDiagnosis: CKD Stage 3b secondary to diabetic nephropathy.\nLabs: Creatinine 162 umol/L (High), eGFR 38 mL/min (Low), K+ 5.2 mmol/L (High), Hb 10.4 g/dL, BP 148/84 mmHg.\nRx: Tab Losartan 50mg OD, Tab Calcium Carbonate 500mg TDS with meals. Avoid NSAIDs.\nNOK: Selvam Murugan (+6019-3345199) | Patient Tel: 019-3345120 | kavitha.m72@test.org.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "Kavitha a/p Murugan"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "720829-05-5214"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "UHID-339104"
+                },
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "Selvam Murugan (+6019-3345199)"
+                },
+                {
+                    "type": "phone",
+                    "value": "019-3345120"
+                },
+                {
+                    "type": "email",
+                    "value": "kavitha.m72@test.org"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-07-28"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "148/84"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "38 mL/min"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "5.2 mmol/L"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Losartan 50mg OD"
+                }
+            ]
+        },
+        {
+            "id": 10,
+            "specialty": "Nephrology",
+            "profile": {
+                "name": "Zulkifli bin Othman",
+                "national_id": "641201-03-5901",
+                "phone": "+6013-7741002",
+                "email": "zul.othman@example.my"
+            },
+            "text": "Hemodialysis Access Review (10/08/2026)\nZulkifli bin Othman | 641201-03-5901 | PAT-661209\nLeft radiocephalic AVF thrill and bruit strong. Pre-HD BP 156/88 mmHg, Post-HD BP 132/76 mmHg.\nLabs: Urea 21.4 mmol/L, Creatinine 684 umol/L, Hb 10.9 g/dL, Platelets 194000 /uL.\nRx: Inj Erythropoietin 4000 IU SC twice weekly.\nMobile: +6013-7741002 | zul.othman@example.my.",
+            "pii": [
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Zulkifli bin Othman"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "641201-03-5901"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "PAT-661209"
+                },
+                {
+                    "type": "phone",
+                    "value": "+6013-7741002"
+                },
+                {
+                    "type": "email",
+                    "value": "zul.othman@example.my"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "10/08/2026"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "156/88"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "132/76"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "194000"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Erythropoietin 4000 IU"
+                }
+            ]
+        },
+        {
+            "id": 11,
+            "specialty": "Nephrology",
+            "profile": {
+                "name": "Chong Hui Yin",
+                "national_id": "850317-12-5064",
+                "phone": "016-8832190",
+                "email": "huiyin.chong@sabah.test"
+            },
+            "text": "Nephrotic Syndrome Follow-Up 2026-09-09\nMyKad: 850317-12-5064 | MRN-QEH10294\nChong Hui Yin reports ankle edema improved. Urine PCR 180 mg/mmol (improved from 420), Albumin 34 g/L, BP 124/78 mmHg.\nRx: Tab Prednisolone 30mg OD tapering by 5mg every 2 weeks, Tab Omeprazole 20mg OD.\nTel: 016-8832190; huiyin.chong@sabah.test.",
+            "pii": [
+                {
+                    "type": "malaysian_mykad",
+                    "value": "850317-12-5064"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "MRN-QEH10294"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Chong Hui Yin"
+                },
+                {
+                    "type": "phone",
+                    "value": "016-8832190"
+                },
+                {
+                    "type": "email",
+                    "value": "huiyin.chong@sabah.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-09"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "124/78"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "34 g/L"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Prednisolone 30mg OD"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Omeprazole 20mg OD"
+                }
+            ]
+        },
+        {
+            "id": 12,
+            "specialty": "Nephrology",
+            "profile": {
+                "name": "Liew Jun Hao",
+                "national_id": "S8512345D",
+                "phone": "+65 9123 4567",
+                "email": "junhao.liew@sgmail.test"
+            },
+            "text": "Cross-Border Renal Consult (2026-08-30)\nSG NRIC: S8512345D | PID-509812\nLiew Jun Hao presents with recurrent calcium oxalate nephrolithiasis.\nCT KUB: 4mm right distal ureteric calculus, mild hydronephrosis. Creatinine 92 umol/L, BP 130/80 mmHg.\nRx: Cap Tamsulosin 0.4mg ON, Tab Potassium Citrate 1080mg BD.\nPhone: +65 9123 4567 | Email: junhao.liew@sgmail.test\nReferred by Dr. Marcus Tan from Johor Bahru.",
+            "pii": [
+                {
+                    "type": "passport_sg_id",
+                    "value": "S8512345D"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "PID-509812"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Liew Jun Hao"
+                },
+                {
+                    "type": "phone",
+                    "value": "+65 9123 4567"
+                },
+                {
+                    "type": "email",
+                    "value": "junhao.liew@sgmail.test"
+                },
+                {
+                    "type": "unlabeled_third_party_name",
+                    "value": "Marcus Tan"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-08-30"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "130/80"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "92 umol/L"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Tamsulosin 0.4mg ON"
+                }
+            ]
+        },
+        {
+            "id": 13,
+            "specialty": "Emergency",
+            "profile": {
+                "name": "Nurul Aina binti Zainal",
+                "national_id": "960115-10-6088",
+                "phone": "018-9945123",
+                "email": "aina.zainal96@test.my"
+            },
+            "text": "ED Red Zone Triage \u2014 2026-09-12\nPatient Name: Nurul Aina binti Zainal | MyKad: 960115-10-6088\nChief Complaint: Acute anaphylaxis following amoxicillin ingestion.\nCRITICAL ALLERGY: Penicillin / Amoxicillin anaphylaxis.\nVitals: BP 86/54 mmHg (Critical Low), HR 128 bpm, SpO2 93% on RA, Temp 37.1 C.\nTx: IM Adrenaline 0.5mg stat, IV Hydrocortisone 200mg, Neb Salbutamol 5mg.\nEmergency Contact: 018-9945123 | aina.zainal96@test.my.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "Nurul Aina binti Zainal"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "960115-10-6088"
+                },
+                {
+                    "type": "phone",
+                    "value": "018-9945123"
+                },
+                {
+                    "type": "email",
+                    "value": "aina.zainal96@test.my"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-12"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "86/54"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "37.1 C"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Adrenaline 0.5mg"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Hydrocortisone 200mg"
+                }
+            ]
+        },
+        {
+            "id": 14,
+            "specialty": "Emergency",
+            "profile": {
+                "name": "Jelius anak Banting",
+                "national_id": "830622-13-5177",
+                "phone": "014-6012389",
+                "email": "jelius.b@sarawak.test"
+            },
+            "text": "ER Trauma Note (21/08/2026)\nIC Number: 830622-13-5177 | MRN-SGH44901\nJelius anak Banting brought in post MVA. GCS 15/15, BP 138/84 mmHg, HR 96 bpm, SpO2 98%.\nRight distal radius fracture on X-ray; closed reduction and backslab applied.\nLabs: Hb 13.9 g/dL, Platelets 310000 /uL. Rx: Tab Paracetamol 1000mg QID, Cap Tramadol 50mg PRN.\nCall 014-6012389 (jelius.b@sarawak.test).",
+            "pii": [
+                {
+                    "type": "malaysian_mykad",
+                    "value": "830622-13-5177"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "MRN-SGH44901"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Jelius anak Banting"
+                },
+                {
+                    "type": "phone",
+                    "value": "014-6012389"
+                },
+                {
+                    "type": "email",
+                    "value": "jelius.b@sarawak.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "21/08/2026"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "138/84"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "13.9 g/dL"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "310000"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Paracetamol 1000mg QID"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Tramadol 50mg PRN"
+                }
+            ]
+        },
+        {
+            "id": 15,
+            "specialty": "Emergency",
+            "profile": {
+                "name": "Arvind Nair",
+                "national_id": "900811-07-5631",
+                "phone": "+6012-7748900",
+                "email": "arvind.nair@penang.test"
+            },
+            "text": "Dengue Fever Warning Signs Assessment \u2014 2026-09-14\nArvind Nair (900811-07-5631, UHID-992104) Day 4 fever, NS1 Antigen Positive.\nLabs: Platelets 118000 /uL (Low \u2014 trending down from 186000), Hematocrit 44.8%, WBC 3.1 x10^9/L, BP 116/74 mmHg.\nPlan: Admit for IV Normal Saline 1.5 mL/kg/hr, strict I/O chart, 6-hourly FBC.\nPhone: +6012-7748900 | arvind.nair@penang.test.",
+            "pii": [
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Arvind Nair"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "900811-07-5631"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "UHID-992104"
+                },
+                {
+                    "type": "phone",
+                    "value": "+6012-7748900"
+                },
+                {
+                    "type": "email",
+                    "value": "arvind.nair@penang.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-14"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "116/74"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "118000"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "186000"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "44.8%"
+                }
+            ]
+        },
+        {
+            "id": 16,
+            "specialty": "Emergency",
+            "profile": {
+                "name": "Amina Yusuf",
+                "national_id": "E8129405",
+                "phone": "011-56789012",
+                "email": "amina.yusuf@intl.test"
+            },
+            "text": "ED Acute Abdomen Evaluation (2026-09-03)\nPassport: E8129405 | Patient ID: PAT-110482\nAmina Yusuf, 29F, RIF tenderness. Urine hCG negative. PID negative on pelvic exam.\nWBC 14.2 x10^9/L (High), CRP 68 mg/L, Temp 38.4 C, BP 118/72 mmHg.\nImpression: Acute appendicitis; surgical consult requested.\nMobile: 011-56789012 | amina.yusuf@intl.test.",
+            "pii": [
+                {
+                    "type": "passport_sg_id",
+                    "value": "E8129405"
+                },
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "PAT-110482"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Amina Yusuf"
+                },
+                {
+                    "type": "phone",
+                    "value": "011-56789012"
+                },
+                {
+                    "type": "email",
+                    "value": "amina.yusuf@intl.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-03"
+                },
+                {
+                    "type": "clinical_acronym",
+                    "value": "PID negative"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "118/72"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "38.4 C"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "14.2"
+                }
+            ]
+        },
+        {
+            "id": 17,
+            "specialty": "Respiratory",
+            "profile": {
+                "name": "Farah Nadia binti Azman",
+                "national_id": "931004-14-5440",
+                "phone": "017-2234981",
+                "email": "farah.azman@example.my"
+            },
+            "text": "Asthma Clinic Review (2026-08-08)\nMyKad: 931004-14-5440 | MRN-HKL22891\nFarah Nadia reports ACT score 22/25, nocturnal symptoms nil.\nPEFR 410 L/min (92% predicted), SpO2 99%, BP 112/70 mmHg.\nRx: Symbicort Turbuhaler 160/4.5 mcg 1 puff BD + PRN (MART regimen).\nPhone: 017-2234981; farah.azman@example.my.",
+            "pii": [
+                {
+                    "type": "malaysian_mykad",
+                    "value": "931004-14-5440"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "MRN-HKL22891"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Farah Nadia"
+                },
+                {
+                    "type": "phone",
+                    "value": "017-2234981"
+                },
+                {
+                    "type": "email",
+                    "value": "farah.azman@example.my"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-08-08"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "112/70"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "99%"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "160/4.5 mcg"
+                }
+            ]
+        },
+        {
+            "id": 18,
+            "specialty": "Respiratory",
+            "profile": {
+                "name": "Goh Beng Huat",
+                "national_id": "580427-04-5011",
+                "phone": "012-6654321",
+                "email": "benghuat.goh@melaka.test"
+            },
+            "text": "COPD GOLD Group E Review \u2014 15/07/2026\nFull Name: Goh Beng Huat | NRIC: 580427-04-5011\nSpirometry: FEV1 44% predicted, FEV1/FVC 0.56. SpO2 94% on room air, BP 136/82 mmHg.\nRx: Tiotropium 18 mcg inhaler OD, Budesonide/Formoterol BD, Salbutamol PRN.\nContact: 012-6654321 | benghuat.goh@melaka.test\nSmoking cessation reinforced; accompanied by son Goh Wei Jian.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "Goh Beng Huat"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "580427-04-5011"
+                },
+                {
+                    "type": "phone",
+                    "value": "012-6654321"
+                },
+                {
+                    "type": "email",
+                    "value": "benghuat.goh@melaka.test"
+                },
+                {
+                    "type": "unlabeled_third_party_name",
+                    "value": "Goh Wei Jian"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "15/07/2026"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "136/82"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "0.56"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Tiotropium 18 mcg"
+                }
+            ]
+        },
+        {
+            "id": 19,
+            "specialty": "Respiratory",
+            "profile": {
+                "name": "Suresh a/l Krishnan",
+                "national_id": "810919025317",
+                "phone": "+6016-5541920",
+                "email": "suresh.k81@kedah.test"
+            },
+            "text": "TB DOTS Follow-Up Month 2 (2026-08-25)\nSuresh (810919025317, PAT-309411) completed intensive phase Akurit-4 (4 tabs OD).\nSputum AFB smear converted to negative! ALT 32 U/L, AST 28 U/L, Bilirubin 11 umol/L, BP 120/76 mmHg.\nPlan: Transition to maintenance phase Isoniazid 300mg + Rifampicin 600mg OD + Pyridoxine 20mg OD.\nTel: +6016-5541920 | suresh.k81@kedah.test.",
+            "pii": [
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Suresh"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "810919025317"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "PAT-309411"
+                },
+                {
+                    "type": "phone",
+                    "value": "+6016-5541920"
+                },
+                {
+                    "type": "email",
+                    "value": "suresh.k81@kedah.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-08-25"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "120/76"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "32 U/L"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Isoniazid 300mg"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Rifampicin 600mg"
+                }
+            ]
+        },
+        {
+            "id": 20,
+            "specialty": "Respiratory",
+            "profile": {
+                "name": "Priya Sharma",
+                "national_id": "K40918273",
+                "phone": "012-9012345",
+                "email": "priya.sharma@intl.test"
+            },
+            "text": "Sleep Apnea Clinic \u2014 2026-09-02\nPassport No: K40918273 | UHID-781203\nPriya Sharma polysomnography AHI 34.2 events/hr (Severe OSA). BMI 31.4 kg/m2, BP 142/88 mmHg.\nAuto-CPAP titration 6-14 cmH2O initiated; compliance 6.4 hrs/night.\nContact: 012-9012345 | priya.sharma@intl.test.",
+            "pii": [
+                {
+                    "type": "passport_sg_id",
+                    "value": "K40918273"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "UHID-781203"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Priya Sharma"
+                },
+                {
+                    "type": "phone",
+                    "value": "012-9012345"
+                },
+                {
+                    "type": "email",
+                    "value": "priya.sharma@intl.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-02"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "142/88"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "34.2"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "31.4"
+                }
+            ]
+        },
+        {
+            "id": 21,
+            "specialty": "OBGYN",
+            "profile": {
+                "name": "Dayangku Nadira binti Awang",
+                "national_id": "940718-13-5298",
+                "phone": "013-8112340",
+                "email": "nadira.awang@kuching.test"
+            },
+            "text": "Antenatal Clinic 32 Weeks POA (2026-09-07)\nPatient Name: Dayangku Nadira binti Awang | MyKad: 940718-13-5298\nG2P1, EDD 02/11/2026. BP 118/72 mmHg, Urine protein nil, Hb 11.4 g/dL, Platelets 234000 /uL.\nFetal heart rate 144 bpm, cephalic presentation, EFW 1.92 kg.\nRx: Tab Ferrous Fumarate 200mg OD, Tab Folic Acid 5mg OD, Tab Calcium Lactate 600mg BD.\nTel: 013-8112340 | nadira.awang@kuching.test.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "Dayangku Nadira binti Awang"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "940718-13-5298"
+                },
+                {
+                    "type": "phone",
+                    "value": "013-8112340"
+                },
+                {
+                    "type": "email",
+                    "value": "nadira.awang@kuching.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-07"
+                },
+                {
+                    "type": "clinical_date",
+                    "value": "02/11/2026"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "118/72"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "234000"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Folic Acid 5mg OD"
+                }
+            ]
+        },
+        {
+            "id": 22,
+            "specialty": "OBGYN",
+            "profile": {
+                "name": "Lim Hui Fen",
+                "national_id": "891120-01-5886",
+                "phone": "+6017-7120934",
+                "email": "huifen.lim@jb.test"
+            },
+            "text": "Gynecology Clinic \u2014 2026-08-19\nIC No: 891120-01-5886 | MRN-HSA39104\nLim Hui Fen evaluated for menorrhagia. Pelvic US: 4.2 cm intramural uterine fibroid. PID negative.\nLabs: Hb 9.8 g/dL (Low), Ferritin 11 ng/mL (Low), Platelets 345000 /uL, BP 110/68 mmHg.\nRx: Tab Tranexamic Acid 1000mg TDS during menses, Tab Maltofer 100mg BD.\nPhone: +6017-7120934; huifen.lim@jb.test.",
+            "pii": [
+                {
+                    "type": "malaysian_mykad",
+                    "value": "891120-01-5886"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "MRN-HSA39104"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Lim Hui Fen"
+                },
+                {
+                    "type": "phone",
+                    "value": "+6017-7120934"
+                },
+                {
+                    "type": "email",
+                    "value": "huifen.lim@jb.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-08-19"
+                },
+                {
+                    "type": "clinical_acronym",
+                    "value": "PID negative"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "110/68"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "345000"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Tranexamic Acid 1000mg TDS"
+                }
+            ]
+        },
+        {
+            "id": 23,
+            "specialty": "OBGYN",
+            "profile": {
+                "name": "Deepa a/p Selvam",
+                "national_id": "920403105112",
+                "phone": "019-2039481",
+                "email": "deepa.selvam@kl.test"
+            },
+            "text": "Postpartum Pre-Eclampsia Surveillance (06/09/2026)\nDeepa (920403105112, PID-664201) Day 5 post-LSCS.\nBP 146/92 mmHg (Elevated), no headache or visual blur. ALT 24 U/L, Platelets 260000 /uL, Urine PCR 28 mg/mmol.\nRx: Tab Nifedipine SR 20mg BD, Tab Labetalol 100mg BD.\nMobile: 019-2039481 | deepa.selvam@kl.test.",
+            "pii": [
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Deepa"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "920403105112"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "PID-664201"
+                },
+                {
+                    "type": "phone",
+                    "value": "019-2039481"
+                },
+                {
+                    "type": "email",
+                    "value": "deepa.selvam@kl.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "06/09/2026"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "146/92"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "260000"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Nifedipine SR 20mg BD"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Labetalol 100mg BD"
+                }
+            ]
+        },
+        {
+            "id": 24,
+            "specialty": "OBGYN",
+            "profile": {
+                "name": "Aisyah binti Yusof",
+                "national_id": "970826-06-5310",
+                "phone": "014-3309821",
+                "email": "aisyah.y97@pahang.test"
+            },
+            "text": "PCOS Endocrine-Gyne Review \u2014 2026-08-12\nDOB: 26/08/1997 | MyKad: 970826-06-5310\nAisyah presents with oligomenorrhea. LH 14.2 IU/L, FSH 5.1 IU/L, Fasting Insulin 18.4 uIU/mL, BP 122/78 mmHg.\nRx: Tab Metformin XR 750mg ON, lifestyle modification.\nContact: 014-3309821 | aisyah.y97@pahang.test.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "26/08/1997"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "970826-06-5310"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Aisyah"
+                },
+                {
+                    "type": "phone",
+                    "value": "014-3309821"
+                },
+                {
+                    "type": "email",
+                    "value": "aisyah.y97@pahang.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-08-12"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "122/78"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "14.2 IU/L"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Metformin XR 750mg ON"
+                }
+            ]
+        },
+        {
+            "id": 25,
+            "specialty": "Oncology",
+            "profile": {
+                "name": "Chew Siew Lan",
+                "national_id": "660512-08-5192",
+                "phone": "012-5102938",
+                "email": "siewlan.chew@ipoh.test"
+            },
+            "text": "Medical Oncology Daycare \u2014 2026-09-04\nPatient Name: Chew Siew Lan | NRIC: 660512-08-5192 | MRN-IKN88321\nDiagnosis: Stage IIB ER+/PR+/HER2- Left Breast Carcinoma, Cycle 4 AC Chemotherapy.\nPre-chemo FBC: Hb 11.2 g/dL, ANC 2.4 x10^9/L, Platelets 278000 /uL, BP 126/78 mmHg.\nCleared for Doxorubicin 60 mg/m2 + Cyclophosphamide 600 mg/m2 IV + Ondansetron 8mg IV.\nPhone: 012-5102938 | siewlan.chew@ipoh.test.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "Chew Siew Lan"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "660512-08-5192"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "MRN-IKN88321"
+                },
+                {
+                    "type": "phone",
+                    "value": "012-5102938"
+                },
+                {
+                    "type": "email",
+                    "value": "siewlan.chew@ipoh.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-04"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "126/78"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "278000"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Ondansetron 8mg"
+                }
+            ]
+        },
+        {
+            "id": 26,
+            "specialty": "Oncology",
+            "profile": {
+                "name": "Roslan bin Bakar",
+                "national_id": "610308-11-5047",
+                "phone": "+6019-9182736",
+                "email": "roslan61@terengganu.test"
+            },
+            "text": "Hematology Clinic (19/08/2026)\nMyKad: 610308-11-5047 | UHID-551920\nRoslan bin Bakar \u2014 Chronic Myeloid Leukemia in Major Molecular Response (BCR-ABL 0.04%).\nFBC: WBC 5.8 x10^9/L, Hb 13.4 g/dL, Platelets 221000 /uL, BP 132/80 mmHg.\nRx: Tab Imatinib 400mg OD with food.\nTel: +6019-9182736; roslan61@terengganu.test.",
+            "pii": [
+                {
+                    "type": "malaysian_mykad",
+                    "value": "610308-11-5047"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "UHID-551920"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Roslan bin Bakar"
+                },
+                {
+                    "type": "phone",
+                    "value": "+6019-9182736"
+                },
+                {
+                    "type": "email",
+                    "value": "roslan61@terengganu.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "19/08/2026"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "132/80"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "221000"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Imatinib 400mg OD"
+                }
+            ]
+        },
+        {
+            "id": 27,
+            "specialty": "Oncology",
+            "profile": {
+                "name": "Muthu a/l Perumal",
+                "national_id": "591022-05-5719",
+                "phone": "016-3094812",
+                "email": "muthu.p59@seremban.test"
+            },
+            "text": "Colorectal Oncology Surveillance \u2014 2026-08-28\nFull Name: Muthu a/l Perumal | IC Number: 591022-05-5719\nPost anterior resection Stage IIIA sigmoid Ca (completed CAPOX 2025-11-10).\nCEA 2.1 ng/mL (Normal), CT TAP no recurrence, BP 138/82 mmHg, Platelets 204000 /uL.\nPlan: Repeat CEA in 3 months (28/11/2026).\nContact: 016-3094812 | muthu.p59@seremban.test.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "Muthu a/l Perumal"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "591022-05-5719"
+                },
+                {
+                    "type": "phone",
+                    "value": "016-3094812"
+                },
+                {
+                    "type": "email",
+                    "value": "muthu.p59@seremban.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-08-28"
+                },
+                {
+                    "type": "clinical_date",
+                    "value": "2025-11-10"
+                },
+                {
+                    "type": "clinical_date",
+                    "value": "28/11/2026"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "138/82"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "204000"
+                }
+            ]
+        },
+        {
+            "id": 28,
+            "specialty": "Oncology",
+            "profile": {
+                "name": "Ng Poh Yee",
+                "national_id": "G9045123K",
+                "phone": "+6012-8871234",
+                "email": "pohyee.ng@example.test"
+            },
+            "text": "Beta-Thalassemia Major Transfusion Clinic (2026-09-10)\nFIN: G9045123K | PAT-904512\nNg Poh Yee pre-transfusion Hb 9.1 g/dL, Serum Ferritin 1180 ng/mL (High), BP 108/66 mmHg.\nTransfused 2 units leukodepleted packed red cells without reaction. Rx: Tab Deferasirox 1080mg OD.\nMobile: +6012-8871234 | pohyeenotice: pohyee.ng@example.test.",
+            "pii": [
+                {
+                    "type": "passport_sg_id",
+                    "value": "G9045123K"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "PAT-904512"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Ng Poh Yee"
+                },
+                {
+                    "type": "phone",
+                    "value": "+6012-8871234"
+                },
+                {
+                    "type": "email",
+                    "value": "pohyee.ng@example.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-10"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "108/66"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "9.1 g/dL"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Deferasirox 1080mg OD"
+                }
+            ]
+        },
+        {
+            "id": 29,
+            "specialty": "Pediatrics",
+            "profile": {
+                "name": "Muhammad Adam bin Syafiq",
+                "national_id": "190510-10-1123",
+                "phone": "017-4458901",
+                "email": "syafiq.parent@family.test"
+            },
+            "text": "Pediatric Clinic \u2014 2026-09-06\nPatient Name: Muhammad Adam bin Syafiq | MyKad: 190510-10-1123 | MRN-HTAR7712\nAge 7 yrs, Weight 22.4 kg. Acute otitis media (right tympanic membrane bulging).\nTemp 38.2 C, HR 108 bpm, SpO2 99%, BP 98/62 mmHg.\nRx: Syr Amoxicillin 250mg/5mL 7mL TDS x 5 days, Syr Paracetamol 250mg/5mL 6mL PRN.\nNOK: Syafiq Azizi (017-4458901) | syafiq.parent@family.test.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "Muhammad Adam bin Syafiq"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "190510-10-1123"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "MRN-HTAR7712"
+                },
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "Syafiq Azizi (017-4458901)"
+                },
+                {
+                    "type": "email",
+                    "value": "syafiq.parent@family.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-06"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "98/62"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "38.2 C"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Amoxicillin 250mg/5mL"
+                }
+            ]
+        },
+        {
+            "id": 30,
+            "specialty": "Pediatrics",
+            "profile": {
+                "name": "Chloe Yap Jing Xuan",
+                "national_id": "230214-14-0842",
+                "phone": "+6012-3098172",
+                "email": "yap.guardian@kl.test"
+            },
+            "text": "Well-Child Immunization Visit (14/08/2026)\nIC No: 230214-14-0842 | PID-230842\nChloe Yap Jing Xuan (3.5 yrs, 14.8 kg) healthy growth at 60th percentile.\nAdministered Influenza quadrivalent vaccine 0.5mL IM left deltoid. RN monitored 15 min post-dose, no reaction.\nContact: +6012-3098172 | yap.guardian@kl.test\nBrought in by grandmother Madam Lim Siew Choo.",
+            "pii": [
+                {
+                    "type": "malaysian_mykad",
+                    "value": "230214-14-0842"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "PID-230842"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Chloe Yap Jing Xuan"
+                },
+                {
+                    "type": "phone",
+                    "value": "+6012-3098172"
+                },
+                {
+                    "type": "email",
+                    "value": "yap.guardian@kl.test"
+                },
+                {
+                    "type": "unlabeled_third_party_name",
+                    "value": "Lim Siew Choo"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "14/08/2026"
+                },
+                {
+                    "type": "clinical_acronym",
+                    "value": "RN monitored"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "14.8 kg"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "0.5mL"
+                }
+            ]
+        },
+        {
+            "id": 31,
+            "specialty": "Pediatrics",
+            "profile": {
+                "name": "Aarav a/l Prakash",
+                "national_id": "170908080455",
+                "phone": "016-2291844",
+                "email": "prakash.dad@ipoh.test"
+            },
+            "text": "Pediatric Asthma Action Plan (2026-09-01)\nAarav (170908080455, UHID-170908) mild persistent asthma, 26.2 kg.\nSpO2 99%, HR 92 bpm, PEFR 230 L/min, BP 102/64 mmHg.\nRx: Fluticasone 50 mcg MDI 2 puffs BD via spacer, Salbutamol 100 mcg PRN.\nTel: 016-2291844; prakash.dad@ipoh.test.",
+            "pii": [
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Aarav"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "170908080455"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "UHID-170908"
+                },
+                {
+                    "type": "phone",
+                    "value": "016-2291844"
+                },
+                {
+                    "type": "email",
+                    "value": "prakash.dad@ipoh.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-01"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "102/64"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Fluticasone 50 mcg"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Salbutamol 100 mcg"
+                }
+            ]
+        },
+        {
+            "id": 32,
+            "specialty": "Pediatrics",
+            "profile": {
+                "name": "Hannah Sofia binti Hakim",
+                "national_id": "211129-10-0316",
+                "phone": "018-7761230",
+                "email": "hakim.hannah@selangor.test"
+            },
+            "text": "Pediatric Dermatology \u2014 2026-08-29\nPatient Name: Hannah Sofia binti Hakim | MyKad: 211129-10-0316\nModerate atopic dermatitis flexural creases, SCORAD 28. Weight 16.5 kg, Temp 36.7 C.\nRx: Hydrocortisone 1% cream BD x 7 days to flares, Aqueous cream emollient liberally QID, Syr Cetirizine 5mg ON.\nPhone: 018-7761230 | hakim.hannah@selangor.test.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "Hannah Sofia binti Hakim"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "211129-10-0316"
+                },
+                {
+                    "type": "phone",
+                    "value": "018-7761230"
+                },
+                {
+                    "type": "email",
+                    "value": "hakim.hannah@selangor.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-08-29"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "36.7 C"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Cetirizine 5mg ON"
+                }
+            ]
+        },
+        {
+            "id": 33,
+            "specialty": "Psychiatry",
+            "profile": {
+                "name": "Amirul Hakim bin Mazlan",
+                "national_id": "950312-10-5789",
+                "phone": "011-34567890",
+                "email": "amirul.h95@private.test"
+            },
+            "text": "CONFIDENTIAL PSYCHIATRY NOTE (Doctors Only) \u2014 2026-09-08\nMyKad: 950312-10-5789 | MRN-UMMC5409\nAmirul Hakim reports improved sleep and mood. PHQ-9 decreased from 18 to 9; GAD-7 = 7. Denies suicidal ideation.\nBP 120/78 mmHg, HR 72 bpm. Rx: Tab Escitalopram 10mg OM, CBT fortnightly.\nMobile: 011-34567890 | amirul.h95@private.test.",
+            "pii": [
+                {
+                    "type": "malaysian_mykad",
+                    "value": "950312-10-5789"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "MRN-UMMC5409"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Amirul Hakim"
+                },
+                {
+                    "type": "phone",
+                    "value": "011-34567890"
+                },
+                {
+                    "type": "email",
+                    "value": "amirul.h95@private.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-08"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "120/78"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Escitalopram 10mg"
+                }
+            ]
+        },
+        {
+            "id": 34,
+            "specialty": "Psychiatry",
+            "profile": {
+                "name": "Rachel Teh Jia Wen",
+                "national_id": "980607-07-5224",
+                "phone": "+6016-4410982",
+                "email": "rachel.teh@penang.test"
+            },
+            "text": "Bipolar II Maintenance Clinic (24/08/2026)\nFull Name: Rachel Teh Jia Wen | NRIC: 980607-07-5224\nEuthymic on Lithium Carbonate 600mg ON and Quetiapine XR 150mg ON.\nSerum Lithium 0.72 mmol/L (therapeutic), TSH 2.1 mIU/L, eGFR 104 mL/min, BP 114/72 mmHg.\nAddress: 22 Lorong Burma 10250 George Town\nPhone: +6016-4410982 | rachel.teh@penang.test.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "Rachel Teh Jia Wen"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "980607-07-5224"
+                },
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "22 Lorong Burma 10250 George Town"
+                },
+                {
+                    "type": "phone",
+                    "value": "+6016-4410982"
+                },
+                {
+                    "type": "email",
+                    "value": "rachel.teh@penang.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "24/08/2026"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "114/72"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "0.72 mmol/L"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Lithium Carbonate 600mg ON"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Quetiapine XR 150mg ON"
+                }
+            ]
+        },
+        {
+            "id": 35,
+            "specialty": "Psychiatry",
+            "profile": {
+                "name": "Kamarul Ariffin bin Salleh",
+                "national_id": "871019015933",
+                "phone": "013-6678910",
+                "email": "kamarul.s@jb.test"
+            },
+            "text": "Adult ADHD Psychiatry Follow-Up \u2014 2026-09-11\nKamarul Ariffin (871019015933, PAT-871019) good occupational focus on Methylphenidate ER 36mg OM.\nBP 126/80 mmHg, HR 80 bpm, Weight 73.2 kg. No palpitations or insomnia.\nTel: 013-6678910 | kamarul.s@jb.test\nCollateral history provided by sister Puan Zarina Salleh.",
+            "pii": [
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Kamarul Ariffin"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "871019015933"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "PAT-871019"
+                },
+                {
+                    "type": "phone",
+                    "value": "013-6678910"
+                },
+                {
+                    "type": "email",
+                    "value": "kamarul.s@jb.test"
+                },
+                {
+                    "type": "unlabeled_third_party_name",
+                    "value": "Zarina Salleh"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-11"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "126/80"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "73.2 kg"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Methylphenidate ER 36mg"
+                }
+            ]
+        },
+        {
+            "id": 36,
+            "specialty": "Psychiatry",
+            "profile": {
+                "name": "Shalini a/p Mohan",
+                "national_id": "910530-14-5678",
+                "phone": "019-5512034",
+                "email": "shalini.m@kl.test"
+            },
+            "text": "Perinatal Psychiatry Consult (2026-08-27)\nMyKad: 910530-14-5678 | UHID-910530\nShalini 8 weeks postpartum; EPDS score 15. Sleep fragmented; mother-infant bonding intact.\nBP 116/74 mmHg, Hb 12.1 g/dL, TSH 1.8 mIU/L.\nRx: Tab Sertraline 50mg OM (breastfeeding-compatible), supportive psychotherapy.\nContact: 019-5512034; shalini.m@kl.test.",
+            "pii": [
+                {
+                    "type": "malaysian_mykad",
+                    "value": "910530-14-5678"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "UHID-910530"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Shalini"
+                },
+                {
+                    "type": "phone",
+                    "value": "019-5512034"
+                },
+                {
+                    "type": "email",
+                    "value": "shalini.m@kl.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-08-27"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "116/74"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "12.1 g/dL"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Sertraline 50mg"
+                }
+            ]
+        },
+        {
+            "id": 37,
+            "specialty": "Discharge Summary",
+            "profile": {
+                "name": "Ibrahim bin Abdullah",
+                "national_id": "550914-02-5281",
+                "phone": "+6013-4029188",
+                "email": "ibrahim55@kedah.test"
+            },
+            "text": "DISCHARGE SUMMARY \u2014 Admitted 2026-08-10, Discharged 2026-08-15\nPatient Name: Ibrahim bin Abdullah | NRIC: 550914-02-5281 | MRN-HSB60192\nDiagnosis: Community-Acquired Pneumonia (CURB-65 = 2), T2DM, Hypertension.\nDischarge Vitals: BP 134/78 mmHg, HR 76 bpm, SpO2 97% RA, Temp 36.8 C.\nLabs on discharge: WBC 8.2 x10^9/L, CRP 14 mg/L, HbA1c 7.8%, Platelets 256000 /uL.\nDischarge Rx: Tab Co-Amoxiclav 625mg TDS x 4 days, Tab Metformin 500mg BD, Tab Perindopril 4mg OD.\nContact: +6013-4029188 | ibrahim55@kedah.test.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "Ibrahim bin Abdullah"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "550914-02-5281"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "MRN-HSB60192"
+                },
+                {
+                    "type": "phone",
+                    "value": "+6013-4029188"
+                },
+                {
+                    "type": "email",
+                    "value": "ibrahim55@kedah.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-08-10"
+                },
+                {
+                    "type": "clinical_date",
+                    "value": "2026-08-15"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "134/78"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "256000"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Co-Amoxiclav 625mg TDS"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Metformin 500mg BD"
+                }
+            ]
+        },
+        {
+            "id": 38,
+            "specialty": "Discharge Summary",
+            "profile": {
+                "name": "Ong Bee Choo",
+                "national_id": "600123-07-5406",
+                "phone": "012-4982103",
+                "email": "beechoo.ong@penang.test"
+            },
+            "text": "Orthopedic Discharge Note (2026-09-02)\nIC Number: 600123-07-5406 | PID-600123\nOng Bee Choo underwent right total knee replacement on 29/08/2026. Uneventful recovery.\nBP 128/76 mmHg, Hb 11.1 g/dL, Platelets 298000 /uL. RN verified dry dressing.\nDischarge Rx: Tab Rivaroxaban 10mg OD x 14 days, Tab Celecoxib 200mg BD x 5 days, Tab Paracetamol 1000mg QID PRN.\nTel: 012-4982103 | beechoo.ong@penang.test\nPhysiotherapy supervised by therapist Daniel Khoo.",
+            "pii": [
+                {
+                    "type": "malaysian_mykad",
+                    "value": "600123-07-5406"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "PID-600123"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Ong Bee Choo"
+                },
+                {
+                    "type": "phone",
+                    "value": "012-4982103"
+                },
+                {
+                    "type": "email",
+                    "value": "beechoo.ong@penang.test"
+                },
+                {
+                    "type": "unlabeled_third_party_name",
+                    "value": "Daniel Khoo"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-02"
+                },
+                {
+                    "type": "clinical_date",
+                    "value": "29/08/2026"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "128/76"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "298000"
+                },
+                {
+                    "type": "clinical_acronym",
+                    "value": "RN verified"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Rivaroxaban 10mg OD"
+                }
+            ]
+        },
+        {
+            "id": 39,
+            "specialty": "Discharge Summary",
+            "profile": {
+                "name": "Bala Subramaniam",
+                "national_id": "670704-10-5995",
+                "phone": "+6016-9081122",
+                "email": "bala.subra@selangor.test"
+            },
+            "text": "Stroke Unit Discharge Summary \u2014 2026-08-21\nPatient Name: Bala Subramaniam | MyKad: 670704-10-5995 | MRN-HSG90411\nDiagnosis: Left MCA ischemic stroke (NIHSS improved 8 -> 2), Dyslipidemia, Hypertension.\nMRI Brain: Left corona radiata acute infarct, no hemorrhagic transformation. BP 140/84 mmHg, HbA1c 6.4%, LDL 3.5 mmol/L.\nRx: Tab Clopidogrel 75mg OD, Tab Atorvastatin 80mg ON, Tab Amlodipine 10mg OD.\nEmergency Contact: +6016-9081122 | bala.subra@selangor.test.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "Bala Subramaniam"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "670704-10-5995"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "MRN-HSG90411"
+                },
+                {
+                    "type": "phone",
+                    "value": "+6016-9081122"
+                },
+                {
+                    "type": "email",
+                    "value": "bala.subra@selangor.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-08-21"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "140/84"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "6.4%"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Clopidogrel 75mg OD"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Atorvastatin 80mg ON"
+                }
+            ]
+        },
+        {
+            "id": 40,
+            "specialty": "Discharge Summary",
+            "profile": {
+                "name": "Norazlina binti Hamid",
+                "national_id": "820416145308",
+                "phone": "019-7734509",
+                "email": "norazlina82@kl.test"
+            },
+            "text": "Gastroenterology Referral Letter (13/09/2026)\nNorazlina (820416145308, UHID-820416) referred for elevated transaminases and RUQ ultrasound showing moderate hepatic steatosis.\nLabs: ALT 94 U/L (High), AST 68 U/L (High), ALP 88 U/L, Platelets 245000 /uL, HbA1c 7.1%, BP 136/84 mmHg.\nCurrent Rx: Tab Metformin 500mg BD, Tab Simvastatin 20mg ON. PID negative.\nPhone: 019-7734509 | norazlina82@kl.test\nPrimary GP: Dr. Faridah Mansor.",
+            "pii": [
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Norazlina"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "820416145308"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "UHID-820416"
+                },
+                {
+                    "type": "phone",
+                    "value": "019-7734509"
+                },
+                {
+                    "type": "email",
+                    "value": "norazlina82@kl.test"
+                },
+                {
+                    "type": "unlabeled_third_party_name",
+                    "value": "Faridah Mansor"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "13/09/2026"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "136/84"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "245000"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "94 U/L"
+                },
+                {
+                    "type": "clinical_acronym",
+                    "value": "PID negative"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Metformin 500mg BD"
+                }
+            ]
+        },
+        {
+            "id": 41,
+            "specialty": "Internal Medicine",
+            "profile": {
+                "name": "Ng Kah Wai",
+                "national_id": "780314-14-5219",
+                "phone": "012-8841209",
+                "email": "kahwai.ng78@kl.test"
+            },
+            "text": "General Medicine Clinic \u2014 2026-09-04\nDOB: 14/03/1978 | MyKad: 780314-14-5219 | MRN-HKL78031\nMr. Ng reports intermittent epigastric discomfort; Ng tolerates PPI therapy well.\nVitals: BP 132/80 mmHg, HR 72 bpm, Hb 14.1 g/dL, CRP <5 mg/L, Platelets 256000 /uL.\nRx: Tab Pantoprazole 40mg OD, Tab Domperidone 10mg BD PRN. IV fluids not required.\nContact: 012-8841209 | kahwai.ng78@kl.test\nEndoscopy referred by Dr. Kenneth Choo.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "14/03/1978"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "780314-14-5219"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "MRN-HKL78031"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Ng"
+                },
+                {
+                    "type": "phone",
+                    "value": "012-8841209"
+                },
+                {
+                    "type": "email",
+                    "value": "kahwai.ng78@kl.test"
+                },
+                {
+                    "type": "unlabeled_third_party_name",
+                    "value": "Kenneth Choo"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-04"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "132/80"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "256000"
+                },
+                {
+                    "type": "clinical_inequality",
+                    "value": "CRP <5 mg/L"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Pantoprazole 40mg OD"
+                },
+                {
+                    "type": "clinical_acronym",
+                    "value": "IV fluids"
+                }
+            ]
+        },
+        {
+            "id": 42,
+            "specialty": "Endocrinology",
+            "profile": {
+                "name": "Li Wei Ming",
+                "national_id": "860722-07-5431",
+                "phone": "+6016-3094418",
+                "email": "weiming.li@penang.test"
+            },
+            "text": "Thyroid Outpatient Review (18/08/2026)\nDOB: 1986-07-22 | IC No: 860722-07-5431 | UHID-860722\nLi presented with weight loss and tremor; Li commenced antithyroid therapy.\nLabs: TSH <0.01 mIU/L (Suppressed), Free T4 34.2 pmol/L, Na 139 mmol/L, Ca 2.34 mmol/L, BP 128/76 mmHg.\nRx: Tab Carbimazole 20mg OD, Tab Propranolol 40mg BD. IM injection not indicated.\nTel: +6016-3094418 | weiming.li@penang.test\nSpouse Puan Hasnah Omar attended counseling.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "1986-07-22"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "860722-07-5431"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "UHID-860722"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Li"
+                },
+                {
+                    "type": "phone",
+                    "value": "+6016-3094418"
+                },
+                {
+                    "type": "email",
+                    "value": "weiming.li@penang.test"
+                },
+                {
+                    "type": "unlabeled_third_party_name",
+                    "value": "Hasnah Omar"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "18/08/2026"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "128/76"
+                },
+                {
+                    "type": "clinical_inequality",
+                    "value": "TSH <0.01 mIU/L"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "34.2 pmol/L"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Carbimazole 20mg OD"
+                },
+                {
+                    "type": "clinical_acronym",
+                    "value": "IM injection"
+                }
+            ]
+        },
+        {
+            "id": 43,
+            "specialty": "Cardiology",
+            "profile": {
+                "name": "Ho Mei Yan",
+                "national_id": "691109-10-5826",
+                "phone": "019-6120984",
+                "email": "meiyan.ho@selangor.test"
+            },
+            "text": "Chest Pain Observation Unit \u2014 2026-09-09\nDate of Birth: 09-11-1969 | NRIC: 691109-10-5826 | PAT-691109\nHo reports non-exertional chest tightness resolving spontaneously.\nSerial Troponin I <10 ng/L at 0h and 3h; ECG sinus rhythm 70 bpm, Hb 12.6 g/dL, BP 136/82 mmHg.\nRx: Tab Aspirin 100mg OD, Tab Atorvastatin 20mg ON.\nMobile: 019-6120984; meiyan.ho@selangor.test\nEscorted home by neighbor Ramesh Pillai.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "09-11-1969"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "691109-10-5826"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "PAT-691109"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Ho"
+                },
+                {
+                    "type": "phone",
+                    "value": "019-6120984"
+                },
+                {
+                    "type": "email",
+                    "value": "meiyan.ho@selangor.test"
+                },
+                {
+                    "type": "unlabeled_third_party_name",
+                    "value": "Ramesh Pillai"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-09"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "136/82"
+                },
+                {
+                    "type": "clinical_inequality",
+                    "value": "Troponin I <10 ng/L"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "12.6 g/dL"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Aspirin 100mg OD"
+                }
+            ]
+        },
+        {
+            "id": 44,
+            "specialty": "Infectious Disease",
+            "profile": {
+                "name": "Yu Zhen Hao",
+                "national_id": "940521105315",
+                "phone": "017-5541092",
+                "email": "zhenhao.yu@kl.test"
+            },
+            "text": "ID Outpatient Clinic \u2014 Cycle 4 (2026-08-27)\nBirth Date: 21/05/1994 | MyKad: 940521105315 | PID-940521\nYu denies missed ART doses; Yu maintains full viral suppression.\nLabs: HIV RNA <20 copies/mL (Undetectable), CD4 684 cells/uL, eGFR >90 mL/min, BP 118/74 mmHg.\nRx: Tab Tenofovir/Lamivudine/Dolutegravir 1 tab OD.\nPhone: 017-5541092 | zhenhao.yu@kl.test\nAdherence reviewed by Nurse Fatimah Zahra.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "21/05/1994"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "940521105315"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "PID-940521"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Yu"
+                },
+                {
+                    "type": "phone",
+                    "value": "017-5541092"
+                },
+                {
+                    "type": "email",
+                    "value": "zhenhao.yu@kl.test"
+                },
+                {
+                    "type": "unlabeled_third_party_name",
+                    "value": "Fatimah Zahra"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-08-27"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "118/74"
+                },
+                {
+                    "type": "clinical_inequality",
+                    "value": "HIV RNA <20 copies/mL"
+                },
+                {
+                    "type": "clinical_inequality",
+                    "value": "eGFR >90 mL/min"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "1 tab OD"
+                }
+            ]
+        },
+        {
+            "id": 45,
+            "specialty": "Infectious Disease",
+            "profile": {
+                "name": "Azizul Hakim bin Latif",
+                "national_id": "880803-01-5617",
+                "phone": "+6013-9028812",
+                "email": "azizul.latif@jb.test"
+            },
+            "text": "Hepatitis B Clinic \u2014 Month 6 (2026-09-01)\nDOB: 03/08/1988 | MyKad: 880803-01-5617 | MRN-HSA88083\nAzizul Hakim stable on antiviral suppression.\nLabs: HBV DNA <10 IU/mL, ALT 26 U/L, Platelets 231000 /uL, AFP 3.1 ng/mL, BP 124/78 mmHg.\nRx: Tab Tenofovir Alafenamide 25mg OD.\nContact: +6013-9028812 | azizul.latif@jb.test\nCounseling documented by Hafizuddin Mazlan.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "03/08/1988"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "880803-01-5617"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "MRN-HSA88083"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Azizul Hakim"
+                },
+                {
+                    "type": "phone",
+                    "value": "+6013-9028812"
+                },
+                {
+                    "type": "email",
+                    "value": "azizul.latif@jb.test"
+                },
+                {
+                    "type": "unlabeled_third_party_name",
+                    "value": "Hafizuddin Mazlan"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-01"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "124/78"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "231000"
+                },
+                {
+                    "type": "clinical_inequality",
+                    "value": "HBV DNA <10 IU/mL"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Tenofovir Alafenamide 25mg OD"
+                }
+            ]
+        },
+        {
+            "id": 46,
+            "specialty": "Cardiology",
+            "profile": {
+                "name": "Cheah Kok Keong",
+                "national_id": "640415-08-5093",
+                "phone": "012-5589012",
+                "email": "kokkeong.c@ipoh.test"
+            },
+            "text": "Coronary Care Step-Down \u2014 Day 2 (19/08/2026)\nPatient Name: Cheah Kok Keong | NRIC: 640415-08-5093 | UHID-640415\nUnstable angina ruled out: hs-TnT <14 ng/L, Troponin I <10 ng/L, BP 147/77 mmHg, HR 68 bpm.\nPlatelets 245000 /uL, LDL 2.4 mmol/L, HbA1c 6.7%.\nRx: Tab Clopidogrel 75mg OD, Tab Rosuvastatin 20mg ON, Tab Perindopril 4mg OD.\nTel: 012-5589012 | kokkeong.c@ipoh.test\nDischarge teaching received by son Kevin Lim.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "Cheah Kok Keong"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "640415-08-5093"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "UHID-640415"
+                },
+                {
+                    "type": "phone",
+                    "value": "012-5589012"
+                },
+                {
+                    "type": "email",
+                    "value": "kokkeong.c@ipoh.test"
+                },
+                {
+                    "type": "unlabeled_third_party_name",
+                    "value": "Kevin Lim"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "19/08/2026"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "147/77"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "245000"
+                },
+                {
+                    "type": "clinical_inequality",
+                    "value": "hs-TnT <14 ng/L"
+                },
+                {
+                    "type": "clinical_inequality",
+                    "value": "Troponin I <10 ng/L"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Clopidogrel 75mg OD"
+                }
+            ]
+        },
+        {
+            "id": 47,
+            "specialty": "Rheumatology",
+            "profile": {
+                "name": "Saraswathy a/p Nathan",
+                "national_id": "760928-05-5184",
+                "phone": "+6019-2219044",
+                "email": "saras76@seremban.test"
+            },
+            "text": "Rheumatology Clinic \u2014 Week 12 (2026-08-30)\nDOB: 28/09/1976 | MyKad: 760928-05-5184 | PAT-760928\nSaraswathy reports morning stiffness <15 minutes; DAS28 = 2.4 (remission).\nLabs: CRP <5 mg/L, Anti-CCP >200 U/mL, Platelets 268000 /uL, ALT 24 U/L, BP 122/76 mmHg.\nRx: Tab Methotrexate 15mg weekly, Tab Folic Acid 5mg OD.\nPhone: +6019-2219044 | saras76@seremban.test\nCo-managed with Dr. Priya Nair.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "28/09/1976"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "760928-05-5184"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "PAT-760928"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Saraswathy"
+                },
+                {
+                    "type": "phone",
+                    "value": "+6019-2219044"
+                },
+                {
+                    "type": "email",
+                    "value": "saras76@seremban.test"
+                },
+                {
+                    "type": "unlabeled_third_party_name",
+                    "value": "Priya Nair"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-08-30"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "122/76"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "268000"
+                },
+                {
+                    "type": "clinical_inequality",
+                    "value": "CRP <5 mg/L"
+                },
+                {
+                    "type": "clinical_inequality",
+                    "value": "Anti-CCP >200 U/mL"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Methotrexate 15mg"
+                }
+            ]
+        },
+        {
+            "id": 48,
+            "specialty": "Endocrinology",
+            "profile": {
+                "name": "Rohani binti Daud",
+                "national_id": "731217-03-5408",
+                "phone": "013-7781234",
+                "email": "rohani.daud@kelantan.test"
+            },
+            "text": "Autoimmune Thyroiditis Review \u2014 Cycle 3 (11/09/2026)\nDOB: 17/12/1973 | IC Number: 731217-03-5408 | MRN-HRPZ7312\nRohani euthyroid on replacement dose.\nLabs: TSH <0.01 mIU/L (over-replaced \u2014 reduce dose), Anti-TPO >600 IU/mL, BP 126/78 mmHg.\nRx: Reduce Tab Levothyroxine to 75 mcg OM.\nMobile: 013-7781234 | rohani.daud@kelantan.test\nAccompanied by husband Encik Rosli Hashim.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "17/12/1973"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "731217-03-5408"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "MRN-HRPZ7312"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Rohani"
+                },
+                {
+                    "type": "phone",
+                    "value": "013-7781234"
+                },
+                {
+                    "type": "email",
+                    "value": "rohani.daud@kelantan.test"
+                },
+                {
+                    "type": "unlabeled_third_party_name",
+                    "value": "Rosli Hashim"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "11/09/2026"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "126/78"
+                },
+                {
+                    "type": "clinical_inequality",
+                    "value": "TSH <0.01 mIU/L"
+                },
+                {
+                    "type": "clinical_inequality",
+                    "value": "Anti-TPO >600 IU/mL"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Levothyroxine to 75 mcg"
+                }
+            ]
+        },
+        {
+            "id": 49,
+            "specialty": "Dermatology",
+            "profile": {
+                "name": "Grace Tan Siew Ling",
+                "national_id": "T0123456B",
+                "phone": "+65 9876 5432",
+                "email": "grace.tsl@sgmail.test"
+            },
+            "text": "Dermatology Cross-Border Clinic \u2014 2026-09-03\nDOB: 04/02/2001 | SG NRIC: T0123456B | PID-012345\nGrace Tan Siew Ling reviewed for moderate acne vulgaris. Urine hCG negative.\nLabs: ALT 19 U/L, Triglycerides 1.1 mmol/L, BP 112/70 mmHg.\nRx: Cap Isotretinoin 20mg OD with fatty meal.\nContact: +65 9876 5432 | grace.tsl@sgmail.test\nSister Amanda Chow present at consult.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "04/02/2001"
+                },
+                {
+                    "type": "passport_sg_id",
+                    "value": "T0123456B"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "PID-012345"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Grace Tan Siew Ling"
+                },
+                {
+                    "type": "phone",
+                    "value": "+65 9876 5432"
+                },
+                {
+                    "type": "email",
+                    "value": "grace.tsl@sgmail.test"
+                },
+                {
+                    "type": "unlabeled_third_party_name",
+                    "value": "Amanda Chow"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-03"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "112/70"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "1.1 mmol/L"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Isotretinoin 20mg OD"
+                }
+            ]
+        },
+        {
+            "id": 50,
+            "specialty": "OBGYN",
+            "profile": {
+                "name": "May Ong Pei Shan",
+                "national_id": "900514-14-5624",
+                "phone": "012-7765432",
+                "email": "may.ong90@kl.test"
+            },
+            "text": "Gynecology Follow-Up \u2014 2026-09-08\nDOB: 14/05/1990 | MyKad: 900514-14-5624 | UHID-900514\nMay Ong Pei Shan had prior cervical cytology reviewed in May 2026 (normal NILM).\nBP 116/72 mmHg, Hb 12.4 g/dL, Platelets 274000 /uL. PID negative.\nPlan: Routine HPV co-testing in 3 years (08/09/2029).\nTel: 012-7765432 | may.ong90@kl.test.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "14/05/1990"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "900514-14-5624"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "UHID-900514"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "May Ong Pei Shan"
+                },
+                {
+                    "type": "phone",
+                    "value": "012-7765432"
+                },
+                {
+                    "type": "email",
+                    "value": "may.ong90@kl.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-08"
+                },
+                {
+                    "type": "clinical_date",
+                    "value": "May 2026"
+                },
+                {
+                    "type": "clinical_date",
+                    "value": "08/09/2029"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "116/72"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "274000"
+                },
+                {
+                    "type": "clinical_acronym",
+                    "value": "PID negative"
+                }
+            ]
+        },
+        {
+            "id": 51,
+            "specialty": "Rehabilitation",
+            "profile": {
+                "name": "Faith Lim Hui Min",
+                "national_id": "A89123456",
+                "phone": "+6014-9012876",
+                "email": "faith.lim@expat.test"
+            },
+            "text": "Sports Rehabilitation Note \u2014 2026-08-29\nDOB: 28/09/1992 | Passport No: A89123456 | MRN-KLSC8912\nAddress: Lot 42 Jalan Ampang 50450 Kuala Lumpur\nFaith Lim Hui Min Week 8 post-ACL reconstruction; knee flexion 125 deg, BP 114/70 mmHg.\nRx: Tab Celecoxib 200mg OD PRN, supervised proprioception drills.\nPhone: +6014-9012876 | faith.lim@expat.test\nRehab led by physiotherapist Jason Lau.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "28/09/1992"
+                },
+                {
+                    "type": "passport_sg_id",
+                    "value": "A89123456"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "MRN-KLSC8912"
+                },
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "Lot 42 Jalan Ampang 50450 Kuala Lumpur"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Faith Lim Hui Min"
+                },
+                {
+                    "type": "phone",
+                    "value": "+6014-9012876"
+                },
+                {
+                    "type": "email",
+                    "value": "faith.lim@expat.test"
+                },
+                {
+                    "type": "unlabeled_third_party_name",
+                    "value": "Jason Lau"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-08-29"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "114/70"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Celecoxib 200mg OD"
+                }
+            ]
+        },
+        {
+            "id": 52,
+            "specialty": "Gastroenterology",
+            "profile": {
+                "name": "Ko Jun Jie",
+                "national_id": "840612-01-5519",
+                "phone": "016-7128833",
+                "email": "junjie.ko@jb.test"
+            },
+            "text": "Hepatology Review (05/09/2026)\nDOB: 12/06/1984 | NRIC: 840612-01-5519 | PAT-840612\nKo denies alcohol intake; Ko lost 4.5 kg via diet.\nLabs: ALT 48 U/L, AST 36 U/L, Platelets 312000 /uL, BP 134/82 mmHg, FibroScan 6.2 kPa.\nRx: Tab Vitamin E 400 IU OD, lifestyle modification.\nMobile: 016-7128833 | junjie.ko@jb.test\nReferred by GP Dr. Siti Aishah.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "12/06/1984"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "840612-01-5519"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "PAT-840612"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Ko"
+                },
+                {
+                    "type": "phone",
+                    "value": "016-7128833"
+                },
+                {
+                    "type": "email",
+                    "value": "junjie.ko@jb.test"
+                },
+                {
+                    "type": "unlabeled_third_party_name",
+                    "value": "Siti Aishah"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "05/09/2026"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "134/82"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "312000"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "6.2 kPa"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Vitamin E 400 IU OD"
+                }
+            ]
+        },
+        {
+            "id": 53,
+            "specialty": "Emergency",
+            "profile": {
+                "name": "Wan Nurul Huda binti Wan Ali",
+                "national_id": "890214115246",
+                "phone": "03-79494422",
+                "email": "nurulhuda.w@kl.test"
+            },
+            "text": "OCR LAB REPORT HEADER | Date: 2026-09-11\nPatient Name: Wan Nurul Huda binti Wan Ali | DOB: 14/02/1989\nMyKad: 890214115246 | MRN-UMMC89021 | Tel: 03-79494422\nTroponin I <10 ng/L, CK-MB 1.8 ng/mL, BP 142/86 mmHg, Platelets 264000 /uL.\nEmail: nurulhuda.w@kl.test\nImpression: Non-cardiac chest wall pain; discharged with Tab Paracetamol 1000mg TDS.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "Wan Nurul Huda binti Wan Ali"
+                },
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "14/02/1989"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "890214115246"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "MRN-UMMC89021"
+                },
+                {
+                    "type": "phone",
+                    "value": "03-79494422"
+                },
+                {
+                    "type": "email",
+                    "value": "nurulhuda.w@kl.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-11"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "142/86"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "264000"
+                },
+                {
+                    "type": "clinical_inequality",
+                    "value": "Troponin I <10 ng/L"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Paracetamol 1000mg TDS"
+                }
+            ]
+        },
+        {
+            "id": 54,
+            "specialty": "Nephrology",
+            "profile": {
+                "name": "Subramaniam a/l Veerasamy",
+                "national_id": "630521-08-5411",
+                "phone": "012-4410922",
+                "email": "subra.v63@ipoh.test"
+            },
+            "text": "OCR RADIOLOGY & RENAL SUMMARY \u2014 2026-09-02\nFull Name: Subramaniam a/l Veerasamy | DOB: 21/05/1963\nNRIC: 630521-08-5411 | MRN-HKL99201\nRenal US: Normal cortical echogenicity bilaterally, no hydronephrosis.\nLabs: eGFR >60 mL/min, Creatinine 98 umol/L, Platelets 225000 /uL, BP 138/82 mmHg.\nContact: 012-4410922 | subra.v63@ipoh.test.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "Subramaniam a/l Veerasamy"
+                },
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "21/05/1963"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "630521-08-5411"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "MRN-HKL99201"
+                },
+                {
+                    "type": "phone",
+                    "value": "012-4410922"
+                },
+                {
+                    "type": "email",
+                    "value": "subra.v63@ipoh.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-02"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "138/82"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "225000"
+                },
+                {
+                    "type": "clinical_inequality",
+                    "value": "eGFR >60 mL/min"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "98 umol/L"
+                }
+            ]
+        },
+        {
+            "id": 55,
+            "specialty": "Geriatrics",
+            "profile": {
+                "name": "Wu Lian Mei",
+                "national_id": "520815-07-5082",
+                "phone": "04-2225333",
+                "email": "lianmei.wu@penang.test"
+            },
+            "text": "Geriatric Memory & Falls Clinic \u2014 2026-08-24\nDOB: 15/08/1952 | MyKad: 520815-07-5082 | UHID-520815\nWu reports stable gait; Wu scored 26/30 on MMSE.\nVitals: Supine BP 154/86 mmHg, Standing BP 146/82 mmHg (no orthostatic drop), Hb 11.9 g/dL.\nRx: Tab Amlodipine 5mg OD, Tab Calcium/Vitamin D3 BD.\nPhone: 04-2225333 | lianmei.wu@penang.test\nBrought by caregiver Elaine Tan.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "15/08/1952"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "520815-07-5082"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "UHID-520815"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Wu"
+                },
+                {
+                    "type": "phone",
+                    "value": "04-2225333"
+                },
+                {
+                    "type": "email",
+                    "value": "lianmei.wu@penang.test"
+                },
+                {
+                    "type": "unlabeled_third_party_name",
+                    "value": "Elaine Tan"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-08-24"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "154/86"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "146/82"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "11.9 g/dL"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Amlodipine 5mg OD"
+                }
+            ]
+        },
+        {
+            "id": 56,
+            "specialty": "Surgery",
+            "profile": {
+                "name": "Mohd Khairul bin Nizam",
+                "national_id": "801105-01-5629",
+                "phone": "+6017-8903341",
+                "email": "khairul.n80@jb.test"
+            },
+            "text": "Surgical Wound Review \u2014 Post-op Day 4 (2026-09-10)\nReg No: REG-HSJ44821 | NRIC: 801105-01-5629\nMohd Khairul afebrile post laparoscopic cholecystectomy; port sites clean and dry.\nLabs: CRP <5 mg/L, WBC 7.4 x10^9/L, Platelets 284000 /uL, BP 126/78 mmHg. RN verified staples intact.\nRx: Tab Paracetamol 1000mg QID PRN.\nTel: +6017-8903341 | khairul.n80@jb.test.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "REG-HSJ44821"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "801105-01-5629"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Mohd Khairul"
+                },
+                {
+                    "type": "phone",
+                    "value": "+6017-8903341"
+                },
+                {
+                    "type": "email",
+                    "value": "khairul.n80@jb.test"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-10"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "126/78"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "284000"
+                },
+                {
+                    "type": "clinical_inequality",
+                    "value": "CRP <5 mg/L"
+                },
+                {
+                    "type": "clinical_acronym",
+                    "value": "RN verified"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Paracetamol 1000mg QID"
+                }
+            ]
+        },
+        {
+            "id": 57,
+            "specialty": "Neurology",
+            "profile": {
+                "name": "Vigneswaran a/l Balan",
+                "national_id": "770409-10-5319",
+                "phone": "019-8872134",
+                "email": "vignes.b77@selangor.test"
+            },
+            "text": "Epilepsy Outpatient Clinic \u2014 2026-09-05\nDOB: 09/04/1977 | MyKad: 770409-10-5319 | PID-770409\nVigneswaran seizure-free for 14 months.\nLabs: Sodium 139 mmol/L, ALT 28 U/L, BP 138/84 mmHg, Weight 76.4 kg.\nRx: Tab Levetiracetam 500mg BD.\nMobile: 019-8872134 | vignes.b77@selangor.test\nSeizure diary verified by wife Malini Devi.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "09/04/1977"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "770409-10-5319"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "PID-770409"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Vigneswaran"
+                },
+                {
+                    "type": "phone",
+                    "value": "019-8872134"
+                },
+                {
+                    "type": "email",
+                    "value": "vignes.b77@selangor.test"
+                },
+                {
+                    "type": "unlabeled_third_party_name",
+                    "value": "Malini Devi"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-05"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "138/84"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "139 mmol/L"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Levetiracetam 500mg BD"
+                }
+            ]
+        },
+        {
+            "id": 58,
+            "specialty": "Ophthalmology",
+            "profile": {
+                "name": "Nur Syahirah binti Roslan",
+                "national_id": "950918145622",
+                "phone": "011-62349011",
+                "email": "syahirah.r95@kl.test"
+            },
+            "text": "Glaucoma & Retina Clinic (12/09/2026)\nDOB: 18/09/1995 | IC No: 950918145622 | MRN-HKL95091\nNur Syahirah IOP 16 mmHg OD and 15 mmHg OS; OCT RNFL stable.\nHbA1c 6.9%, BP 118/74 mmHg.\nRx: Latanoprost 0.005% eye drops 1 drop ON OU.\nContact: 011-62349011 | syahirah.r95@kl.test\nVisual field performed by optometrist Vincent Yap.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "18/09/1995"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "950918145622"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "MRN-HKL95091"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Nur Syahirah"
+                },
+                {
+                    "type": "phone",
+                    "value": "011-62349011"
+                },
+                {
+                    "type": "email",
+                    "value": "syahirah.r95@kl.test"
+                },
+                {
+                    "type": "unlabeled_third_party_name",
+                    "value": "Vincent Yap"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "12/09/2026"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "118/74"
+                },
+                {
+                    "type": "lab_numeric",
+                    "value": "6.9%"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Latanoprost 0.005%"
+                }
+            ]
+        },
+        {
+            "id": 59,
+            "specialty": "Orthopedics",
+            "profile": {
+                "name": "Tan Boon Keat",
+                "national_id": "710630-07-5803",
+                "phone": "+6012-4098871",
+                "email": "boonkeat.t@penang.test"
+            },
+            "text": "Spine Clinic Review \u2014 2026-09-06\nDOB: 30/06/1971 | MyKad: 710630-07-5803 | UHID-710630\nTan Boon Keat L4-L5 disc prolapse improving with physiotherapy.\nLabs: ESR <15 mm/hr, CRP <5 mg/L, Platelets 271000 /uL, BP 130/80 mmHg.\nRx: Tab Gabapentin 300mg ON, Tab Mecobalamin 500 mcg TDS.\nPhone: +6012-4098871 | boonkeat.t@penang.test\nTransport arranged by colleague Encik Razali.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "30/06/1971"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "710630-07-5803"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "UHID-710630"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Tan Boon Keat"
+                },
+                {
+                    "type": "phone",
+                    "value": "+6012-4098871"
+                },
+                {
+                    "type": "email",
+                    "value": "boonkeat.t@penang.test"
+                },
+                {
+                    "type": "unlabeled_third_party_name",
+                    "value": "Razali"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-06"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "130/80"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "271000"
+                },
+                {
+                    "type": "clinical_inequality",
+                    "value": "ESR <15 mm/hr"
+                },
+                {
+                    "type": "clinical_inequality",
+                    "value": "CRP <5 mg/L"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Gabapentin 300mg ON"
+                }
+            ]
+        },
+        {
+            "id": 60,
+            "specialty": "Hematology",
+            "profile": {
+                "name": "Hafizah binti Sulaiman",
+                "national_id": "880127-12-5190",
+                "phone": "014-7782301",
+                "email": "hafizah.s88@sabah.test"
+            },
+            "text": "Thrombosis Clinic \u2014 Month 3 (2026-09-13)\nDOB: 27/01/1988 | NRIC: 880127-12-5190 | PAT-880127\nHafizah completed 3 months anticoagulation for provoked DVT.\nLabs: D-dimer <0.5 mg/L, INR 1.1, Platelets 239000 /uL, BP 122/76 mmHg.\nPlan: Stop Apixaban 5mg BD after venous Doppler review.\nTel: 014-7782301 | hafizah.s88@sabah.test\nUltrasonography signed off by Dr. Bernard Wong.",
+            "pii": [
+                {
+                    "type": "labeled_pii_and_dob",
+                    "value": "27/01/1988"
+                },
+                {
+                    "type": "malaysian_mykad",
+                    "value": "880127-12-5190"
+                },
+                {
+                    "type": "mrn_pid",
+                    "value": "PAT-880127"
+                },
+                {
+                    "type": "unlabeled_patient_name",
+                    "value": "Hafizah"
+                },
+                {
+                    "type": "phone",
+                    "value": "014-7782301"
+                },
+                {
+                    "type": "email",
+                    "value": "hafizah.s88@sabah.test"
+                },
+                {
+                    "type": "unlabeled_third_party_name",
+                    "value": "Bernard Wong"
+                }
+            ],
+            "clinical": [
+                {
+                    "type": "clinical_date",
+                    "value": "2026-09-13"
+                },
+                {
+                    "type": "bp_ratio",
+                    "value": "122/76"
+                },
+                {
+                    "type": "six_digit_count",
+                    "value": "239000"
+                },
+                {
+                    "type": "clinical_inequality",
+                    "value": "D-dimer <0.5 mg/L"
+                },
+                {
+                    "type": "medication_dosage",
+                    "value": "Apixaban 5mg BD"
+                }
+            ]
+        }
+    ]
+}

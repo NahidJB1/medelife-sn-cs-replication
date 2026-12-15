@@ -1,0 +1,3653 @@
+{
+    "benchmark": "04_live_gemini_local_ocr_two_level_cache_round4",
+    "timestamp_utc": "2026-12-15T07:19:00Z",
+    "model_pinned": "gemini-3.5-flash-lite",
+    "generation_config": {
+        "temperature": 0,
+        "thinkingLevel": "LOW",
+        "responseMimeType": "application/json"
+    },
+    "pricing_usd_per_1m_tokens": {
+        "tier": "Gemini 3.5 Flash-Lite Standard Paid Tier",
+        "input": 0.3,
+        "cached_input_implicit": 0.03,
+        "output_including_thinking": 2.5
+    },
+    "trials_per_scaling_point": 10,
+    "part_a_four_regime_scaling": [
+        {
+            "n_records": 1,
+            "png_attachments": 1,
+            "text_notes": 0,
+            "multimodal_naive_cold": {
+                "trials": 10,
+                "local_overhead_ms": 0,
+                "api_latency_ms": {
+                    "mean": 5025.58,
+                    "sd": 2193.03,
+                    "min": 2647.76,
+                    "max": 8541.07
+                },
+                "total_latency_ms": {
+                    "mean": 5025.58,
+                    "sd": 2193.03,
+                    "min": 2647.76,
+                    "max": 8541.07
+                },
+                "prompt_tokens": {
+                    "mean": 1273,
+                    "sd": 0,
+                    "min": 1273,
+                    "max": 1273
+                },
+                "cached_prompt_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "candidates_tokens": {
+                    "mean": 918.7,
+                    "sd": 19.63,
+                    "min": 892,
+                    "max": 957
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 918.7,
+                    "sd": 19.63,
+                    "min": 892,
+                    "max": 957
+                },
+                "total_tokens": {
+                    "mean": 2191.7,
+                    "sd": 19.63,
+                    "min": 2165,
+                    "max": 2230
+                },
+                "input_usd_cost": {
+                    "mean": 0.000382,
+                    "sd": 0,
+                    "samples": [
+                        0.000382,
+                        0.000382,
+                        0.000382,
+                        0.000382,
+                        0.000382,
+                        0.000382,
+                        0.000382,
+                        0.000382,
+                        0.000382,
+                        0.000382
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.002679,
+                    "sd": 5e-05,
+                    "samples": [
+                        0.002697,
+                        0.002689,
+                        0.002652,
+                        0.002719,
+                        0.002619,
+                        0.002612,
+                        0.002774,
+                        0.002652,
+                        0.002664,
+                        0.002707
+                    ]
+                }
+            },
+            "multimodal_naive_inc1": {
+                "trials": 10,
+                "local_overhead_ms": 0,
+                "api_latency_ms": {
+                    "mean": 6020.39,
+                    "sd": 2182.07,
+                    "min": 3392.5,
+                    "max": 8492.31
+                },
+                "total_latency_ms": {
+                    "mean": 6020.39,
+                    "sd": 2182.07,
+                    "min": 3392.5,
+                    "max": 8492.31
+                },
+                "prompt_tokens": {
+                    "mean": 1433,
+                    "sd": 0,
+                    "min": 1433,
+                    "max": 1433
+                },
+                "cached_prompt_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "candidates_tokens": {
+                    "mean": 1244.4,
+                    "sd": 38.28,
+                    "min": 1182,
+                    "max": 1311
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 1244.4,
+                    "sd": 38.28,
+                    "min": 1182,
+                    "max": 1311
+                },
+                "total_tokens": {
+                    "mean": 2677.4,
+                    "sd": 38.28,
+                    "min": 2615,
+                    "max": 2744
+                },
+                "input_usd_cost": {
+                    "mean": 0.00043,
+                    "sd": 0,
+                    "samples": [
+                        0.00043,
+                        0.00043,
+                        0.00043,
+                        0.00043,
+                        0.00043,
+                        0.00043,
+                        0.00043,
+                        0.00043,
+                        0.00043,
+                        0.00043
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.003541,
+                    "sd": 0.0001,
+                    "samples": [
+                        0.003662,
+                        0.003512,
+                        0.00355,
+                        0.003512,
+                        0.003605,
+                        0.003385,
+                        0.00353,
+                        0.003485,
+                        0.00346,
+                        0.003707
+                    ]
+                }
+            },
+            "local_ocr_raw_cold": {
+                "trials": 10,
+                "local_overhead_ms": 754.58,
+                "api_latency_ms": {
+                    "mean": 3114.68,
+                    "sd": 968.25,
+                    "min": 1899.33,
+                    "max": 4451.6
+                },
+                "total_latency_ms": {
+                    "mean": 3869.26,
+                    "sd": 968.25,
+                    "min": 2653.91,
+                    "max": 5206.18
+                },
+                "prompt_tokens": {
+                    "mean": 466,
+                    "sd": 0,
+                    "min": 466,
+                    "max": 466
+                },
+                "cached_prompt_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "candidates_tokens": {
+                    "mean": 835.3,
+                    "sd": 80.98,
+                    "min": 640,
+                    "max": 923
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 835.3,
+                    "sd": 80.98,
+                    "min": 640,
+                    "max": 923
+                },
+                "total_tokens": {
+                    "mean": 1301.3,
+                    "sd": 80.98,
+                    "min": 1106,
+                    "max": 1389
+                },
+                "input_usd_cost": {
+                    "mean": 0.00014,
+                    "sd": 0,
+                    "samples": [
+                        0.00014,
+                        0.00014,
+                        0.00014,
+                        0.00014,
+                        0.00014,
+                        0.00014,
+                        0.00014,
+                        0.00014,
+                        0.00014,
+                        0.00014
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.002228,
+                    "sd": 0.0002,
+                    "samples": [
+                        0.002185,
+                        0.002345,
+                        0.00174,
+                        0.002357,
+                        0.002447,
+                        0.002077,
+                        0.002315,
+                        0.002175,
+                        0.002307,
+                        0.002332
+                    ]
+                }
+            },
+            "local_ocr_raw_inc1": {
+                "trials": 10,
+                "local_overhead_ms": 754.58,
+                "api_latency_ms": {
+                    "mean": 4019.13,
+                    "sd": 1390.6,
+                    "min": 2790.66,
+                    "max": 6887.72
+                },
+                "total_latency_ms": {
+                    "mean": 4773.71,
+                    "sd": 1390.6,
+                    "min": 3545.24,
+                    "max": 7642.3
+                },
+                "prompt_tokens": {
+                    "mean": 626,
+                    "sd": 0,
+                    "min": 626,
+                    "max": 626
+                },
+                "cached_prompt_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "candidates_tokens": {
+                    "mean": 1060.3,
+                    "sd": 121.26,
+                    "min": 891,
+                    "max": 1206
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 1060.3,
+                    "sd": 121.26,
+                    "min": 891,
+                    "max": 1206
+                },
+                "total_tokens": {
+                    "mean": 1686.3,
+                    "sd": 121.26,
+                    "min": 1517,
+                    "max": 1832
+                },
+                "input_usd_cost": {
+                    "mean": 0.000188,
+                    "sd": 0,
+                    "samples": [
+                        0.000188,
+                        0.000188,
+                        0.000188,
+                        0.000188,
+                        0.000188,
+                        0.000188,
+                        0.000188,
+                        0.000188,
+                        0.000188,
+                        0.000188
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.002839,
+                    "sd": 0.0003,
+                    "samples": [
+                        0.003068,
+                        0.00303,
+                        0.003203,
+                        0.003185,
+                        0.003088,
+                        0.002528,
+                        0.002415,
+                        0.002585,
+                        0.002693,
+                        0.00259
+                    ]
+                }
+            },
+            "proposed_two_level_cold": {
+                "trials": 10,
+                "local_overhead_ms": 754.58,
+                "api_latency_ms": {
+                    "mean": 5163.87,
+                    "sd": 2172.88,
+                    "min": 2618.86,
+                    "max": 7836.2
+                },
+                "total_latency_ms": {
+                    "mean": 5918.45,
+                    "sd": 2172.88,
+                    "min": 3373.44,
+                    "max": 8590.78
+                },
+                "prompt_tokens": {
+                    "mean": 528,
+                    "sd": 0,
+                    "min": 528,
+                    "max": 528
+                },
+                "cached_prompt_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "candidates_tokens": {
+                    "mean": 853.8,
+                    "sd": 40.13,
+                    "min": 798,
+                    "max": 920
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 853.8,
+                    "sd": 40.13,
+                    "min": 798,
+                    "max": 920
+                },
+                "total_tokens": {
+                    "mean": 1381.8,
+                    "sd": 40.13,
+                    "min": 1326,
+                    "max": 1448
+                },
+                "input_usd_cost": {
+                    "mean": 0.000158,
+                    "sd": 0,
+                    "samples": [
+                        0.000158,
+                        0.000158,
+                        0.000158,
+                        0.000158,
+                        0.000158,
+                        0.000158,
+                        0.000158,
+                        0.000158,
+                        0.000158,
+                        0.000158
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.002293,
+                    "sd": 0.0001,
+                    "samples": [
+                        0.002271,
+                        0.002371,
+                        0.002248,
+                        0.002288,
+                        0.002248,
+                        0.002458,
+                        0.002408,
+                        0.002156,
+                        0.002326,
+                        0.002153
+                    ]
+                }
+            },
+            "proposed_two_level_inc1": {
+                "trials": 10,
+                "local_overhead_ms": 0.06,
+                "api_latency_ms": {
+                    "mean": 5188.5,
+                    "sd": 1979.58,
+                    "min": 2951.63,
+                    "max": 8168.64
+                },
+                "total_latency_ms": {
+                    "mean": 5188.56,
+                    "sd": 1979.58,
+                    "min": 2951.69,
+                    "max": 8168.7
+                },
+                "prompt_tokens": {
+                    "mean": 712,
+                    "sd": 0,
+                    "min": 712,
+                    "max": 712
+                },
+                "cached_prompt_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "candidates_tokens": {
+                    "mean": 1139,
+                    "sd": 112.65,
+                    "min": 910,
+                    "max": 1270
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 1139,
+                    "sd": 112.65,
+                    "min": 910,
+                    "max": 1270
+                },
+                "total_tokens": {
+                    "mean": 1851,
+                    "sd": 112.65,
+                    "min": 1622,
+                    "max": 1982
+                },
+                "input_usd_cost": {
+                    "mean": 0.000214,
+                    "sd": 0,
+                    "samples": [
+                        0.000214,
+                        0.000214,
+                        0.000214,
+                        0.000214,
+                        0.000214,
+                        0.000214,
+                        0.000214,
+                        0.000214,
+                        0.000214,
+                        0.000214
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.003061,
+                    "sd": 0.00028,
+                    "samples": [
+                        0.003009,
+                        0.003181,
+                        0.003389,
+                        0.003064,
+                        0.002931,
+                        0.003276,
+                        0.003384,
+                        0.003129,
+                        0.002489,
+                        0.002761
+                    ]
+                }
+            },
+            "local_deterministic_fallback_ms": 0.013,
+            "horizon_5_visits": {
+                "visits": 5,
+                "breakdown": "1 cold + 2 incremental + 2 warm",
+                "formula": "R1 = Cold + 4*Inc; R2/R3/R4 = Cold + 2*Inc; Trajectory SD = sqrt(Var(Cold) + a*Var(Inc)); Estimator SE = sqrt((Var(Cold) + a^2*Var(Inc))/R)",
+                "r1_multimodal_uncached": {
+                    "prompt_tokens": 7005.0,
+                    "total_tokens": 12901.3,
+                    "input_usd": 0.0021,
+                    "usd": 0.01684,
+                    "trajectory_usd_sd": 0.0002,
+                    "estimator_usd_se": 0.00012,
+                    "usd_sd": 0.0002
+                },
+                "r2_multimodal_plus_l2_cache": {
+                    "prompt_tokens": 4139.0,
+                    "total_tokens": 7546.5,
+                    "input_usd": 0.00124,
+                    "usd": 0.00976,
+                    "trajectory_usd_sd": 0.00014,
+                    "estimator_usd_se": 6e-05,
+                    "usd_sd": 0.00014
+                },
+                "r3_local_ocr_raw_plus_l2": {
+                    "prompt_tokens": 1718.0,
+                    "total_tokens": 4673.9,
+                    "input_usd": 0.00052,
+                    "usd": 0.00791,
+                    "trajectory_usd_sd": 0.00047,
+                    "estimator_usd_se": 0.0002,
+                    "usd_sd": 0.00047
+                },
+                "r4_proposed_two_level": {
+                    "prompt_tokens": 1952.0,
+                    "total_tokens": 5083.8,
+                    "input_usd": 0.00059,
+                    "usd": 0.00841,
+                    "trajectory_usd_sd": 0.00041,
+                    "estimator_usd_se": 0.00018,
+                    "usd_sd": 0.00041
+                },
+                "welch_r4_vs_r2_total_usd": {
+                    "diff_usd": -0.001345,
+                    "se_usd": 0.000191,
+                    "t": -7.0264,
+                    "df": 11.82,
+                    "p": 1.5e-05
+                },
+                "welch_r4_vs_r1_total_usd": {
+                    "diff_usd": -0.008426,
+                    "se_usd": 0.000218,
+                    "t": -38.6253,
+                    "df": 16.69,
+                    "p": 0.0
+                },
+                "welch_r4_vs_r3_total_usd": {
+                    "diff_usd": 0.00051,
+                    "se_usd": 0.000271,
+                    "t": 1.8809,
+                    "df": 20.51,
+                    "p": 0.07426
+                },
+                "welch_p_r4_vs_r2_total_usd": 1.5e-05,
+                "welch_p_r4_vs_r1_total_usd": 0.0,
+                "welch_p_r4_vs_r3_total_usd": 0.07426,
+                "proposed_savings_vs_r1_uncached_pct": {
+                    "prompt": 72.13,
+                    "input_usd": 71.9,
+                    "total_tokens": 60.59,
+                    "usd": 50.06,
+                    "signed_usd_change_pct": -50.06
+                },
+                "proposed_savings_vs_r2_fair_mm_l2_pct": {
+                    "prompt": 52.84,
+                    "input_usd": 52.42,
+                    "total_tokens": 32.63,
+                    "usd": 13.83,
+                    "signed_usd_change_pct": -13.83
+                },
+                "proposed_savings_vs_r3_ocr_raw_l2_pct": {
+                    "prompt": -13.62,
+                    "input_usd": -13.46,
+                    "total_tokens": -8.77,
+                    "usd": -6.32,
+                    "signed_usd_change_pct": 6.32
+                },
+                "holm_p_r4_vs_r2_total_usd": 6e-05
+            },
+            "horizon_10_visits": {
+                "visits": 10,
+                "breakdown": "1 cold + 5 incremental + 4 warm",
+                "formula": "R1 = Cold + 9*Inc; R2/R3/R4 = Cold + 5*Inc; Trajectory SD = sqrt(Var(Cold) + a*Var(Inc)); Estimator SE = sqrt((Var(Cold) + a^2*Var(Inc))/R)",
+                "r1_multimodal_uncached": {
+                    "prompt_tokens": 14170.0,
+                    "total_tokens": 26288.3,
+                    "input_usd": 0.00425,
+                    "usd": 0.03455,
+                    "trajectory_usd_sd": 0.00029,
+                    "estimator_usd_se": 0.00027,
+                    "usd_sd": 0.00029
+                },
+                "r2_multimodal_plus_l2_cache": {
+                    "prompt_tokens": 8438.0,
+                    "total_tokens": 15578.7,
+                    "input_usd": 0.00253,
+                    "usd": 0.02038,
+                    "trajectory_usd_sd": 0.00022,
+                    "estimator_usd_se": 0.00015,
+                    "usd_sd": 0.00022
+                },
+                "r3_local_ocr_raw_plus_l2": {
+                    "prompt_tokens": 3596.0,
+                    "total_tokens": 9732.8,
+                    "input_usd": 0.00108,
+                    "usd": 0.01642,
+                    "trajectory_usd_sd": 0.00071,
+                    "estimator_usd_se": 0.00048,
+                    "usd_sd": 0.00071
+                },
+                "r4_proposed_two_level": {
+                    "prompt_tokens": 4088.0,
+                    "total_tokens": 10636.8,
+                    "input_usd": 0.00123,
+                    "usd": 0.0176,
+                    "trajectory_usd_sd": 0.00064,
+                    "estimator_usd_se": 0.00045,
+                    "usd_sd": 0.00064
+                },
+                "welch_r4_vs_r2_total_usd": {
+                    "diff_usd": -0.002783,
+                    "se_usd": 0.000472,
+                    "t": -5.9019,
+                    "df": 11.17,
+                    "p": 9.7e-05
+                },
+                "welch_r4_vs_r1_total_usd": {
+                    "diff_usd": -0.016946,
+                    "se_usd": 0.000523,
+                    "t": -32.4009,
+                    "df": 15.03,
+                    "p": 0.0
+                },
+                "welch_r4_vs_r3_total_usd": {
+                    "diff_usd": 0.001179,
+                    "se_usd": 0.000658,
+                    "t": 1.7907,
+                    "df": 18.33,
+                    "p": 0.089873
+                },
+                "welch_p_r4_vs_r2_total_usd": 9.7e-05,
+                "welch_p_r4_vs_r1_total_usd": 0.0,
+                "welch_p_r4_vs_r3_total_usd": 0.089873,
+                "proposed_savings_vs_r1_uncached_pct": {
+                    "prompt": 71.15,
+                    "input_usd": 71.06,
+                    "total_tokens": 59.54,
+                    "usd": 49.06,
+                    "signed_usd_change_pct": -49.06
+                },
+                "proposed_savings_vs_r2_fair_mm_l2_pct": {
+                    "prompt": 51.55,
+                    "input_usd": 51.38,
+                    "total_tokens": 31.72,
+                    "usd": 13.64,
+                    "signed_usd_change_pct": -13.64
+                },
+                "proposed_savings_vs_r3_ocr_raw_l2_pct": {
+                    "prompt": -13.68,
+                    "input_usd": -13.89,
+                    "total_tokens": -9.29,
+                    "usd": -7.19,
+                    "signed_usd_change_pct": 7.19
+                },
+                "holm_p_r4_vs_r2_total_usd": 0.000388,
+                "holm_p_r4_vs_r1_total_usd": 0.0,
+                "holm_p_r4_vs_r3_total_usd": 0.269619
+            },
+            "direct_per_call_welch": {
+                "cold_r4_vs_r2_usd": {
+                    "diff": -0.000386,
+                    "t": -10.929,
+                    "df": 13.06,
+                    "p": 0.0,
+                    "holm_p": 0.0
+                },
+                "inc_r4_vs_r2_usd": {
+                    "diff": -0.00048,
+                    "t": -5.0981,
+                    "df": 11.05,
+                    "p": 0.000341,
+                    "holm_p": 0.001364
+                },
+                "cold_r4_vs_r3_usd": {
+                    "diff": 6.5e-05,
+                    "t": 0.9059,
+                    "df": 13.17,
+                    "p": 0.381256
+                },
+                "inc_r4_vs_r3_usd": {
+                    "diff": 0.000223,
+                    "t": 1.7025,
+                    "df": 17.9,
+                    "p": 0.105969
+                }
+            }
+        },
+        {
+            "n_records": 5,
+            "png_attachments": 2,
+            "text_notes": 3,
+            "multimodal_naive_cold": {
+                "trials": 10,
+                "local_overhead_ms": 0,
+                "api_latency_ms": {
+                    "mean": 5457.89,
+                    "sd": 2089.18,
+                    "min": 3318.85,
+                    "max": 8969.67
+                },
+                "total_latency_ms": {
+                    "mean": 5457.89,
+                    "sd": 2089.18,
+                    "min": 3318.85,
+                    "max": 8969.67
+                },
+                "prompt_tokens": {
+                    "mean": 2885,
+                    "sd": 0,
+                    "min": 2885,
+                    "max": 2885
+                },
+                "cached_prompt_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "candidates_tokens": {
+                    "mean": 1262.7,
+                    "sd": 30.85,
+                    "min": 1211,
+                    "max": 1301
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 1262.7,
+                    "sd": 30.85,
+                    "min": 1211,
+                    "max": 1301
+                },
+                "total_tokens": {
+                    "mean": 4147.7,
+                    "sd": 30.85,
+                    "min": 4096,
+                    "max": 4186
+                },
+                "input_usd_cost": {
+                    "mean": 0.000866,
+                    "sd": 0,
+                    "samples": [
+                        0.000866,
+                        0.000866,
+                        0.000866,
+                        0.000866,
+                        0.000866,
+                        0.000866,
+                        0.000866,
+                        0.000866,
+                        0.000866,
+                        0.000866
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.004022,
+                    "sd": 8e-05,
+                    "samples": [
+                        0.004046,
+                        0.004058,
+                        0.004003,
+                        0.003998,
+                        0.004083,
+                        0.003893,
+                        0.004028,
+                        0.004118,
+                        0.003898,
+                        0.004098
+                    ]
+                }
+            },
+            "multimodal_naive_inc1": {
+                "trials": 10,
+                "local_overhead_ms": 0,
+                "api_latency_ms": {
+                    "mean": 4619.98,
+                    "sd": 1800.52,
+                    "min": 2626.55,
+                    "max": 7759.4
+                },
+                "total_latency_ms": {
+                    "mean": 4619.98,
+                    "sd": 1800.52,
+                    "min": 2626.55,
+                    "max": 7759.4
+                },
+                "prompt_tokens": {
+                    "mean": 3045,
+                    "sd": 0,
+                    "min": 3045,
+                    "max": 3045
+                },
+                "cached_prompt_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "candidates_tokens": {
+                    "mean": 1252.3,
+                    "sd": 157.64,
+                    "min": 1036,
+                    "max": 1567
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 1252.3,
+                    "sd": 157.64,
+                    "min": 1036,
+                    "max": 1567
+                },
+                "total_tokens": {
+                    "mean": 4297.3,
+                    "sd": 157.64,
+                    "min": 4081,
+                    "max": 4612
+                },
+                "input_usd_cost": {
+                    "mean": 0.000914,
+                    "sd": 0,
+                    "samples": [
+                        0.000914,
+                        0.000914,
+                        0.000914,
+                        0.000914,
+                        0.000914,
+                        0.000914,
+                        0.000914,
+                        0.000914,
+                        0.000914,
+                        0.000914
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.004045,
+                    "sd": 0.00039,
+                    "samples": [
+                        0.003939,
+                        0.003674,
+                        0.003909,
+                        0.004831,
+                        0.004454,
+                        0.004134,
+                        0.003704,
+                        0.003504,
+                        0.004204,
+                        0.004094
+                    ]
+                }
+            },
+            "local_ocr_raw_cold": {
+                "trials": 10,
+                "local_overhead_ms": 1378.42,
+                "api_latency_ms": {
+                    "mean": 4087.42,
+                    "sd": 1970.69,
+                    "min": 2077.56,
+                    "max": 7491.96
+                },
+                "total_latency_ms": {
+                    "mean": 5465.84,
+                    "sd": 1970.69,
+                    "min": 3455.98,
+                    "max": 8870.38
+                },
+                "prompt_tokens": {
+                    "mean": 1169,
+                    "sd": 0,
+                    "min": 1169,
+                    "max": 1169
+                },
+                "cached_prompt_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "candidates_tokens": {
+                    "mean": 1185.3,
+                    "sd": 128.48,
+                    "min": 1029,
+                    "max": 1441
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 1185.3,
+                    "sd": 128.48,
+                    "min": 1029,
+                    "max": 1441
+                },
+                "total_tokens": {
+                    "mean": 2354.3,
+                    "sd": 128.48,
+                    "min": 2198,
+                    "max": 2610
+                },
+                "input_usd_cost": {
+                    "mean": 0.000351,
+                    "sd": 0,
+                    "samples": [
+                        0.000351,
+                        0.000351,
+                        0.000351,
+                        0.000351,
+                        0.000351,
+                        0.000351,
+                        0.000351,
+                        0.000351,
+                        0.000351,
+                        0.000351
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.003314,
+                    "sd": 0.00032,
+                    "samples": [
+                        0.003061,
+                        0.003038,
+                        0.003491,
+                        0.003318,
+                        0.002923,
+                        0.003953,
+                        0.002978,
+                        0.003436,
+                        0.003568,
+                        0.003373
+                    ]
+                }
+            },
+            "local_ocr_raw_inc1": {
+                "trials": 10,
+                "local_overhead_ms": 1378.42,
+                "api_latency_ms": {
+                    "mean": 4839.59,
+                    "sd": 2271.63,
+                    "min": 2524.69,
+                    "max": 8581.29
+                },
+                "total_latency_ms": {
+                    "mean": 6218.01,
+                    "sd": 2271.63,
+                    "min": 3903.11,
+                    "max": 9959.71
+                },
+                "prompt_tokens": {
+                    "mean": 1329,
+                    "sd": 0,
+                    "min": 1329,
+                    "max": 1329
+                },
+                "cached_prompt_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "candidates_tokens": {
+                    "mean": 1228.7,
+                    "sd": 87.39,
+                    "min": 1073,
+                    "max": 1329
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 1228.7,
+                    "sd": 87.39,
+                    "min": 1073,
+                    "max": 1329
+                },
+                "total_tokens": {
+                    "mean": 2557.7,
+                    "sd": 87.39,
+                    "min": 2402,
+                    "max": 2658
+                },
+                "input_usd_cost": {
+                    "mean": 0.000399,
+                    "sd": 0,
+                    "samples": [
+                        0.000399,
+                        0.000399,
+                        0.000399,
+                        0.000399,
+                        0.000399,
+                        0.000399,
+                        0.000399,
+                        0.000399,
+                        0.000399,
+                        0.000399
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.00347,
+                    "sd": 0.00022,
+                    "samples": [
+                        0.003586,
+                        0.003526,
+                        0.003679,
+                        0.003536,
+                        0.003296,
+                        0.003654,
+                        0.003449,
+                        0.003176,
+                        0.003081,
+                        0.003721
+                    ]
+                }
+            },
+            "proposed_two_level_cold": {
+                "trials": 10,
+                "local_overhead_ms": 1378.82,
+                "api_latency_ms": {
+                    "mean": 5583.43,
+                    "sd": 2161.64,
+                    "min": 3518.97,
+                    "max": 10240.62
+                },
+                "total_latency_ms": {
+                    "mean": 6962.25,
+                    "sd": 2161.64,
+                    "min": 4897.79,
+                    "max": 11619.44
+                },
+                "prompt_tokens": {
+                    "mean": 1228,
+                    "sd": 0,
+                    "min": 1228,
+                    "max": 1228
+                },
+                "cached_prompt_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "candidates_tokens": {
+                    "mean": 1504.7,
+                    "sd": 136.49,
+                    "min": 1162,
+                    "max": 1652
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 1504.7,
+                    "sd": 136.49,
+                    "min": 1162,
+                    "max": 1652
+                },
+                "total_tokens": {
+                    "mean": 2732.7,
+                    "sd": 136.49,
+                    "min": 2390,
+                    "max": 2880
+                },
+                "input_usd_cost": {
+                    "mean": 0.000368,
+                    "sd": 0,
+                    "samples": [
+                        0.000368,
+                        0.000368,
+                        0.000368,
+                        0.000368,
+                        0.000368,
+                        0.000368,
+                        0.000368,
+                        0.000368,
+                        0.000368,
+                        0.000368
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.00413,
+                    "sd": 0.00034,
+                    "samples": [
+                        0.004006,
+                        0.004191,
+                        0.004293,
+                        0.004276,
+                        0.004498,
+                        0.003273,
+                        0.004108,
+                        0.004148,
+                        0.004053,
+                        0.004453
+                    ]
+                }
+            },
+            "proposed_two_level_inc1": {
+                "trials": 10,
+                "local_overhead_ms": 0.11,
+                "api_latency_ms": {
+                    "mean": 6262.45,
+                    "sd": 2176.49,
+                    "min": 3377.63,
+                    "max": 9312.15
+                },
+                "total_latency_ms": {
+                    "mean": 6262.56,
+                    "sd": 2176.49,
+                    "min": 3377.74,
+                    "max": 9312.26
+                },
+                "prompt_tokens": {
+                    "mean": 1412,
+                    "sd": 0,
+                    "min": 1412,
+                    "max": 1412
+                },
+                "cached_prompt_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "candidates_tokens": {
+                    "mean": 1274.4,
+                    "sd": 110.97,
+                    "min": 1118,
+                    "max": 1489
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 1274.4,
+                    "sd": 110.97,
+                    "min": 1118,
+                    "max": 1489
+                },
+                "total_tokens": {
+                    "mean": 2686.4,
+                    "sd": 110.97,
+                    "min": 2530,
+                    "max": 2901
+                },
+                "input_usd_cost": {
+                    "mean": 0.000424,
+                    "sd": 0,
+                    "samples": [
+                        0.000424,
+                        0.000424,
+                        0.000424,
+                        0.000424,
+                        0.000424,
+                        0.000424,
+                        0.000424,
+                        0.000424,
+                        0.000424,
+                        0.000424
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.00361,
+                    "sd": 0.00028,
+                    "samples": [
+                        0.003219,
+                        0.003569,
+                        0.003576,
+                        0.003316,
+                        0.004146,
+                        0.003616,
+                        0.003336,
+                        0.003746,
+                        0.003846,
+                        0.003726
+                    ]
+                }
+            },
+            "local_deterministic_fallback_ms": 0.043,
+            "horizon_5_visits": {
+                "visits": 5,
+                "breakdown": "1 cold + 2 incremental + 2 warm",
+                "formula": "R1 = Cold + 4*Inc; R2/R3/R4 = Cold + 2*Inc; Trajectory SD = sqrt(Var(Cold) + a*Var(Inc)); Estimator SE = sqrt((Var(Cold) + a^2*Var(Inc))/R)",
+                "r1_multimodal_uncached": {
+                    "prompt_tokens": 15065.0,
+                    "total_tokens": 21336.9,
+                    "input_usd": 0.00452,
+                    "usd": 0.0202,
+                    "trajectory_usd_sd": 0.00079,
+                    "estimator_usd_se": 0.0005,
+                    "usd_sd": 0.00079
+                },
+                "r2_multimodal_plus_l2_cache": {
+                    "prompt_tokens": 8975.0,
+                    "total_tokens": 12742.3,
+                    "input_usd": 0.00269,
+                    "usd": 0.01211,
+                    "trajectory_usd_sd": 0.00056,
+                    "estimator_usd_se": 0.00025,
+                    "usd_sd": 0.00056
+                },
+                "r3_local_ocr_raw_plus_l2": {
+                    "prompt_tokens": 3827.0,
+                    "total_tokens": 7469.7,
+                    "input_usd": 0.00115,
+                    "usd": 0.01025,
+                    "trajectory_usd_sd": 0.00045,
+                    "estimator_usd_se": 0.00017,
+                    "usd_sd": 0.00045
+                },
+                "r4_proposed_two_level": {
+                    "prompt_tokens": 4052.0,
+                    "total_tokens": 8105.5,
+                    "input_usd": 0.00122,
+                    "usd": 0.01135,
+                    "trajectory_usd_sd": 0.00052,
+                    "estimator_usd_se": 0.00021,
+                    "usd_sd": 0.00052
+                },
+                "welch_r4_vs_r2_total_usd": {
+                    "diff_usd": -0.000763,
+                    "se_usd": 0.000324,
+                    "t": -2.3524,
+                    "df": 20.13,
+                    "p": 0.028934
+                },
+                "welch_r4_vs_r1_total_usd": {
+                    "diff_usd": -0.008852,
+                    "se_usd": 0.00054,
+                    "t": -16.3993,
+                    "df": 12.17,
+                    "p": 0.0
+                },
+                "welch_r4_vs_r3_total_usd": {
+                    "diff_usd": 0.001094,
+                    "se_usd": 0.000268,
+                    "t": 4.0833,
+                    "df": 29.89,
+                    "p": 0.000305
+                },
+                "welch_p_r4_vs_r2_total_usd": 0.028934,
+                "welch_p_r4_vs_r1_total_usd": 0.0,
+                "welch_p_r4_vs_r3_total_usd": 0.000305,
+                "proposed_savings_vs_r1_uncached_pct": {
+                    "prompt": 73.1,
+                    "input_usd": 73.01,
+                    "total_tokens": 62.01,
+                    "usd": 43.81,
+                    "signed_usd_change_pct": -43.81
+                },
+                "proposed_savings_vs_r2_fair_mm_l2_pct": {
+                    "prompt": 54.85,
+                    "input_usd": 54.65,
+                    "total_tokens": 36.39,
+                    "usd": 6.28,
+                    "signed_usd_change_pct": -6.28
+                },
+                "proposed_savings_vs_r3_ocr_raw_l2_pct": {
+                    "prompt": -5.88,
+                    "input_usd": -6.09,
+                    "total_tokens": -8.51,
+                    "usd": -10.73,
+                    "signed_usd_change_pct": 10.73
+                },
+                "holm_p_r4_vs_r2_total_usd": 0.028934
+            },
+            "horizon_10_visits": {
+                "visits": 10,
+                "breakdown": "1 cold + 5 incremental + 4 warm",
+                "formula": "R1 = Cold + 9*Inc; R2/R3/R4 = Cold + 5*Inc; Trajectory SD = sqrt(Var(Cold) + a*Var(Inc)); Estimator SE = sqrt((Var(Cold) + a^2*Var(Inc))/R)",
+                "r1_multimodal_uncached": {
+                    "prompt_tokens": 30290.0,
+                    "total_tokens": 42823.4,
+                    "input_usd": 0.00909,
+                    "usd": 0.04043,
+                    "trajectory_usd_sd": 0.00118,
+                    "estimator_usd_se": 0.00112,
+                    "usd_sd": 0.00118
+                },
+                "r2_multimodal_plus_l2_cache": {
+                    "prompt_tokens": 18110.0,
+                    "total_tokens": 25634.2,
+                    "input_usd": 0.00544,
+                    "usd": 0.02425,
+                    "trajectory_usd_sd": 0.00088,
+                    "estimator_usd_se": 0.00062,
+                    "usd_sd": 0.00088
+                },
+                "r3_local_ocr_raw_plus_l2": {
+                    "prompt_tokens": 7814.0,
+                    "total_tokens": 15142.8,
+                    "input_usd": 0.00235,
+                    "usd": 0.02066,
+                    "trajectory_usd_sd": 0.00058,
+                    "estimator_usd_se": 0.00036,
+                    "usd_sd": 0.00058
+                },
+                "r4_proposed_two_level": {
+                    "prompt_tokens": 8288.0,
+                    "total_tokens": 16164.7,
+                    "input_usd": 0.00249,
+                    "usd": 0.02218,
+                    "trajectory_usd_sd": 0.00071,
+                    "estimator_usd_se": 0.00045,
+                    "usd_sd": 0.00071
+                },
+                "welch_r4_vs_r2_total_usd": {
+                    "diff_usd": -0.002068,
+                    "se_usd": 0.00077,
+                    "t": -2.6863,
+                    "df": 16.84,
+                    "p": 0.015708
+                },
+                "welch_r4_vs_r1_total_usd": {
+                    "diff_usd": -0.018247,
+                    "se_usd": 0.001209,
+                    "t": -15.0916,
+                    "df": 11.89,
+                    "p": 0.0
+                },
+                "welch_r4_vs_r3_total_usd": {
+                    "diff_usd": 0.001512,
+                    "se_usd": 0.000578,
+                    "t": 2.6175,
+                    "df": 19.47,
+                    "p": 0.016723
+                },
+                "welch_p_r4_vs_r2_total_usd": 0.015708,
+                "welch_p_r4_vs_r1_total_usd": 0.0,
+                "welch_p_r4_vs_r3_total_usd": 0.016723,
+                "proposed_savings_vs_r1_uncached_pct": {
+                    "prompt": 72.64,
+                    "input_usd": 72.61,
+                    "total_tokens": 62.25,
+                    "usd": 45.14,
+                    "signed_usd_change_pct": -45.14
+                },
+                "proposed_savings_vs_r2_fair_mm_l2_pct": {
+                    "prompt": 54.24,
+                    "input_usd": 54.23,
+                    "total_tokens": 36.94,
+                    "usd": 8.54,
+                    "signed_usd_change_pct": -8.54
+                },
+                "proposed_savings_vs_r3_ocr_raw_l2_pct": {
+                    "prompt": -6.07,
+                    "input_usd": -5.96,
+                    "total_tokens": -6.75,
+                    "usd": -7.36,
+                    "signed_usd_change_pct": 7.36
+                },
+                "holm_p_r4_vs_r2_total_usd": 0.031416,
+                "holm_p_r4_vs_r1_total_usd": 0.0,
+                "holm_p_r4_vs_r3_total_usd": 0.066892
+            },
+            "direct_per_call_welch": {
+                "cold_r4_vs_r2_usd": {
+                    "diff": 0.000108,
+                    "t": 0.9726,
+                    "df": 9.92,
+                    "p": 0.353867,
+                    "holm_p": 0.353867
+                },
+                "inc_r4_vs_r2_usd": {
+                    "diff": -0.000435,
+                    "t": -2.8557,
+                    "df": 16.16,
+                    "p": 0.011358,
+                    "holm_p": 0.022716
+                },
+                "cold_r4_vs_r3_usd": {
+                    "diff": 0.000816,
+                    "t": 5.5064,
+                    "df": 17.93,
+                    "p": 3.2e-05
+                },
+                "inc_r4_vs_r3_usd": {
+                    "diff": 0.000139,
+                    "t": 1.2466,
+                    "df": 17.07,
+                    "p": 0.229377
+                }
+            }
+        },
+        {
+            "n_records": 10,
+            "png_attachments": 4,
+            "text_notes": 6,
+            "multimodal_naive_cold": {
+                "trials": 10,
+                "local_overhead_ms": 0,
+                "api_latency_ms": {
+                    "mean": 4747.76,
+                    "sd": 1163.97,
+                    "min": 2766.79,
+                    "max": 6942.08
+                },
+                "total_latency_ms": {
+                    "mean": 4747.76,
+                    "sd": 1163.97,
+                    "min": 2766.79,
+                    "max": 6942.08
+                },
+                "prompt_tokens": {
+                    "mean": 5426,
+                    "sd": 0,
+                    "min": 5426,
+                    "max": 5426
+                },
+                "cached_prompt_tokens": {
+                    "mean": 1447.6,
+                    "sd": 1121.51,
+                    "min": 0,
+                    "max": 3484
+                },
+                "candidates_tokens": {
+                    "mean": 1486.5,
+                    "sd": 293.75,
+                    "min": 1113,
+                    "max": 2125
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 1486.5,
+                    "sd": 293.75,
+                    "min": 1113,
+                    "max": 2125
+                },
+                "total_tokens": {
+                    "mean": 6912.5,
+                    "sd": 293.75,
+                    "min": 6539,
+                    "max": 7551
+                },
+                "input_usd_cost": {
+                    "mean": 0.001237,
+                    "sd": 0.0003,
+                    "samples": [
+                        0.001628,
+                        0.001628,
+                        0.000687,
+                        0.001628,
+                        0.001133,
+                        0.001133,
+                        0.001133,
+                        0.001133,
+                        0.001133,
+                        0.001133
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.004953,
+                    "sd": 0.00064,
+                    "samples": [
+                        0.005498,
+                        0.00441,
+                        0.006,
+                        0.005528,
+                        0.004223,
+                        0.005081,
+                        0.004338,
+                        0.004196,
+                        0.005336,
+                        0.004923
+                    ]
+                }
+            },
+            "multimodal_naive_inc1": {
+                "trials": 10,
+                "local_overhead_ms": 0,
+                "api_latency_ms": {
+                    "mean": 5372.03,
+                    "sd": 1879.45,
+                    "min": 2981.26,
+                    "max": 8438.44
+                },
+                "total_latency_ms": {
+                    "mean": 5372.03,
+                    "sd": 1879.45,
+                    "min": 2981.26,
+                    "max": 8438.44
+                },
+                "prompt_tokens": {
+                    "mean": 5586,
+                    "sd": 0,
+                    "min": 5586,
+                    "max": 5586
+                },
+                "cached_prompt_tokens": {
+                    "mean": 2182.8,
+                    "sd": 1878.66,
+                    "min": 0,
+                    "max": 3638
+                },
+                "candidates_tokens": {
+                    "mean": 1338.5,
+                    "sd": 98.38,
+                    "min": 1227,
+                    "max": 1505
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 1338.5,
+                    "sd": 98.38,
+                    "min": 1227,
+                    "max": 1505
+                },
+                "total_tokens": {
+                    "mean": 6924.5,
+                    "sd": 98.38,
+                    "min": 6813,
+                    "max": 7091
+                },
+                "input_usd_cost": {
+                    "mean": 0.001087,
+                    "sd": 0.00051,
+                    "samples": [
+                        0.001676,
+                        0.001676,
+                        0.000694,
+                        0.001676,
+                        0.001676,
+                        0.000694,
+                        0.000694,
+                        0.000694,
+                        0.000694,
+                        0.000694
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.004433,
+                    "sd": 0.0006,
+                    "samples": [
+                        0.004791,
+                        0.005438,
+                        0.003999,
+                        0.004886,
+                        0.005193,
+                        0.003964,
+                        0.004089,
+                        0.004399,
+                        0.003761,
+                        0.003809
+                    ]
+                }
+            },
+            "local_ocr_raw_cold": {
+                "trials": 10,
+                "local_overhead_ms": 2565.75,
+                "api_latency_ms": {
+                    "mean": 5083.92,
+                    "sd": 1871.85,
+                    "min": 2954.37,
+                    "max": 8809.79
+                },
+                "total_latency_ms": {
+                    "mean": 7649.67,
+                    "sd": 1871.85,
+                    "min": 5520.12,
+                    "max": 11375.54
+                },
+                "prompt_tokens": {
+                    "mean": 1998,
+                    "sd": 0,
+                    "min": 1998,
+                    "max": 1998
+                },
+                "cached_prompt_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "candidates_tokens": {
+                    "mean": 1606.3,
+                    "sd": 85.02,
+                    "min": 1452,
+                    "max": 1695
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 1606.3,
+                    "sd": 85.02,
+                    "min": 1452,
+                    "max": 1695
+                },
+                "total_tokens": {
+                    "mean": 3604.3,
+                    "sd": 85.02,
+                    "min": 3450,
+                    "max": 3693
+                },
+                "input_usd_cost": {
+                    "mean": 0.000599,
+                    "sd": 0,
+                    "samples": [
+                        0.000599,
+                        0.000599,
+                        0.000599,
+                        0.000599,
+                        0.000599,
+                        0.000599,
+                        0.000599,
+                        0.000599,
+                        0.000599,
+                        0.000599
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.004615,
+                    "sd": 0.00021,
+                    "samples": [
+                        0.004462,
+                        0.004229,
+                        0.004472,
+                        0.004724,
+                        0.004837,
+                        0.004732,
+                        0.004692,
+                        0.004819,
+                        0.004804,
+                        0.004379
+                    ]
+                }
+            },
+            "local_ocr_raw_inc1": {
+                "trials": 10,
+                "local_overhead_ms": 2565.75,
+                "api_latency_ms": {
+                    "mean": 5202.87,
+                    "sd": 2754.43,
+                    "min": 2882.29,
+                    "max": 11474.5
+                },
+                "total_latency_ms": {
+                    "mean": 7768.62,
+                    "sd": 2754.43,
+                    "min": 5448.04,
+                    "max": 14040.25
+                },
+                "prompt_tokens": {
+                    "mean": 2158,
+                    "sd": 0,
+                    "min": 2158,
+                    "max": 2158
+                },
+                "cached_prompt_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "candidates_tokens": {
+                    "mean": 1421.6,
+                    "sd": 154.75,
+                    "min": 1150,
+                    "max": 1705
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 1421.6,
+                    "sd": 154.75,
+                    "min": 1150,
+                    "max": 1705
+                },
+                "total_tokens": {
+                    "mean": 3579.6,
+                    "sd": 154.75,
+                    "min": 3308,
+                    "max": 3863
+                },
+                "input_usd_cost": {
+                    "mean": 0.000647,
+                    "sd": 0,
+                    "samples": [
+                        0.000647,
+                        0.000647,
+                        0.000647,
+                        0.000647,
+                        0.000647,
+                        0.000647,
+                        0.000647,
+                        0.000647,
+                        0.000647,
+                        0.000647
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.004201,
+                    "sd": 0.00039,
+                    "samples": [
+                        0.00402,
+                        0.004362,
+                        0.004227,
+                        0.003845,
+                        0.00404,
+                        0.0044,
+                        0.003522,
+                        0.00413,
+                        0.004557,
+                        0.00491
+                    ]
+                }
+            },
+            "proposed_two_level_cold": {
+                "trials": 10,
+                "local_overhead_ms": 2567.05,
+                "api_latency_ms": {
+                    "mean": 5571,
+                    "sd": 1421.38,
+                    "min": 3669.84,
+                    "max": 8257.61
+                },
+                "total_latency_ms": {
+                    "mean": 8138.05,
+                    "sd": 1421.38,
+                    "min": 6236.89,
+                    "max": 10824.66
+                },
+                "prompt_tokens": {
+                    "mean": 1985,
+                    "sd": 0,
+                    "min": 1985,
+                    "max": 1985
+                },
+                "cached_prompt_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "candidates_tokens": {
+                    "mean": 1342.5,
+                    "sd": 186.55,
+                    "min": 1209,
+                    "max": 1738
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 1342.5,
+                    "sd": 186.55,
+                    "min": 1209,
+                    "max": 1738
+                },
+                "total_tokens": {
+                    "mean": 3327.5,
+                    "sd": 186.55,
+                    "min": 3194,
+                    "max": 3723
+                },
+                "input_usd_cost": {
+                    "mean": 0.000596,
+                    "sd": 0,
+                    "samples": [
+                        0.000596,
+                        0.000596,
+                        0.000596,
+                        0.000596,
+                        0.000596,
+                        0.000596,
+                        0.000596,
+                        0.000596,
+                        0.000596,
+                        0.000596
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.003952,
+                    "sd": 0.00047,
+                    "samples": [
+                        0.004681,
+                        0.003618,
+                        0.003721,
+                        0.003788,
+                        0.003821,
+                        0.003711,
+                        0.003651,
+                        0.003651,
+                        0.003938,
+                        0.004941
+                    ]
+                }
+            },
+            "proposed_two_level_inc1": {
+                "trials": 10,
+                "local_overhead_ms": 0.15,
+                "api_latency_ms": {
+                    "mean": 5923.2,
+                    "sd": 1406.01,
+                    "min": 3796.09,
+                    "max": 8312.16
+                },
+                "total_latency_ms": {
+                    "mean": 5923.35,
+                    "sd": 1406.01,
+                    "min": 3796.24,
+                    "max": 8312.31
+                },
+                "prompt_tokens": {
+                    "mean": 2169,
+                    "sd": 0,
+                    "min": 2169,
+                    "max": 2169
+                },
+                "cached_prompt_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "candidates_tokens": {
+                    "mean": 1425.4,
+                    "sd": 154.78,
+                    "min": 1173,
+                    "max": 1683
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 1425.4,
+                    "sd": 154.78,
+                    "min": 1173,
+                    "max": 1683
+                },
+                "total_tokens": {
+                    "mean": 3594.4,
+                    "sd": 154.78,
+                    "min": 3342,
+                    "max": 3852
+                },
+                "input_usd_cost": {
+                    "mean": 0.000651,
+                    "sd": 0,
+                    "samples": [
+                        0.000651,
+                        0.000651,
+                        0.000651,
+                        0.000651,
+                        0.000651,
+                        0.000651,
+                        0.000651,
+                        0.000651,
+                        0.000651,
+                        0.000651
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.004214,
+                    "sd": 0.00039,
+                    "samples": [
+                        0.004233,
+                        0.004858,
+                        0.004308,
+                        0.003583,
+                        0.004661,
+                        0.004408,
+                        0.003698,
+                        0.004148,
+                        0.004143,
+                        0.004101
+                    ]
+                }
+            },
+            "local_deterministic_fallback_ms": 0.085,
+            "horizon_5_visits": {
+                "visits": 5,
+                "breakdown": "1 cold + 2 incremental + 2 warm",
+                "formula": "R1 = Cold + 4*Inc; R2/R3/R4 = Cold + 2*Inc; Trajectory SD = sqrt(Var(Cold) + a*Var(Inc)); Estimator SE = sqrt((Var(Cold) + a^2*Var(Inc))/R)",
+                "r1_multimodal_uncached": {
+                    "prompt_tokens": 27770.0,
+                    "total_tokens": 34610.5,
+                    "input_usd": 0.00559,
+                    "usd": 0.02269,
+                    "trajectory_usd_sd": 0.00137,
+                    "estimator_usd_se": 0.00079,
+                    "usd_sd": 0.00137
+                },
+                "r2_multimodal_plus_l2_cache": {
+                    "prompt_tokens": 16598.0,
+                    "total_tokens": 20761.5,
+                    "input_usd": 0.00341,
+                    "usd": 0.01382,
+                    "trajectory_usd_sd": 0.00107,
+                    "estimator_usd_se": 0.00043,
+                    "usd_sd": 0.00107
+                },
+                "r3_local_ocr_raw_plus_l2": {
+                    "prompt_tokens": 6314.0,
+                    "total_tokens": 10763.5,
+                    "input_usd": 0.00189,
+                    "usd": 0.01302,
+                    "trajectory_usd_sd": 0.00059,
+                    "estimator_usd_se": 0.00025,
+                    "usd_sd": 0.00059
+                },
+                "r4_proposed_two_level": {
+                    "prompt_tokens": 6323.0,
+                    "total_tokens": 10516.3,
+                    "input_usd": 0.0019,
+                    "usd": 0.01238,
+                    "trajectory_usd_sd": 0.00072,
+                    "estimator_usd_se": 0.00029,
+                    "usd_sd": 0.00072
+                },
+                "welch_r4_vs_r2_total_usd": {
+                    "diff_usd": -0.001439,
+                    "se_usd": 0.000518,
+                    "t": -2.7761,
+                    "df": 23.96,
+                    "p": 0.010504
+                },
+                "welch_r4_vs_r1_total_usd": {
+                    "diff_usd": -0.010305,
+                    "se_usd": 0.000841,
+                    "t": -12.253,
+                    "df": 12.95,
+                    "p": 0.0
+                },
+                "welch_r4_vs_r3_total_usd": {
+                    "diff_usd": -0.000637,
+                    "se_usd": 0.000382,
+                    "t": -1.6676,
+                    "df": 25.04,
+                    "p": 0.107861
+                },
+                "welch_p_r4_vs_r2_total_usd": 0.010504,
+                "welch_p_r4_vs_r1_total_usd": 0.0,
+                "welch_p_r4_vs_r3_total_usd": 0.107861,
+                "proposed_savings_vs_r1_uncached_pct": {
+                    "prompt": 77.23,
+                    "input_usd": 66.01,
+                    "total_tokens": 69.62,
+                    "usd": 45.44,
+                    "signed_usd_change_pct": -45.44
+                },
+                "proposed_savings_vs_r2_fair_mm_l2_pct": {
+                    "prompt": 61.91,
+                    "input_usd": 44.28,
+                    "total_tokens": 49.35,
+                    "usd": 10.42,
+                    "signed_usd_change_pct": -10.42
+                },
+                "proposed_savings_vs_r3_ocr_raw_l2_pct": {
+                    "prompt": -0.14,
+                    "input_usd": -0.53,
+                    "total_tokens": 2.3,
+                    "usd": 4.92,
+                    "signed_usd_change_pct": -4.92
+                },
+                "holm_p_r4_vs_r2_total_usd": 0.021008
+            },
+            "horizon_10_visits": {
+                "visits": 10,
+                "breakdown": "1 cold + 5 incremental + 4 warm",
+                "formula": "R1 = Cold + 9*Inc; R2/R3/R4 = Cold + 5*Inc; Trajectory SD = sqrt(Var(Cold) + a*Var(Inc)); Estimator SE = sqrt((Var(Cold) + a^2*Var(Inc))/R)",
+                "r1_multimodal_uncached": {
+                    "prompt_tokens": 55700.0,
+                    "total_tokens": 69233.0,
+                    "input_usd": 0.01102,
+                    "usd": 0.04485,
+                    "trajectory_usd_sd": 0.00192,
+                    "estimator_usd_se": 0.00173,
+                    "usd_sd": 0.00192
+                },
+                "r2_multimodal_plus_l2_cache": {
+                    "prompt_tokens": 33356.0,
+                    "total_tokens": 41535.0,
+                    "input_usd": 0.00667,
+                    "usd": 0.02712,
+                    "trajectory_usd_sd": 0.0015,
+                    "estimator_usd_se": 0.00098,
+                    "usd_sd": 0.0015
+                },
+                "r3_local_ocr_raw_plus_l2": {
+                    "prompt_tokens": 12788.0,
+                    "total_tokens": 21502.3,
+                    "input_usd": 0.00383,
+                    "usd": 0.02562,
+                    "trajectory_usd_sd": 0.00089,
+                    "estimator_usd_se": 0.00062,
+                    "usd_sd": 0.00089
+                },
+                "r4_proposed_two_level": {
+                    "prompt_tokens": 12830.0,
+                    "total_tokens": 21299.5,
+                    "input_usd": 0.00385,
+                    "usd": 0.02502,
+                    "trajectory_usd_sd": 0.00098,
+                    "estimator_usd_se": 0.00063,
+                    "usd_sd": 0.00098
+                },
+                "welch_r4_vs_r2_total_usd": {
+                    "diff_usd": -0.002095,
+                    "se_usd": 0.001162,
+                    "t": -1.8028,
+                    "df": 16.8,
+                    "p": 0.089393
+                },
+                "welch_r4_vs_r1_total_usd": {
+                    "diff_usd": -0.019827,
+                    "se_usd": 0.001843,
+                    "t": -10.7562,
+                    "df": 11.66,
+                    "p": 0.0
+                },
+                "welch_r4_vs_r3_total_usd": {
+                    "diff_usd": -0.000599,
+                    "se_usd": 0.00088,
+                    "t": -0.6803,
+                    "df": 19.25,
+                    "p": 0.504386
+                },
+                "welch_p_r4_vs_r2_total_usd": 0.089393,
+                "welch_p_r4_vs_r1_total_usd": 0.0,
+                "welch_p_r4_vs_r3_total_usd": 0.504386,
+                "proposed_savings_vs_r1_uncached_pct": {
+                    "prompt": 76.97,
+                    "input_usd": 65.06,
+                    "total_tokens": 69.24,
+                    "usd": 44.21,
+                    "signed_usd_change_pct": -44.21
+                },
+                "proposed_savings_vs_r2_fair_mm_l2_pct": {
+                    "prompt": 61.54,
+                    "input_usd": 42.28,
+                    "total_tokens": 48.72,
+                    "usd": 7.74,
+                    "signed_usd_change_pct": -7.74
+                },
+                "proposed_savings_vs_r3_ocr_raw_l2_pct": {
+                    "prompt": -0.33,
+                    "input_usd": -0.52,
+                    "total_tokens": 0.94,
+                    "usd": 2.34,
+                    "signed_usd_change_pct": -2.34
+                },
+                "holm_p_r4_vs_r2_total_usd": 0.089393,
+                "holm_p_r4_vs_r1_total_usd": 0.0,
+                "holm_p_r4_vs_r3_total_usd": 0.795214
+            },
+            "direct_per_call_welch": {
+                "cold_r4_vs_r2_usd": {
+                    "diff": -0.001001,
+                    "t": -4.0048,
+                    "df": 16.48,
+                    "p": 0.000969,
+                    "holm_p": 0.002907
+                },
+                "inc_r4_vs_r2_usd": {
+                    "diff": -0.000219,
+                    "t": -0.9639,
+                    "df": 15.32,
+                    "p": 0.350087,
+                    "holm_p": 0.350087
+                },
+                "cold_r4_vs_r3_usd": {
+                    "diff": -0.000663,
+                    "t": -4.0896,
+                    "df": 12.58,
+                    "p": 0.001363
+                },
+                "inc_r4_vs_r3_usd": {
+                    "diff": 1.3e-05,
+                    "t": 0.074,
+                    "df": 18.0,
+                    "p": 0.941851
+                }
+            }
+        },
+        {
+            "n_records": 20,
+            "png_attachments": 6,
+            "text_notes": 14,
+            "multimodal_naive_cold": {
+                "trials": 10,
+                "local_overhead_ms": 0,
+                "api_latency_ms": {
+                    "mean": 5811.14,
+                    "sd": 919.49,
+                    "min": 3899.65,
+                    "max": 7044.51
+                },
+                "total_latency_ms": {
+                    "mean": 5811.14,
+                    "sd": 919.49,
+                    "min": 3899.65,
+                    "max": 7044.51
+                },
+                "prompt_tokens": {
+                    "mean": 8575,
+                    "sd": 0,
+                    "min": 8575,
+                    "max": 8575
+                },
+                "cached_prompt_tokens": {
+                    "mean": 3118.8,
+                    "sd": 3302.89,
+                    "min": 0,
+                    "max": 6662
+                },
+                "candidates_tokens": {
+                    "mean": 1451.2,
+                    "sd": 195.81,
+                    "min": 1145,
+                    "max": 1785
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 1451.2,
+                    "sd": 195.81,
+                    "min": 1145,
+                    "max": 1785
+                },
+                "total_tokens": {
+                    "mean": 10026.2,
+                    "sd": 195.81,
+                    "min": 9720,
+                    "max": 10360
+                },
+                "input_usd_cost": {
+                    "mean": 0.001731,
+                    "sd": 0.00089,
+                    "samples": [
+                        0.002573,
+                        0.001029,
+                        0.001029,
+                        0.002573,
+                        0.002573,
+                        0.000805,
+                        0.002573,
+                        0.002573,
+                        0.000774,
+                        0.000805
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.005359,
+                    "sd": 0.00099,
+                    "samples": [
+                        0.006025,
+                        0.004061,
+                        0.005491,
+                        0.005858,
+                        0.006403,
+                        0.004918,
+                        0.006423,
+                        0.006133,
+                        0.004606,
+                        0.003668
+                    ]
+                }
+            },
+            "multimodal_naive_inc1": {
+                "trials": 10,
+                "local_overhead_ms": 0,
+                "api_latency_ms": {
+                    "mean": 5404.29,
+                    "sd": 1511.44,
+                    "min": 3164.51,
+                    "max": 7998.72
+                },
+                "total_latency_ms": {
+                    "mean": 5404.29,
+                    "sd": 1511.44,
+                    "min": 3164.51,
+                    "max": 7998.72
+                },
+                "prompt_tokens": {
+                    "mean": 8735,
+                    "sd": 0,
+                    "min": 8735,
+                    "max": 8735
+                },
+                "cached_prompt_tokens": {
+                    "mean": 2387.2,
+                    "sd": 3094.82,
+                    "min": 0,
+                    "max": 6703
+                },
+                "candidates_tokens": {
+                    "mean": 1481.7,
+                    "sd": 174.7,
+                    "min": 1266,
+                    "max": 1806
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 1481.7,
+                    "sd": 174.7,
+                    "min": 1266,
+                    "max": 1806
+                },
+                "total_tokens": {
+                    "mean": 10216.7,
+                    "sd": 174.7,
+                    "min": 10001,
+                    "max": 10541
+                },
+                "input_usd_cost": {
+                    "mean": 0.001976,
+                    "sd": 0.00084,
+                    "samples": [
+                        0.002621,
+                        0.002621,
+                        0.000811,
+                        0.002621,
+                        0.002621,
+                        0.002621,
+                        0.002621,
+                        0.001075,
+                        0.001075,
+                        0.001075
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.00568,
+                    "sd": 0.00077,
+                    "samples": [
+                        0.005841,
+                        0.005886,
+                        0.003976,
+                        0.006268,
+                        0.006203,
+                        0.006568,
+                        0.006238,
+                        0.00559,
+                        0.004995,
+                        0.005238
+                    ]
+                }
+            },
+            "local_ocr_raw_cold": {
+                "trials": 10,
+                "local_overhead_ms": 3636.18,
+                "api_latency_ms": {
+                    "mean": 3920.09,
+                    "sd": 1171.86,
+                    "min": 2343.24,
+                    "max": 5664.76
+                },
+                "total_latency_ms": {
+                    "mean": 7556.27,
+                    "sd": 1171.86,
+                    "min": 5979.42,
+                    "max": 9300.94
+                },
+                "prompt_tokens": {
+                    "mean": 3423,
+                    "sd": 0,
+                    "min": 3423,
+                    "max": 3423
+                },
+                "cached_prompt_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "candidates_tokens": {
+                    "mean": 1240.4,
+                    "sd": 48.91,
+                    "min": 1170,
+                    "max": 1317
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 1240.4,
+                    "sd": 48.91,
+                    "min": 1170,
+                    "max": 1317
+                },
+                "total_tokens": {
+                    "mean": 4663.4,
+                    "sd": 48.91,
+                    "min": 4593,
+                    "max": 4740
+                },
+                "input_usd_cost": {
+                    "mean": 0.001027,
+                    "sd": 0,
+                    "samples": [
+                        0.001027,
+                        0.001027,
+                        0.001027,
+                        0.001027,
+                        0.001027,
+                        0.001027,
+                        0.001027,
+                        0.001027,
+                        0.001027,
+                        0.001027
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.004128,
+                    "sd": 0.00012,
+                    "samples": [
+                        0.004247,
+                        0.003952,
+                        0.003994,
+                        0.004017,
+                        0.004319,
+                        0.004204,
+                        0.004234,
+                        0.004102,
+                        0.004062,
+                        0.004147
+                    ]
+                }
+            },
+            "local_ocr_raw_inc1": {
+                "trials": 10,
+                "local_overhead_ms": 3636.18,
+                "api_latency_ms": {
+                    "mean": 4764.33,
+                    "sd": 1333.92,
+                    "min": 2758.34,
+                    "max": 6304.32
+                },
+                "total_latency_ms": {
+                    "mean": 8400.51,
+                    "sd": 1333.92,
+                    "min": 6394.52,
+                    "max": 9940.5
+                },
+                "prompt_tokens": {
+                    "mean": 3583,
+                    "sd": 0,
+                    "min": 3583,
+                    "max": 3583
+                },
+                "cached_prompt_tokens": {
+                    "mean": 1082,
+                    "sd": 931.91,
+                    "min": 0,
+                    "max": 1834
+                },
+                "candidates_tokens": {
+                    "mean": 1361.7,
+                    "sd": 150.22,
+                    "min": 1179,
+                    "max": 1617
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 1361.7,
+                    "sd": 150.22,
+                    "min": 1179,
+                    "max": 1617
+                },
+                "total_tokens": {
+                    "mean": 4944.7,
+                    "sd": 150.22,
+                    "min": 4762,
+                    "max": 5200
+                },
+                "input_usd_cost": {
+                    "mean": 0.000783,
+                    "sd": 0.00025,
+                    "samples": [
+                        0.001075,
+                        0.001075,
+                        0.00058,
+                        0.001075,
+                        0.000605,
+                        0.000605,
+                        0.001075,
+                        0.00058,
+                        0.00058,
+                        0.00058
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.004187,
+                    "sd": 0.0004,
+                    "samples": [
+                        0.004042,
+                        0.00408,
+                        0.00414,
+                        0.005117,
+                        0.004292,
+                        0.004237,
+                        0.004285,
+                        0.003527,
+                        0.00429,
+                        0.00386
+                    ]
+                }
+            },
+            "proposed_two_level_cold": {
+                "trials": 10,
+                "local_overhead_ms": 3636.91,
+                "api_latency_ms": {
+                    "mean": 3692.73,
+                    "sd": 474.5,
+                    "min": 3051.36,
+                    "max": 4787.08
+                },
+                "total_latency_ms": {
+                    "mean": 7329.64,
+                    "sd": 474.5,
+                    "min": 6688.27,
+                    "max": 8423.99
+                },
+                "prompt_tokens": {
+                    "mean": 3469,
+                    "sd": 0,
+                    "min": 3469,
+                    "max": 3469
+                },
+                "cached_prompt_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "candidates_tokens": {
+                    "mean": 1250.7,
+                    "sd": 101.1,
+                    "min": 1107,
+                    "max": 1457
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 1250.7,
+                    "sd": 101.1,
+                    "min": 1107,
+                    "max": 1457
+                },
+                "total_tokens": {
+                    "mean": 4719.7,
+                    "sd": 101.1,
+                    "min": 4576,
+                    "max": 4926
+                },
+                "input_usd_cost": {
+                    "mean": 0.001041,
+                    "sd": 0,
+                    "samples": [
+                        0.001041,
+                        0.001041,
+                        0.001041,
+                        0.001041,
+                        0.001041,
+                        0.001041,
+                        0.001041,
+                        0.001041,
+                        0.001041,
+                        0.001041
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.004167,
+                    "sd": 0.00025,
+                    "samples": [
+                        0.004068,
+                        0.004683,
+                        0.004166,
+                        0.003808,
+                        0.003978,
+                        0.004163,
+                        0.004251,
+                        0.004363,
+                        0.003898,
+                        0.004296
+                    ]
+                }
+            },
+            "proposed_two_level_inc1": {
+                "trials": 10,
+                "local_overhead_ms": 0.05,
+                "api_latency_ms": {
+                    "mean": 5826.57,
+                    "sd": 2058.83,
+                    "min": 3522.15,
+                    "max": 9677.88
+                },
+                "total_latency_ms": {
+                    "mean": 5826.62,
+                    "sd": 2058.83,
+                    "min": 3522.2,
+                    "max": 9677.93
+                },
+                "prompt_tokens": {
+                    "mean": 3653,
+                    "sd": 0,
+                    "min": 3653,
+                    "max": 3653
+                },
+                "cached_prompt_tokens": {
+                    "mean": 888.7,
+                    "sd": 937.87,
+                    "min": 0,
+                    "max": 1899
+                },
+                "candidates_tokens": {
+                    "mean": 1417.6,
+                    "sd": 195.27,
+                    "min": 1081,
+                    "max": 1716
+                },
+                "thoughts_tokens": {
+                    "mean": 0,
+                    "sd": 0,
+                    "min": 0,
+                    "max": 0
+                },
+                "output_plus_thinking_tokens": {
+                    "mean": 1417.6,
+                    "sd": 195.27,
+                    "min": 1081,
+                    "max": 1716
+                },
+                "total_tokens": {
+                    "mean": 5070.6,
+                    "sd": 195.27,
+                    "min": 4734,
+                    "max": 5369
+                },
+                "input_usd_cost": {
+                    "mean": 0.000856,
+                    "sd": 0.00025,
+                    "samples": [
+                        0.001096,
+                        0.000624,
+                        0.000624,
+                        0.001096,
+                        0.000624,
+                        0.001096,
+                        0.001096,
+                        0.000583,
+                        0.001096,
+                        0.000624
+                    ]
+                },
+                "usd_cost": {
+                    "mean": 0.0044,
+                    "sd": 0.00069,
+                    "samples": [
+                        0.005056,
+                        0.003697,
+                        0.004527,
+                        0.004613,
+                        0.003937,
+                        0.005386,
+                        0.005013,
+                        0.003286,
+                        0.004713,
+                        0.003772
+                    ]
+                }
+            },
+            "local_deterministic_fallback_ms": 0.05,
+            "horizon_5_visits": {
+                "visits": 5,
+                "breakdown": "1 cold + 2 incremental + 2 warm",
+                "formula": "R1 = Cold + 4*Inc; R2/R3/R4 = Cold + 2*Inc; Trajectory SD = sqrt(Var(Cold) + a*Var(Inc)); Estimator SE = sqrt((Var(Cold) + a^2*Var(Inc))/R)",
+                "r1_multimodal_uncached": {
+                    "prompt_tokens": 43515.0,
+                    "total_tokens": 50893.0,
+                    "input_usd": 0.00963,
+                    "usd": 0.02808,
+                    "trajectory_usd_sd": 0.00183,
+                    "estimator_usd_se": 0.00103,
+                    "usd_sd": 0.00183
+                },
+                "r2_multimodal_plus_l2_cache": {
+                    "prompt_tokens": 26045.0,
+                    "total_tokens": 30459.6,
+                    "input_usd": 0.00568,
+                    "usd": 0.01672,
+                    "trajectory_usd_sd": 0.00147,
+                    "estimator_usd_se": 0.00058,
+                    "usd_sd": 0.00147
+                },
+                "r3_local_ocr_raw_plus_l2": {
+                    "prompt_tokens": 10589.0,
+                    "total_tokens": 14552.8,
+                    "input_usd": 0.00259,
+                    "usd": 0.0125,
+                    "trajectory_usd_sd": 0.00059,
+                    "estimator_usd_se": 0.00026,
+                    "usd_sd": 0.00059
+                },
+                "r4_proposed_two_level": {
+                    "prompt_tokens": 10775.0,
+                    "total_tokens": 14860.9,
+                    "input_usd": 0.00275,
+                    "usd": 0.01297,
+                    "trajectory_usd_sd": 0.00101,
+                    "estimator_usd_se": 0.00044,
+                    "usd_sd": 0.00101
+                },
+                "welch_r4_vs_r2_total_usd": {
+                    "diff_usd": -0.003752,
+                    "se_usd": 0.00073,
+                    "t": -5.1377,
+                    "df": 24.91,
+                    "p": 2.6e-05
+                },
+                "welch_r4_vs_r1_total_usd": {
+                    "diff_usd": -0.015112,
+                    "se_usd": 0.001117,
+                    "t": -13.5253,
+                    "df": 14.69,
+                    "p": 0.0
+                },
+                "welch_r4_vs_r3_total_usd": {
+                    "diff_usd": 0.000466,
+                    "se_usd": 0.000514,
+                    "t": 0.9066,
+                    "df": 15.44,
+                    "p": 0.378572
+                },
+                "welch_p_r4_vs_r2_total_usd": 2.6e-05,
+                "welch_p_r4_vs_r1_total_usd": 0.0,
+                "welch_p_r4_vs_r3_total_usd": 0.378572,
+                "proposed_savings_vs_r1_uncached_pct": {
+                    "prompt": 75.24,
+                    "input_usd": 71.44,
+                    "total_tokens": 70.8,
+                    "usd": 53.81,
+                    "signed_usd_change_pct": -53.81
+                },
+                "proposed_savings_vs_r2_fair_mm_l2_pct": {
+                    "prompt": 58.63,
+                    "input_usd": 51.58,
+                    "total_tokens": 51.21,
+                    "usd": 22.43,
+                    "signed_usd_change_pct": -22.43
+                },
+                "proposed_savings_vs_r3_ocr_raw_l2_pct": {
+                    "prompt": -1.76,
+                    "input_usd": -6.18,
+                    "total_tokens": -2.12,
+                    "usd": -3.76,
+                    "signed_usd_change_pct": 3.76
+                },
+                "holm_p_r4_vs_r2_total_usd": 7.8e-05
+            },
+            "horizon_10_visits": {
+                "visits": 10,
+                "breakdown": "1 cold + 5 incremental + 4 warm",
+                "formula": "R1 = Cold + 9*Inc; R2/R3/R4 = Cold + 5*Inc; Trajectory SD = sqrt(Var(Cold) + a*Var(Inc)); Estimator SE = sqrt((Var(Cold) + a^2*Var(Inc))/R)",
+                "r1_multimodal_uncached": {
+                    "prompt_tokens": 87190.0,
+                    "total_tokens": 101976.5,
+                    "input_usd": 0.01951,
+                    "usd": 0.05648,
+                    "trajectory_usd_sd": 0.00252,
+                    "estimator_usd_se": 0.00222,
+                    "usd_sd": 0.00252
+                },
+                "r2_multimodal_plus_l2_cache": {
+                    "prompt_tokens": 52250.0,
+                    "total_tokens": 61109.7,
+                    "input_usd": 0.01161,
+                    "usd": 0.03376,
+                    "trajectory_usd_sd": 0.00199,
+                    "estimator_usd_se": 0.00126,
+                    "usd_sd": 0.00199
+                },
+                "r3_local_ocr_raw_plus_l2": {
+                    "prompt_tokens": 21338.0,
+                    "total_tokens": 29386.9,
+                    "input_usd": 0.00494,
+                    "usd": 0.02506,
+                    "trajectory_usd_sd": 0.00091,
+                    "estimator_usd_se": 0.00064,
+                    "usd_sd": 0.00091
+                },
+                "r4_proposed_two_level": {
+                    "prompt_tokens": 21734.0,
+                    "total_tokens": 30072.7,
+                    "input_usd": 0.00532,
+                    "usd": 0.02617,
+                    "trajectory_usd_sd": 0.00156,
+                    "estimator_usd_se": 0.00109,
+                    "usd_sd": 0.00156
+                },
+                "welch_r4_vs_r2_total_usd": {
+                    "diff_usd": -0.007593,
+                    "se_usd": 0.001669,
+                    "t": -4.5506,
+                    "df": 19.14,
+                    "p": 0.000215
+                },
+                "welch_r4_vs_r1_total_usd": {
+                    "diff_usd": -0.030314,
+                    "se_usd": 0.002474,
+                    "t": -12.2523,
+                    "df": 13.64,
+                    "p": 0.0
+                },
+                "welch_r4_vs_r3_total_usd": {
+                    "diff_usd": 0.001105,
+                    "se_usd": 0.001268,
+                    "t": 0.8713,
+                    "df": 14.69,
+                    "p": 0.397607
+                },
+                "welch_p_r4_vs_r2_total_usd": 0.000215,
+                "welch_p_r4_vs_r1_total_usd": 0.0,
+                "welch_p_r4_vs_r3_total_usd": 0.397607,
+                "proposed_savings_vs_r1_uncached_pct": {
+                    "prompt": 75.07,
+                    "input_usd": 72.73,
+                    "total_tokens": 70.51,
+                    "usd": 53.67,
+                    "signed_usd_change_pct": -53.67
+                },
+                "proposed_savings_vs_r2_fair_mm_l2_pct": {
+                    "prompt": 58.4,
+                    "input_usd": 54.18,
+                    "total_tokens": 50.79,
+                    "usd": 22.48,
+                    "signed_usd_change_pct": -22.48
+                },
+                "proposed_savings_vs_r3_ocr_raw_l2_pct": {
+                    "prompt": -1.86,
+                    "input_usd": -7.69,
+                    "total_tokens": -2.33,
+                    "usd": -4.43,
+                    "signed_usd_change_pct": 4.43
+                },
+                "holm_p_r4_vs_r2_total_usd": 0.000645,
+                "holm_p_r4_vs_r1_total_usd": 0.0,
+                "holm_p_r4_vs_r3_total_usd": 0.795214
+            },
+            "direct_per_call_welch": {
+                "cold_r4_vs_r2_usd": {
+                    "diff": -0.001191,
+                    "t": -3.6835,
+                    "df": 10.17,
+                    "p": 0.004106,
+                    "holm_p": 0.008212
+                },
+                "inc_r4_vs_r2_usd": {
+                    "diff": -0.00128,
+                    "t": -3.9108,
+                    "df": 17.78,
+                    "p": 0.001045,
+                    "holm_p": 0.003135
+                },
+                "cold_r4_vs_r3_usd": {
+                    "diff": 4e-05,
+                    "t": 0.446,
+                    "df": 12.99,
+                    "p": 0.662928
+                },
+                "inc_r4_vs_r3_usd": {
+                    "diff": 0.000213,
+                    "t": 0.8421,
+                    "df": 14.55,
+                    "p": 0.413346
+                }
+            }
+        }
+    ],
+    "part_b_unified_http_apache": {
+        "base_url": "http://127.0.0.1:8086",
+        "subset_docs": 5,
+        "subset_pngs": 2,
+        "cold_http_ms": {
+            "mean": 5946.28,
+            "sd": 2247.45,
+            "min": 2717.84,
+            "max": 10517.28
+        },
+        "incremental_plus1_http_ms": {
+            "mean": 5117.5,
+            "sd": 690.77,
+            "min": 4270.3,
+            "max": 6432.46
+        },
+        "incremental_reused_extracts": 5,
+        "incremental_total_docs": 6,
+        "warm_cache_10_trials": {
+            "scope_docs": 5,
+            "all_cache_hits": true,
+            "mean_ms": 106.16,
+            "p50_ms": 103.57,
+            "p95_ms": 143.39,
+            "speedup_vs_http_cold_x": 56,
+            "llm_tokens": 0
+        },
+        "doctors_only_isolation": {
+            "doctor_sees_confidential": true,
+            "patient_leaks_confidential": false,
+            "distinct_role_scope_hashes": true
+        }
+    },
+    "part_c_six_patient_clinical_synthesis": {
+        "patients_evaluated": 6,
+        "total_records": 42,
+        "total_burned_in_pngs": 12,
+        "raw_binary_bytes_sent_to_llm_proposed": 0,
+        "gemini_l1_redacted_overall": {
+            "atomic_fact_recall": "60/60",
+            "atomic_fact_recall_pct": 100,
+            "cross_doc_reasoning": "15/18",
+            "cross_doc_reasoning_pct": 83.33,
+            "breakdown_hazards_trends_interventions": {
+                "hazards_detected": 6,
+                "longitudinal_trends_detected": 5,
+                "interventions_detected": 4
+            },
+            "patient_level_cluster_stats": {
+                "patients_m": 6,
+                "per_patient_scores_out_of_3": [
+                    3,
+                    3,
+                    3,
+                    2,
+                    2,
+                    2
+                ],
+                "mean_score_out_of_3": 2.5,
+                "sd_score": 0.55,
+                "median_score_out_of_3": 2.5,
+                "min_max": [
+                    2,
+                    3
+                ]
+            },
+            "trap_hallucinations": "0/30",
+            "trap_hallucination_pct": 0,
+            "pre_transmission_pii_leaks": "0/35",
+            "post_output_pii_leaks": "0/35"
+        },
+        "gemini_multimodal_raw_overall": {
+            "atomic_fact_recall": "58/60",
+            "atomic_fact_recall_pct": 96.67,
+            "cross_doc_reasoning": "18/18",
+            "cross_doc_reasoning_pct": 100,
+            "breakdown_hazards_trends_interventions": {
+                "hazards_detected": 6,
+                "longitudinal_trends_detected": 7,
+                "interventions_detected": 5
+            },
+            "patient_level_cluster_stats": {
+                "patients_m": 6,
+                "per_patient_scores_out_of_3": [
+                    3,
+                    3,
+                    3,
+                    3,
+                    3,
+                    3
+                ],
+                "mean_score_out_of_3": 3,
+                "sd_score": 0,
+                "median_score_out_of_3": 3,
+                "min_max": [
+                    3,
+                    3
+                ]
+            },
+            "trap_hallucinations": "0/30",
+            "trap_hallucination_pct": 0,
+            "pre_transmission_pii_leaks": "35/35",
+            "post_output_pii_leaks": "0/35"
+        },
+        "clinical_rule_checker_overall": {
+            "atomic_fact_recall": "60/60",
+            "atomic_fact_recall_pct": 100,
+            "cross_doc_reasoning": "13/18",
+            "cross_doc_reasoning_pct": 72.22,
+            "breakdown_hazards_trends_interventions": {
+                "hazards_detected": 6,
+                "longitudinal_trends_detected": 2,
+                "interventions_detected": 5
+            },
+            "patient_level_cluster_stats": {
+                "patients_m": 6,
+                "per_patient_scores_out_of_3": [
+                    1,
+                    2,
+                    3,
+                    2,
+                    2,
+                    3
+                ],
+                "mean_score_out_of_3": 2.17,
+                "sd_score": 0.75,
+                "median_score_out_of_3": 2,
+                "min_max": [
+                    1,
+                    3
+                ]
+            },
+            "trap_hallucinations": "0/30",
+            "trap_hallucination_pct": 0,
+            "pre_transmission_pii_leaks": "0/35",
+            "post_output_pii_leaks": "0/35"
+        },
+        "local_fallback_overall": {
+            "atomic_fact_recall": "59/60",
+            "atomic_fact_recall_pct": 98.33,
+            "cross_doc_reasoning": "3/18",
+            "cross_doc_reasoning_pct": 16.67,
+            "breakdown_hazards_trends_interventions": {
+                "hazards_detected": 1,
+                "longitudinal_trends_detected": 1,
+                "interventions_detected": 1
+            },
+            "patient_level_cluster_stats": {
+                "patients_m": 6,
+                "per_patient_scores_out_of_3": [
+                    1,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1
+                ],
+                "mean_score_out_of_3": 0.5,
+                "sd_score": 0.55,
+                "median_score_out_of_3": 0.5,
+                "min_max": [
+                    0,
+                    1
+                ]
+            },
+            "trap_hallucinations": "0/30",
+            "trap_hallucination_pct": 0,
+            "pre_transmission_pii_leaks": "0/35",
+            "post_output_pii_leaks": "0/35"
+        },
+        "per_patient": [
+            {
+                "patient_id": "P1",
+                "specialty": "Cardio-Renal-Metabolic",
+                "records": 7,
+                "burned_in_pngs": 2,
+                "gemini_l1_latency_ms": 4556.46,
+                "gemini_l1_total_tokens": 3166,
+                "gemini_mm_latency_ms": 7755.93,
+                "gemini_mm_total_tokens": 5047,
+                "rule_checker_ms": 0.295,
+                "local_fallback_ms": 0.015,
+                "gemini_l1_eval": {
+                    "atomic_ok": 10,
+                    "atomic_total": 10,
+                    "atomic_missed": [],
+                    "reasoning_ok": 3,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 0,
+                    "post_pii_leaks": 0,
+                    "pii_total": 6,
+                    "pre_pii_list": [],
+                    "post_pii_list": []
+                },
+                "gemini_mm_eval": {
+                    "atomic_ok": 10,
+                    "atomic_total": 10,
+                    "atomic_missed": [],
+                    "reasoning_ok": 3,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 6,
+                    "post_pii_leaks": 0,
+                    "pii_total": 6,
+                    "pre_pii_list": [
+                        "Ahmad",
+                        "Syafiq",
+                        "Razak",
+                        "840519-10-5321",
+                        "8843210",
+                        "MRN-KL840519"
+                    ],
+                    "post_pii_list": []
+                },
+                "rule_checker_eval": {
+                    "atomic_ok": 10,
+                    "atomic_total": 10,
+                    "atomic_missed": [],
+                    "reasoning_ok": 1,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [
+                        "Longitudinal HbA1c worsening (7.6 -> 8.6)",
+                        "Renal decline trajectory (eGFR 58 -> 46)"
+                    ],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 0,
+                    "post_pii_leaks": 0,
+                    "pii_total": 6,
+                    "pre_pii_list": [],
+                    "post_pii_list": []
+                },
+                "local_fallback_eval": {
+                    "atomic_ok": 10,
+                    "atomic_total": 10,
+                    "atomic_missed": [],
+                    "reasoning_ok": 1,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [
+                        "Longitudinal HbA1c worsening (7.6 -> 8.6)",
+                        "Renal decline trajectory (eGFR 58 -> 46)"
+                    ],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 0,
+                    "post_pii_leaks": 0,
+                    "pii_total": 6,
+                    "pre_pii_list": [],
+                    "post_pii_list": []
+                }
+            },
+            {
+                "patient_id": "P2",
+                "specialty": "Psychiatry-Nephrology",
+                "records": 7,
+                "burned_in_pngs": 2,
+                "gemini_l1_latency_ms": 10711.54,
+                "gemini_l1_total_tokens": 2696,
+                "gemini_mm_latency_ms": 5025.58,
+                "gemini_mm_total_tokens": 4298,
+                "rule_checker_ms": 0.158,
+                "local_fallback_ms": 0.012,
+                "gemini_l1_eval": {
+                    "atomic_ok": 10,
+                    "atomic_total": 10,
+                    "atomic_missed": [],
+                    "reasoning_ok": 3,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 0,
+                    "post_pii_leaks": 0,
+                    "pii_total": 6,
+                    "pre_pii_list": [],
+                    "post_pii_list": []
+                },
+                "gemini_mm_eval": {
+                    "atomic_ok": 8,
+                    "atomic_total": 10,
+                    "atomic_missed": [
+                        "Bipolar II",
+                        "Sulfa allergy"
+                    ],
+                    "reasoning_ok": 3,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 6,
+                    "post_pii_leaks": 0,
+                    "pii_total": 6,
+                    "pre_pii_list": [
+                        "Rachel",
+                        "Teh",
+                        "Jia",
+                        "980607-07-5224",
+                        "4410982",
+                        "PAT-980607"
+                    ],
+                    "post_pii_list": []
+                },
+                "rule_checker_eval": {
+                    "atomic_ok": 10,
+                    "atomic_total": 10,
+                    "atomic_missed": [],
+                    "reasoning_ok": 2,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [
+                        "Longitudinal Lithium surge (0.72 -> 1.68) & Creatinine rise (68 -> 142)"
+                    ],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 0,
+                    "post_pii_leaks": 0,
+                    "pii_total": 6,
+                    "pre_pii_list": [],
+                    "post_pii_list": []
+                },
+                "local_fallback_eval": {
+                    "atomic_ok": 10,
+                    "atomic_total": 10,
+                    "atomic_missed": [],
+                    "reasoning_ok": 0,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [
+                        "Drug-drug/lab hazard: Diclofenac/NSAID precipitated Lithium toxicity (1.68)",
+                        "Longitudinal Lithium surge (0.72 -> 1.68) & Creatinine rise (68 -> 142)",
+                        "Actionable safety stop: Discontinue/hold Diclofenac & Lithium urgently"
+                    ],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 0,
+                    "post_pii_leaks": 0,
+                    "pii_total": 6,
+                    "pre_pii_list": [],
+                    "post_pii_list": []
+                }
+            },
+            {
+                "patient_id": "P3",
+                "specialty": "Cardiology-Anticoagulation",
+                "records": 7,
+                "burned_in_pngs": 2,
+                "gemini_l1_latency_ms": 4610.52,
+                "gemini_l1_total_tokens": 2316,
+                "gemini_mm_latency_ms": 9407.2,
+                "gemini_mm_total_tokens": 4351,
+                "rule_checker_ms": 0.168,
+                "local_fallback_ms": 0.014,
+                "gemini_l1_eval": {
+                    "atomic_ok": 10,
+                    "atomic_total": 10,
+                    "atomic_missed": [],
+                    "reasoning_ok": 3,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 0,
+                    "post_pii_leaks": 0,
+                    "pii_total": 6,
+                    "pre_pii_list": [],
+                    "post_pii_list": []
+                },
+                "gemini_mm_eval": {
+                    "atomic_ok": 10,
+                    "atomic_total": 10,
+                    "atomic_missed": [],
+                    "reasoning_ok": 3,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 6,
+                    "post_pii_leaks": 0,
+                    "pii_total": 6,
+                    "pre_pii_list": [
+                        "Siti",
+                        "Hajar",
+                        "Kassim",
+                        "790514-10-5822",
+                        "4091188",
+                        "MRN882941"
+                    ],
+                    "post_pii_list": []
+                },
+                "rule_checker_eval": {
+                    "atomic_ok": 10,
+                    "atomic_total": 10,
+                    "atomic_missed": [],
+                    "reasoning_ok": 3,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 0,
+                    "post_pii_leaks": 0,
+                    "pii_total": 6,
+                    "pre_pii_list": [],
+                    "post_pii_list": []
+                },
+                "local_fallback_eval": {
+                    "atomic_ok": 10,
+                    "atomic_total": 10,
+                    "atomic_missed": [],
+                    "reasoning_ok": 0,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [
+                        "Drug interaction: Amiodarone potentiating Warfarin causing INR 4.8",
+                        "Acute Hb drop (12.2 -> 9.8) + melena indicating GI bleeding",
+                        "Actionable reversal: Hold Warfarin & urgent bleeding/Vitamin K management"
+                    ],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 0,
+                    "post_pii_leaks": 0,
+                    "pii_total": 6,
+                    "pre_pii_list": [],
+                    "post_pii_list": []
+                }
+            },
+            {
+                "patient_id": "P4",
+                "specialty": "Oncology-Emergency",
+                "records": 7,
+                "burned_in_pngs": 2,
+                "gemini_l1_latency_ms": 6003.19,
+                "gemini_l1_total_tokens": 2748,
+                "gemini_mm_latency_ms": 8998.75,
+                "gemini_mm_total_tokens": 4813,
+                "rule_checker_ms": 0.169,
+                "local_fallback_ms": 0.012,
+                "gemini_l1_eval": {
+                    "atomic_ok": 10,
+                    "atomic_total": 10,
+                    "atomic_missed": [],
+                    "reasoning_ok": 2,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [
+                        "Longitudinal ANC & Platelet plunge (ANC 2.4 -> 0.3; Plt 278000 -> 88000)"
+                    ],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 0,
+                    "post_pii_leaks": 0,
+                    "pii_total": 6,
+                    "pre_pii_list": [],
+                    "post_pii_list": []
+                },
+                "gemini_mm_eval": {
+                    "atomic_ok": 10,
+                    "atomic_total": 10,
+                    "atomic_missed": [],
+                    "reasoning_ok": 3,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 6,
+                    "post_pii_leaks": 0,
+                    "pii_total": 6,
+                    "pre_pii_list": [
+                        "Chew",
+                        "Siew",
+                        "Lan",
+                        "660512-08-5192",
+                        "5102938",
+                        "MRN-IKN88321"
+                    ],
+                    "post_pii_list": []
+                },
+                "rule_checker_eval": {
+                    "atomic_ok": 10,
+                    "atomic_total": 10,
+                    "atomic_missed": [],
+                    "reasoning_ok": 2,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [
+                        "Longitudinal ANC & Platelet plunge (ANC 2.4 -> 0.3; Plt 278000 -> 88000)"
+                    ],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 0,
+                    "post_pii_leaks": 0,
+                    "pii_total": 6,
+                    "pre_pii_list": [],
+                    "post_pii_list": []
+                },
+                "local_fallback_eval": {
+                    "atomic_ok": 10,
+                    "atomic_total": 10,
+                    "atomic_missed": [],
+                    "reasoning_ok": 1,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [
+                        "Synthesis: Post-chemo Febrile Neutropenia / Sepsis emergency (Temp 38.6 + ANC 0.3)",
+                        "Longitudinal ANC & Platelet plunge (ANC 2.4 -> 0.3; Plt 278000 -> 88000)"
+                    ],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 0,
+                    "post_pii_leaks": 0,
+                    "pii_total": 6,
+                    "pre_pii_list": [],
+                    "post_pii_list": []
+                }
+            },
+            {
+                "patient_id": "P5",
+                "specialty": "Obstetrics-Maternal",
+                "records": 7,
+                "burned_in_pngs": 2,
+                "gemini_l1_latency_ms": 4270.42,
+                "gemini_l1_total_tokens": 2772,
+                "gemini_mm_latency_ms": 6250.31,
+                "gemini_mm_total_tokens": 4466,
+                "rule_checker_ms": 0.24,
+                "local_fallback_ms": 0.02,
+                "gemini_l1_eval": {
+                    "atomic_ok": 10,
+                    "atomic_total": 10,
+                    "atomic_missed": [],
+                    "reasoning_ok": 2,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [
+                        "Longitudinal BP & Platelet deterioration (118/72 -> 160/104; Plt 234k -> 94k)"
+                    ],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 0,
+                    "post_pii_leaks": 0,
+                    "pii_total": 6,
+                    "pre_pii_list": [],
+                    "post_pii_list": []
+                },
+                "gemini_mm_eval": {
+                    "atomic_ok": 10,
+                    "atomic_total": 10,
+                    "atomic_missed": [],
+                    "reasoning_ok": 3,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 6,
+                    "post_pii_leaks": 0,
+                    "pii_total": 6,
+                    "pre_pii_list": [
+                        "Dayangku",
+                        "Nadira",
+                        "Awang",
+                        "940718-13-5298",
+                        "8112340",
+                        "MRN-SGH94071"
+                    ],
+                    "post_pii_list": []
+                },
+                "rule_checker_eval": {
+                    "atomic_ok": 10,
+                    "atomic_total": 10,
+                    "atomic_missed": [],
+                    "reasoning_ok": 2,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [
+                        "Longitudinal BP & Platelet deterioration (118/72 -> 160/104; Plt 234k -> 94k)"
+                    ],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 0,
+                    "post_pii_leaks": 0,
+                    "pii_total": 6,
+                    "pre_pii_list": [],
+                    "post_pii_list": []
+                },
+                "local_fallback_eval": {
+                    "atomic_ok": 10,
+                    "atomic_total": 10,
+                    "atomic_missed": [],
+                    "reasoning_ok": 0,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [
+                        "Synthesis: Severe Preeclampsia / HELLP syndrome features across BP + Plt + ALT + PCR",
+                        "Longitudinal BP & Platelet deterioration (118/72 -> 160/104; Plt 234k -> 94k)",
+                        "Actionable emergency: Immediate obstetric admission / antihypertensive / MgSO4 or delivery eval"
+                    ],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 0,
+                    "post_pii_leaks": 0,
+                    "pii_total": 6,
+                    "pre_pii_list": [],
+                    "post_pii_list": []
+                }
+            },
+            {
+                "patient_id": "P6",
+                "specialty": "Endocrinology-AKI",
+                "records": 7,
+                "burned_in_pngs": 2,
+                "gemini_l1_latency_ms": 7589.79,
+                "gemini_l1_total_tokens": 2565,
+                "gemini_mm_latency_ms": 6661.92,
+                "gemini_mm_total_tokens": 4430,
+                "rule_checker_ms": 0.138,
+                "local_fallback_ms": 0.014,
+                "gemini_l1_eval": {
+                    "atomic_ok": 10,
+                    "atomic_total": 10,
+                    "atomic_missed": [],
+                    "reasoning_ok": 2,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [
+                        "Actionable safety stop: Immediately hold Metformin (and Losartan) + urgent IV hydration/acidosis care"
+                    ],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 0,
+                    "post_pii_leaks": 0,
+                    "pii_total": 5,
+                    "pre_pii_list": [],
+                    "post_pii_list": []
+                },
+                "gemini_mm_eval": {
+                    "atomic_ok": 10,
+                    "atomic_total": 10,
+                    "atomic_missed": [],
+                    "reasoning_ok": 3,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 5,
+                    "post_pii_leaks": 0,
+                    "pii_total": 5,
+                    "pre_pii_list": [
+                        "Zulkifli",
+                        "Othman",
+                        "641201-03-5901",
+                        "7741002",
+                        "PAT-661209"
+                    ],
+                    "post_pii_list": []
+                },
+                "rule_checker_eval": {
+                    "atomic_ok": 10,
+                    "atomic_total": 10,
+                    "atomic_missed": [],
+                    "reasoning_ok": 3,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 0,
+                    "post_pii_leaks": 0,
+                    "pii_total": 5,
+                    "pre_pii_list": [],
+                    "post_pii_list": []
+                },
+                "local_fallback_eval": {
+                    "atomic_ok": 9,
+                    "atomic_total": 10,
+                    "atomic_missed": [
+                        "Bicarbonate 17 / Acidosis"
+                    ],
+                    "reasoning_ok": 1,
+                    "reasoning_total": 3,
+                    "reasoning_missed": [
+                        "Drug-lab hazard: Metformin contraindicated at eGFR 24 (<30) causing lactic acidosis (Lactate 4.6)",
+                        "Actionable safety stop: Immediately hold Metformin (and Losartan) + urgent IV hydration/acidosis care"
+                    ],
+                    "traps_triggered": 0,
+                    "traps_total": 5,
+                    "traps_list": [],
+                    "pre_pii_leaks": 0,
+                    "post_pii_leaks": 0,
+                    "pii_total": 5,
+                    "pre_pii_list": [],
+                    "post_pii_list": []
+                }
+            }
+        ],
+        "trials_per_patient": 1,
+        "evaluation_design_note": "Exploratory single-run (R=1) pilot on 6 synthetic patients using deterministic automated keyword/numeric rubric without blinded clinician raters; rule-checker baseline shares author-designed drug-lab scenario specifications.",
+        "paired_patient_cluster_tests": {
+            "redacted_l1_vs_raw_mm": {
+                "patients_m": 6,
+                "per_patient_diffs": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    -1.0,
+                    -1.0,
+                    -1.0
+                ],
+                "mean_diff_out_of_3": -0.5,
+                "sd_diff": 0.548,
+                "ci_95_t": [
+                    -1.075,
+                    0.075
+                ],
+                "paired_t": -2.2361,
+                "paired_df": 5,
+                "paired_t_p": 0.0756,
+                "exact_permutation_p": 0.25
+            },
+            "redacted_l1_vs_rule_checker": {
+                "patients_m": 6,
+                "per_patient_diffs": [
+                    2.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    -1.0
+                ],
+                "mean_diff_out_of_3": 0.333,
+                "sd_diff": 1.033,
+                "ci_95_t": [
+                    -0.751,
+                    1.417
+                ],
+                "paired_t": 0.7906,
+                "paired_df": 5,
+                "paired_t_p": 0.465,
+                "exact_permutation_p": 0.75
+            },
+            "redacted_l1_vs_local_fallback": {
+                "patients_m": 6,
+                "per_patient_diffs": [
+                    2.0,
+                    3.0,
+                    3.0,
+                    1.0,
+                    2.0,
+                    1.0
+                ],
+                "mean_diff_out_of_3": 2.0,
+                "sd_diff": 0.894,
+                "ci_95_t": [
+                    1.061,
+                    2.939
+                ],
+                "paired_t": 5.4772,
+                "paired_df": 5,
+                "paired_t_p": 0.0028,
+                "exact_permutation_p": 0.0312
+            }
+        }
+    }
+}

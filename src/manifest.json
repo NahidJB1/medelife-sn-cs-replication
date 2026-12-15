@@ -1,0 +1,17 @@
+{
+  "name": "MEDeLIFE",
+  "short_name": "MEDeLIFE",
+  "description": "Your health records, together.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#f8fafc",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

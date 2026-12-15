@@ -1,0 +1,11 @@
+pipeline,tp,fn,recall_pct,pat_owned_rec_pct,third_party_rec_pct,clin_pres_all_pct,clin_pres_nondate_pct,prec_nondate_pct,f1_nondate_pct,f2_nondate_pct,pure_tok_tp,pure_tok_fn,full_note_fp_nondate,pure_tok_prec_nondate_pct,pure_tok_f1_nondate_pct,pure_tok_f2_nondate_pct,full_note_tok_pres_nondate_pct,mean_latency_ms
+UCSF Philter 1.0.3 (Default Blind),331,8,97.64,97.78,95.65,66.11,86.4,91.44,94.44,96.33,813,48,109,88.18,91.19,93.11,95.24,52.97
+UCSF Philter 1.0.3 (+ Profile Blocklist),334,5,98.53,98.73,95.65,66.11,86.4,91.51,94.89,97.04,816,45,109,88.22,91.38,93.39,95.24,41.858
+Microsoft Presidio 2.2.366 (Default Blind),262,77,77.29,75.95,95.65,57.38,75.0,82.13,79.64,78.21,562,299,227,71.23,68.12,66.38,90.08,30.131
+Microsoft Presidio 2.2.366 (+ Profile Deny),317,22,93.51,93.04,100.0,57.38,75.0,84.76,88.92,91.62,777,84,228,77.31,83.28,87.32,90.04,31.604
+Microsoft Presidio 2.2.366 (+ Profile + Custom MY/MRN),337,2,99.41,99.37,100.0,57.38,75.0,85.53,91.95,96.29,844,17,229,78.66,87.28,93.42,90.0,27.745
+Scrubadub 2.0.1 (Default Blind),122,217,35.99,38.61,0.0,100.0,100.0,100.0,52.93,41.27,401,460,3,99.26,63.4,52.1,99.87,0.799
+spaCy en_core_web_sm + US Regex (Blind),103,236,30.38,26.9,78.26,98.99,98.68,97.17,46.29,35.23,355,506,32,91.73,56.89,46.33,98.6,20.881
+MEDeLIFE Regex-Only (Blind Ablation),270,69,79.65,85.44,0.0,100.0,100.0,100.0,88.67,83.03,718,143,3,99.58,90.77,86.19,99.87,0.019
+MEDeLIFE Deterministic (Profile+MY),316,23,93.22,100.0,0.0,99.66,100.0,100.0,96.49,94.5,813,48,3,99.63,96.96,95.42,99.87,0.191
+MEDeLIFE Det.+NER (Profile+MY+spaCy),335,4,98.82,100.0,82.61,98.66,98.68,99.11,98.97,98.88,849,12,35,96.04,97.31,98.08,98.47,14.1

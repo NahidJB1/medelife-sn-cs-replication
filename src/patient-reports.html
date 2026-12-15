@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="js/safe-render.js?v=20261118d"></script>
+    <meta name="app-root" content="./">
+    <script src="js/api-client.js"></script>
+    <script src="js/dashboard-support.js?v=20261010"></script>
+    <link rel="stylesheet" href="css/dashboard-support.css?v=20261010">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Medical Records | MEDeLIFE</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/patient-reports.css?v=20261116h">
+    <script>
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.addEventListener('DOMContentLoaded', () => document.body.classList.add('dark-mode'));
+        }
+    </script>
+    <link rel="stylesheet" href="css/dark-mode.css?v=20261116h">
+    <link rel="stylesheet" href="css/site-foundation.css?v=20261118a">
+</head>
+<body>
+    <a class="site-skip-link" href="#main-content">Skip to content</a>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand" onclick="window.location.href='patient-dashboard'">
+            <svg class="brand-mark" width="30" height="30" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M 13 7 A 4 4 0 0 1 17 3 H 22 A 4 4 0 0 1 26 7 V 8.2 C 26 11.3 23.9 13.6 21.1 13.6 A 6.5 6.5 0 1 0 26.4 18.9 Q 26.7 18.5 27.6 18.5 H 33.2 A 3.8 3.8 0 0 1 37 22.3 V 23.2 A 3.8 3.8 0 0 1 33.2 27 H 27 V 33 A 4 4 0 0 1 23 37 H 17 A 4 4 0 0 1 13 33 V 27 H 7 A 4 4 0 0 1 3 23 V 17 A 4 4 0 0 1 7 13 H 13 V 7 Z" fill="#c43b35" />
+                <circle cx="20" cy="20" r="3.1" fill="#258354" />
+                <path d="M 20 20 L 27.5 12.5" fill="none" stroke="#258354" stroke-width="3" stroke-linecap="round" />
+                <path d="M 25.5 10.2 C 25.5 6.5 28.5 3.5 32.2 3.5 H 35.5 A 1.5 1.5 0 0 1 37 5 V 8.3 C 37 12 34 15 30.3 15 H 27 A 1.5 1.5 0 0 1 25.5 13.5 Z" fill="#258354" />
+            </svg>
+            <span class="brand-wordmark"><span class="brand-med">MED</span><span class="brand-e">e</span><span class="brand-life">LIFE</span></span>
+        </div>
+
+        <div class="nav-items">
+            <div class="nav-item" onclick="window.location.href='patient-dashboard'"><i class="fas fa-home"></i> Home</div>
+            <div class="nav-item" onclick="window.location.href='find-doctors'"><i class="fas fa-user-md"></i> Find Doctors</div>
+            <div class="nav-item" onclick="window.location.href='my-schedule'"><i class="fas fa-calendar-check"></i> My Schedule</div>
+            <div class="nav-item active" onclick="window.location.href='patient-reports'"><i class="fas fa-file-medical"></i> My Reports</div>
+            <div class="nav-item" onclick="window.location.href='community'"><i class="fas fa-users"></i> Community</div>
+        </div>
+
+        <div class="user-mini-profile" onclick="window.location.href='profile'">
+            <img id="sideAvatar" src="avatar-placeholder.svg" alt="Profile avatar" class="mini-avatar">
+            <div>
+                <h4 id="sideName" style="font-size: 0.9rem;">Patient</h4>
+                <p id="sideRole" style="font-size: 0.75rem; color: var(--gray);">Personal Account</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="main-content" tabindex="-1">
+        <header class="page-header-row">
+            <div class="page-header-left">
+                <button type="button" class="mobile-menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <div class="page-title">
+                    <h1>My Medical Records</h1>
+                    <p>Review clinical prescriptions, lab reports from doctors, and your personal health wallet.</p>
+                </div>
+            </div>
+            <div class="page-header-actions">
+                <a href="patient-dashboard" class="btn-back"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+                <button type="button" class="btn-secondary-outline" id="btnDocsPinModal" onclick="openDocsPinModal()"><i class="fas fa-key"></i> Privacy PIN <span class="pin-status-badge" id="docsPinBadge" hidden>Active</span></button>
+                <button type="button" class="btn-secondary-outline" onclick="switchReportTab('pharmacy')"><i class="fas fa-prescription-bottle-alt"></i> Share Rx</button>
+                <button type="button" class="btn-upload-primary" onclick="openUploadModal(event)"><i class="fas fa-cloud-upload-alt"></i> Quick Upload Record</button>
+            </div>
+        </header>
+
+        <section class="records-kpi-strip" aria-label="Medical records summary">
+            <button type="button" class="kpi-card" onclick="jumpToRecordFilter('all')">
+                <span class="kpi-icon total"><i class="fas fa-folder-open"></i></span>
+                <span class="kpi-meta">
+                    <span class="kpi-value" id="kpiTotalCount">0</span>
+                    <span class="kpi-label">Total Records</span>
+                </span>
+            </button>
+            <button type="button" class="kpi-card" onclick="jumpToRecordFilter('prescriptions')">
+                <span class="kpi-icon presc"><i class="fas fa-file-prescription"></i></span>
+                <span class="kpi-meta">
+                    <span class="kpi-value" id="kpiPrescCount">0</span>
+                    <span class="kpi-label">Prescriptions</span>
+                </span>
+            </button>
+            <button type="button" class="kpi-card" onclick="jumpToRecordFilter('reports')">
+                <span class="kpi-icon report"><i class="fas fa-vial"></i></span>
+                <span class="kpi-meta">
+                    <span class="kpi-value" id="kpiReportCount">0</span>
+                    <span class="kpi-label">Reports &amp; Labs</span>
+                </span>
+            </button>
+            <button type="button" class="kpi-card" onclick="switchReportTab('patient')">
+                <span class="kpi-icon upload"><i class="fas fa-cloud-upload-alt"></i></span>
+                <span class="kpi-meta">
+                    <span class="kpi-value" id="kpiUploadCount">0</span>
+                    <span class="kpi-label">My Uploads</span>
+                </span>
+            </button>
+        </section>
+
+        <div class="report-nav" role="tablist" aria-label="Medical record categories">
+            <button type="button" class="report-tab active" data-tab="doctor" onclick="switchReportTab('doctor')">
+                <i class="fas fa-user-md"></i> From Doctor <span class="tab-badge" id="tabCountDoctor">0</span>
+            </button>
+            <button type="button" class="report-tab" data-tab="patient" onclick="switchReportTab('patient')">
+                <i class="fas fa-file-upload"></i> My Uploads <span class="tab-badge" id="tabCountUploads">0</span>
+            </button>
+            <button type="button" class="report-tab" data-tab="pharmacy" onclick="switchReportTab('pharmacy')">
+                <i class="fas fa-prescription-bottle-alt"></i> Share with Pharmacy <span class="tab-badge" id="tabCountPharmacy">0</span>
+            </button>
+        </div>
+
+        <div class="records-toolbar" id="recordsToolbar">
+            <div class="records-search-box">
+                <i class="fas fa-search"></i>
+                <input type="search" id="recordsSearchInput" placeholder="Search by doctor, report type, or date..." oninput="filterRecordsBySearch()">
+                <button type="button" id="recordsSearchClear" class="records-search-clear" onclick="clearRecordsSearch()" aria-label="Clear search">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="records-subfilters" id="doctorSubFilters">
+                <button type="button" class="subfilter-pill active" data-subfilter="all" onclick="setDoctorSubFilter('all', this)">All</button>
+                <button type="button" class="subfilter-pill" data-subfilter="prescriptions" onclick="setDoctorSubFilter('prescriptions', this)">Prescriptions</button>
+                <button type="button" class="subfilter-pill" data-subfilter="reports" onclick="setDoctorSubFilter('reports', this)">Reports &amp; Tests</button>
+            </div>
+        </div>
+
+        <div id="doctorDocs" class="tab-content">
+            <section class="records-section-card" id="prescriptionsSection">
+                <div class="section-header-bar">
+                    <div>
+                        <h2 class="doc-category-title"><i class="fas fa-file-prescription" style="color:var(--secondary);"></i> Prescriptions</h2>
+                        <p class="section-subtitle">Digital Rx notes and prescription documents issued by your doctor</p>
+                    </div>
+                    <span class="section-count-pill" id="prescriptionsSectionCount">0 items</span>
+                </div>
+                <div id="list-prescriptions" class="doc-list"><p class="empty-state">Loading...</p></div>
+            </section>
+
+            <section class="records-section-card" id="docReportsSection">
+                <div class="section-header-bar">
+                    <div>
+                        <h2 class="doc-category-title reports-accent"><i class="fas fa-vial" style="color:#2563EB;"></i> Medical Reports &amp; Lab Results</h2>
+                        <p class="section-subtitle">Diagnostic tests, imaging scans, and clinician-uploaded reports</p>
+                    </div>
+                    <span class="section-count-pill" id="docReportsSectionCount">0 items</span>
+                </div>
+                <div id="list-doc-reports" class="doc-list"><p class="empty-state">Loading...</p></div>
+            </section>
+        </div>
+
+        <div id="patientDocs" class="tab-content" style="display: none;">
+            <section class="records-section-card">
+                <div class="section-header-bar">
+                    <div>
+                        <h2 class="doc-category-title uploads-accent"><i class="fas fa-folder-open" style="color:var(--primary);"></i> My Uploaded Files</h2>
+                        <p class="section-subtitle">Select a Document Type (Blood Test, X-Ray, Prescription, etc.) when adding a record</p>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                        <span class="section-count-pill" id="uploadsSectionCount">0 items</span>
+                        <button type="button" class="btn-upload-primary" onclick="openUploadModal(event)"><i class="fas fa-cloud-upload-alt"></i> Upload Document</button>
+                    </div>
+                </div>
+                <div id="list-my-uploads" class="doc-list"><p class="empty-state">Loading...</p></div>
+            </section>
+        </div>
+
+        <div id="pharmacyShareDocs" class="tab-content" style="display: none;">
+            <div class="rx-share-grid">
+                <div class="rx-share-card">
+                    <h3><i class="fas fa-key"></i> Generate Rx Access Code</h3>
+                    <p>Share an 8-character pickup code with any verified MEDeLIFE pharmacy counter. You can revoke access anytime.</p>
+                    <div class="rx-share-fields">
+                        <label for="shareCodeReportSelect">Prescription Scope</label>
+                        <select id="shareCodeReportSelect" class="rx-select">
+                            <option value="">All My Prescriptions</option>
+                        </select>
+                        <label for="shareCodeTtlSelect">Valid For</label>
+                        <select id="shareCodeTtlSelect" class="rx-select">
+                            <option value="24">24 Hours (One-Day Pickup)</option>
+                            <option value="168">7 Days</option>
+                            <option value="720">30 Days</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn-rx-primary" onclick="createRxCodeShare()"><i class="fas fa-plus-circle"></i> Generate Rx Code</button>
+                    <div id="generatedRxCodeBanner" class="rx-code-banner" style="display:none;"></div>
+                </div>
+
+                <div class="rx-share-card">
+                    <h3><i class="fas fa-clinic-medical"></i> Authorize Verified Pharmacy</h3>
+                    <p>Directly allow a verified pharmacy to look up your prescriptions by your email or name without needing a code.</p>
+                    <div class="rx-share-fields">
+                        <label for="sharePharmacySelect">Verified Pharmacy</label>
+                        <select id="sharePharmacySelect" class="rx-select">
+                            <option value="">Loading verified pharmacies...</option>
+                        </select>
+                        <label for="shareDirectReportSelect">Prescription Scope</label>
+                        <select id="shareDirectReportSelect" class="rx-select">
+                            <option value="">All My Prescriptions</option>
+                        </select>
+                        <label for="shareDirectTtlSelect">Valid For</label>
+                        <select id="shareDirectTtlSelect" class="rx-select">
+                            <option value="168">7 Days</option>
+                            <option value="720">30 Days</option>
+                            <option value="24">24 Hours</option>
+                        </select>
+                    </div>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                        <button type="button" class="btn-rx-primary" onclick="createDirectPharmacyShare()"><i class="fas fa-check-circle"></i> Authorize Pharmacy</button>
+                        <a href="find-pharmacies" class="rx-dir-link">Browse Pharmacies <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <section class="records-section-card">
+                <div class="section-header-bar">
+                    <div>
+                        <h2 class="doc-category-title"><i class="fas fa-shield-alt" style="color:var(--secondary);"></i> Active &amp; Recent Pharmacy Authorizations</h2>
+                        <p class="section-subtitle">Manage pickup codes and verified pharmacy permissions</p>
+                    </div>
+                </div>
+                <div id="list-pharmacy-shares" class="doc-list"><p class="empty-state">Loading authorizations...</p></div>
+            </section>
+        </div>
+
+        <div class="modal-overlay" id="dashboardModal">
+            <div class="dashboard-modal">
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+                <div id="modalContent"></div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="documentViewerModal">
+            <div class="dashboard-modal">
+                <span class="close-modal" onclick="closeDocViewer()">&times;</span>
+                <div id="docViewerContent"></div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast-box"><i class="fas fa-info-circle"></i> <span id="toast-msg">Notification</span></div>
+
+    <script src="js/vendor/pdf.min.js" defer></script>
+    <script src="js/patient-reports.js?v=20261118a"></script>
+
+    <button type="button" class="ai-fab" onclick="generateSmartSummary()" title="Generate AI Summary">
+        <i class="fas fa-magic"></i>
+    </button>
+
+    <div class="ai-modal-overlay" id="aiModal">
+        <div class="ai-card">
+            <span class="close-modal" onclick="document.getElementById('aiModal').classList.remove('active')">&times;</span>
+            <h3><i class="fas fa-robot"></i> Smart Summary</h3>
+            <div id="aiSummaryContent" class="ai-content"></div>
+            <button type="button" class="list-btn" onclick="document.getElementById('aiModal').classList.remove('active')"
+                    style="background:#F3F4F6; color:#374151; width:100%; margin-top:20px; padding:12px;">Close</button>
+        </div>
+    </div>
+</body>
+</html>

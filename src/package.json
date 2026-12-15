@@ -1,0 +1,20 @@
+{
+  "name": "medelife",
+  "version": "1.0.0",
+  "description": "MEDeLIFE PHP platform and community",
+  "scripts": {
+    "test": "playwright test",
+    "test:security": "playwright test tests/security.spec.cjs",
+    "test:ui": "playwright test tests/community.spec.cjs",
+    "test:unit": "php tests/unit.php"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@babel/parser": "^8.0.5",
+    "@playwright/test": "^1.63.0"
+  },
+  "private": true
+}

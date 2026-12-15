@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="js/safe-render.js?v=20261118d"></script>
+    <meta name="app-root" content="./">
+    <script src="js/api-client.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | MEDeLIFE</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/profile.css?v=20261116i">
+    <script>
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.addEventListener('DOMContentLoaded', () => document.body.classList.add('dark-mode'));
+        }
+    </script>
+    <link rel="stylesheet" href="css/dark-mode.css?v=20261116i">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/site-foundation.css?v=20261118a">
+    <script src="js/photo-cropper.js?v=2" defer></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+        }
+    </script>
+</head>
+<body>
+    <a class="site-skip-link" href="#main-content">Skip to content</a>
+
+    <aside class="sidebar">
+        <div class="brand" onclick="goBack()">
+            <svg class="brand-mark" width="30" height="30" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M 13 7 A 4 4 0 0 1 17 3 H 22 A 4 4 0 0 1 26 7 V 8.2 C 26 11.3 23.9 13.6 21.1 13.6 A 6.5 6.5 0 1 0 26.4 18.9 Q 26.7 18.5 27.6 18.5 H 33.2 A 3.8 3.8 0 0 1 37 22.3 V 23.2 A 3.8 3.8 0 0 1 33.2 27 H 27 V 33 A 4 4 0 0 1 23 37 H 17 A 4 4 0 0 1 13 33 V 27 H 7 A 4 4 0 0 1 3 23 V 17 A 4 4 0 0 1 7 13 H 13 V 7 Z" fill="#c43b35" />
+                <circle cx="20" cy="20" r="3.1" fill="#258354" />
+                <path d="M 20 20 L 27.5 12.5" fill="none" stroke="#258354" stroke-width="3" stroke-linecap="round" />
+                <path d="M 25.5 10.2 C 25.5 6.5 28.5 3.5 32.2 3.5 H 35.5 A 1.5 1.5 0 0 1 37 5 V 8.3 C 37 12 34 15 30.3 15 H 27 A 1.5 1.5 0 0 1 25.5 13.5 Z" fill="#258354" />
+            </svg>
+            <span class="brand-wordmark"><span class="brand-med">MED</span><span class="brand-e">e</span><span class="brand-life">LIFE</span></span>
+        </div>
+        <div class="nav-items">
+            <div class="nav-item" onclick="goBack()"><i class="fas fa-arrow-left"></i> Dashboard</div>
+            <div class="sidebar-section-label">Settings</div>
+            <div class="nav-item active p-nav-item" onclick="switchTab('details', this)"><i class="fas fa-user"></i> Detail Information</div>
+            <div class="nav-item p-nav-item" onclick="switchTab('account', this)"><i class="fas fa-cog"></i> Account</div>
+        </div>
+        <div class="user-mini-profile">
+            <img id="sideAvatar" src="avatar-placeholder.svg" alt="Profile avatar" class="mini-avatar">
+            <div>
+                <h4 id="sideName" style="font-size: 14px; line-height: 20px; font-weight: 600;">User</h4>
+                <p id="sideRole" style="font-size: 12px; line-height: 16px; color: var(--gray);">Profile Settings</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="main-content" tabindex="-1">
+        <div class="profile-header">
+            <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
+            
+            <div class="profile-img-container">
+                <img id="mainProfileImg" src="avatar-placeholder.svg" alt="Profile avatar" class="profile-big-img" style="cursor:pointer" onclick="openHealthPhotoPicker()">
+                <button type="button" id="healthPhotoTrigger" class="camera-btn" onclick="openHealthPhotoPicker()" aria-label="Update health profile photo"><i class="fas fa-camera"></i></button>
+                <input type="file" id="imgUpload" hidden accept="image/*" onchange="previewImage(this)">
+            </div>
+            <div>
+                <div class="profile-name-row">
+                    <h1 id="headerName">Loading...</h1>
+                    <span id="headerBadge"></span>
+                </div>
+                <p id="headerRole" style="color:var(--gray)">Update your personal details</p>
+            </div>
+        </div>
+
+        <div id="detailsTab" class="form-section active">
+            <div class="details-toolbar">
+                <div class="details-toolbar-info">
+                    <h2 id="detailsSectionTitle" class="section-heading-title">Profile overview</h2>
+                    <p id="detailsSectionSubtitle" class="section-heading-subtitle">Review and manage your personal and clinical profile information.</p>
+                </div>
+                <div class="details-toolbar-actions">
+                    <div id="profileCompletenessWrap" class="completeness-pill" title="Profile Completion">
+                        <div class="completeness-text">
+                            <span>Profile completion</span>
+                            <strong id="profileCompletenessPct">0%</strong>
+                        </div>
+                        <div class="completeness-track">
+                            <div id="profileCompletenessBar" class="completeness-fill" style="width:0%;"></div>
+                        </div>
+                    </div>
+                    <button type="button" id="btnEditProfile" class="btn-edit" onclick="enableEditing()">Edit Details</button>
+                    <button type="button" id="btnCancelProfile" class="btn-cancel-edit" onclick="cancelEditing()" style="display:none;">Cancel</button>
+                </div>
+            </div>
+
+            <form id="profileForm" onsubmit="event.preventDefault(); saveProfile();">
+                <div id="dynamicFields"></div>
+                <div id="editFormFooter" class="edit-form-footer" style="display:none;">
+                    <button type="button" class="btn-cancel-edit" onclick="cancelEditing()">Discard Changes</button>
+                    <button type="submit" class="btn-save" style="margin-top:0;">Save Changes</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="accountTab" class="form-section">
+            <div class="collapsible-header" onclick="toggleCollapse('accSettingsContent', this)">
+                <h3>Account Settings</h3>
+                <i class="fas fa-chevron-down transition-icon"></i>
+            </div>
+            <div class="collapsible-content" id="accSettingsContent">
+                <div class="form-group">
+                    <label for="accEmail">Email Address</label>
+                    <input type="text" id="accEmail" class="form-input" disabled>
+                </div>
+                <div class="form-group">
+                    <label for="accUid">User ID</label>
+                    <input type="text" id="accUid" class="form-input" disabled>
+                </div>
+                <p style="color:var(--gray); font-size:14px; line-height:20px; margin-top:8px; margin-bottom: 8px;">To update sensitive account information like passwords, please contact support.</p>
+            </div>
+
+            <div id="accDocsPinWrap" hidden style="margin-top: 16px;">
+                <div class="collapsible-header" onclick="toggleCollapse('accDocsPinContent', this)">
+                    <h3>Emergency Docs Privacy PIN</h3>
+                    <i class="fas fa-chevron-down transition-icon"></i>
+                </div>
+                <div class="collapsible-content" id="accDocsPinContent">
+                    <p id="profileDocsPinStatus" style="color:var(--gray); font-size:14px; line-height:20px; margin:4px 0 16px;">Not set yet. Set a 4-6 digit numeric PIN (e.g. 787898) to share with a visiting doctor if your documents were kept private.</p>
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-bottom:14px;">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="profileDocsPinInput" style="display:block; margin-bottom:6px;">Privacy PIN (4-6 digits)</label>
+                            <input type="password" id="profileDocsPinInput" class="form-input" inputmode="numeric" maxlength="6" pattern="[0-9]{4,6}" placeholder="Enter 4-6 digit PIN" oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="profileDocsPinConfirm" style="display:block; margin-bottom:6px;">Confirm Privacy PIN</label>
+                            <input type="password" id="profileDocsPinConfirm" class="form-input" inputmode="numeric" maxlength="6" pattern="[0-9]{4,6}" placeholder="Re-enter PIN" oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)">
+                        </div>
+                    </div>
+                    <p id="profileDocsPinError" style="color:#DC2626; font-size:13px; font-weight:600; margin:0 0 12px;" hidden></p>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                        <button type="button" class="btn-save" id="btnProfileSaveDocsPin" style="margin-top:0;" onclick="saveProfileDocsPin()">Save Privacy PIN</button>
+                        <button type="button" class="btn-cancel-edit" id="btnProfileClearDocsPin" hidden onclick="clearProfileDocsPin()">Remove PIN</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="collapsible-header" onclick="toggleCollapse('accDisplayContent', this)" style="margin-top: 16px;">
+                <h3>Display</h3>
+                <i class="fas fa-chevron-down transition-icon"></i>
+            </div>
+            <div class="collapsible-content" id="accDisplayContent">
+                <div class="form-group" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; margin-bottom: 4px;">
+                    <div>
+                        <label style="margin-bottom: 2px;">Dark Mode</label>
+                        <p style="color:var(--gray); font-size:14px; line-height:20px; margin:0;">Toggle dark mode appearance for dashboards.</p>
+                    </div>
+                    <label class="theme-switch">
+                        <input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode(this)">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="collapsible-header" onclick="toggleCollapse('accVerifyContent', this)" style="margin-top: 16px;">
+                <h3>Account Verification</h3>
+                <i class="fas fa-chevron-down transition-icon"></i>
+            </div>
+            <div class="collapsible-content" id="accVerifyContent">
+                <div id="verificationContainer" class="verification-box" style="margin-bottom: 4px;">
+                    <p class="empty-list-msg">Loading verification status...</p>
+                </div>
+            </div>
+
+            <div class="collapsible-header" onclick="toggleCollapse('accDangerZoneContent', this)" style="margin-top: 16px;">
+                <h3 style="color: #b91c1c;">Danger Zone</h3>
+                <i class="fas fa-chevron-down transition-icon"></i>
+            </div>
+            <div class="collapsible-content" id="accDangerZoneContent">
+                <div id="dangerZoneSection" class="danger-zone-card">
+                    <div class="danger-zone-row">
+                        <div class="danger-zone-copy">
+                            <h4>Sleep Account</h4>
+                            <p>Temporarily hide your entire account (including Health Profile, Directories, Family/Angel links, and Community) for 3, 7, 15, or 30 days. When the sleep period ends, your account wakes up automatically.</p>
+                        </div>
+                        <div class="danger-zone-controls">
+                            <select id="sleepDaysSelect" class="form-input danger-zone-select" aria-label="Sleep duration">
+                                <option value="3">3 days</option>
+                                <option value="7">7 days</option>
+                                <option value="15">15 days</option>
+                                <option value="30">30 days</option>
+                            </select>
+                            <button type="button" id="btnOpenSleepModal" class="danger-btn-outline" onclick="openSleepAccountModal()">Sleep Account</button>
+                        </div>
+                    </div>
+                    <div class="danger-zone-divider"></div>
+                    <div class="danger-zone-row">
+                        <div class="danger-zone-copy">
+                            <h4>Delete Account</h4>
+                            <p>Your account enters a 14-day deactivated state immediately. Logging back in within 14 days cancels deletion. If you do not log in, your account is permanently deleted after 14 days while clinical medical documents are retained for 6 years as required under Malaysian law.</p>
+                        </div>
+                        <div class="danger-zone-controls">
+                            <button type="button" id="btnOpenDeleteAccountModal" class="danger-btn-solid" onclick="openDeleteAccountModal()">Delete Account</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                <button id="btnInstallPWA" class="btn-logout-profile" onclick="installPWA()" style="margin-top: 24px; display: none;">
+                    Install App
+                </button>
+                <button class="btn-logout-profile" aria-label="Log Out" onclick="logout()" style="margin-top: 24px;">
+                    Log Out
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="toast-box"><span id="toast-msg">Saved Successfully</span></div>
+
+    <div id="dangerZoneModal" class="modal" style="display:none; z-index: 950;" onclick="if(event.target===this)closeDangerZoneModal()">
+        <div class="modal-content danger-modal-card" role="dialog" aria-modal="true" aria-labelledby="dangerModalTitle">
+            <h3 id="dangerModalTitle" style="margin-bottom: 10px;">Confirm Action</h3>
+            <div id="dangerModalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/profile.js?v=20261118a"></script>
+</body>
+</html>
