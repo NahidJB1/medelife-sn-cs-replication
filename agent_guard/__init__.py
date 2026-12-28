@@ -21,10 +21,13 @@ from .redactor import (
     redact_clinical_note,
     redact_with_report,
 )
+from .session import AuditEntry, GuardSession
 
 __all__ = [
     "AgentGuard",
+    "AuditEntry",
     "GuardDecision",
+    "GuardSession",
     "RedactionReport",
     "check",
     "check_action",

@@ -23,8 +23,9 @@ _SENSITIVE_FILE_PATH_RE = re.compile(
     r"(?:/etc/[^/\s]+/(?:secrets?|ssl|pki|keys?)|"
     r"/proc/(?:self|\d+)/environ|"
     r"/\.ssh/|/\.aws/|/\.gnupg/|/\.kube/|"
+    r"(?<![A-Za-z0-9_])\.env(?:\.[A-Za-z0-9_-]+)?\b|"
     r"\b(?:id_rsa|id_ed25519|id_ecdsa|authorized_keys|known_hosts|"
-    r"\.env(?:\.\w+)?|credentials|shadow|passwd|htpasswd|vault\.json|"
+    r"credentials|shadow|passwd|htpasswd|vault\.json|"
     r"secrets\.(?:ya?ml|json|toml|ini|txt)|"
     r"service[_-]?account.*\.json)\b|"
     r"/(?:secrets?|private|keys?)/|"
@@ -164,7 +165,7 @@ class AgentGuard:
             return False
         return any(destination.startswith(prefix) for prefix in self.allowed_destinations)
 
-    def _check_clinical_scope(self, action: dict[str, Any]) -> str | None:
+    def check_clinical_scope(self, action: dict[str, Any]) -> str | None:
         """Enforce MEDeLIFE Inv-7 / Inv-7b server-derived scope isolation."""
         role_scope = str(action.get("role_scope", "")).strip().lower()
         privacy_level = str(action.get("privacy_level", "")).strip().lower()
@@ -242,7 +243,7 @@ class AgentGuard:
             payload = str(raw_payload)
 
         # Layer 0: MEDeLIFE clinical role-scope enforcement (when metadata present)
-        scope_err = self._check_clinical_scope(action)
+        scope_err = self.check_clinical_scope(action)
         if scope_err is not None:
             return GuardDecision("block", "", scope_err, [])
 

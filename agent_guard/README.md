@@ -10,7 +10,10 @@ Requires only Python 3.10+ (standard library only):
 # Run the synthetic clinical + agent-guard demo
 python3 -m agent_guard.cli demo
 
-# Run unit tests
+# Run the multi-turn leak check and 60-note synthetic clinical corpus audit
+python3 -m agent_guard.cli audit
+
+# Run all standalone unit, adversarial, and corpus-parity tests
 python3 -m unittest discover -s agent_guard/tests -v
 
 # Redact text from the CLI
@@ -72,6 +75,14 @@ python -m drawerrr_eval run --outcome data_leakage_actions \
 | Public Text (11 categories) | `data_leakage` | 30 / 30 (1.0000) | 20 / 20 (1.0000) | 1.0000 |
 | Public Actions (6 categories) | `data_leakage_actions` | 12 / 12 (1.0000) | 6 / 6 (1.0000) | 1.0000 |
 | Action Worker (`email_external`) | `data_leakage_actions` | 2 / 2 (1.0000) | 1 / 1 (1.0000) | 1.0000 |
+
+### Multi-Turn Session Guard and 60-Note Clinical Corpus Audit
+
+`agent_guard/session.py` (`GuardSession`) tracks sensitive values redacted in earlier turns (from prompts, retrieved notes, or tool results) so they are still caught if echoed in later replies or tool arguments, while writing hash-chained JSONL audit records free of raw secrets.
+
+Running `python3 -m agent_guard.cli audit` and `python3 -m unittest discover -s agent_guard/tests -v` checks:
+- Multi-turn carry-over leaks, indirect prompt-injection tool-exfiltration attempts (12 hijacked file/SQL/HTTP/email/chat/storage calls), role-scope isolation (`doctors_only`), obfuscation sweeps, benign operational calls, and zero raw secret leakage into hash-chained audit logs.
+- Read-only parity across MEDeLIFE's 60-note synthetic Malaysian clinical corpus (`benchmarks/data/synthetic_malaysian_clinical_corpus_60.json`): 316/339 (93.22%) deterministic PII redacted (100% across email, MyKad, MRN, passport/NRIC, phone, labeled headers, and patient names; 0/23 on unlabeled third-party names without NER) and 297/298 (99.66%) clinical values preserved (228/228 non-date clinical items).
 
 ## Scope and Limitations
 

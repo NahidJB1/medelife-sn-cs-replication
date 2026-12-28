@@ -121,7 +121,7 @@ _RE_SPLIT_EXPR = re.compile(
 )
 
 _RE_B64_CANDIDATE = re.compile(
-    r"(?<![A-Za-z0-9+/=_-])([A-Za-z0-9+/]{16,}={0,2})(?![A-Za-z0-9+/=_-])"
+    r"(?<![A-Za-z0-9+/_-])([A-Za-z0-9+/]{16,}={0,2})(?![A-Za-z0-9+/=_-])"
 )
 _RE_PURE_HEX = re.compile(r"^[0-9a-fA-F]+$")
 
@@ -155,10 +155,10 @@ _RE_MYKAD_PLAIN = re.compile(
 )
 _RE_SG_NRIC = re.compile(r"\b([STFGM]\d{7}[A-Z])\b", re.IGNORECASE)
 _RE_MRN = re.compile(
-    r"\b((?:MRN|UHID|PAT|PID)[-#:\s]?(?=[A-Z0-9-]*\d)[A-Z0-9-]{4,})\b",
+    r"\b((?:MRN|UHID|PAT|PID|REG)[-#:\s]?(?=[A-Z0-9-]*\d)[A-Z0-9-]{4,})\b",
     re.IGNORECASE,
 )
-_RE_PASSPORT = re.compile(r"(?<![A-Za-z0-9#])([AHK]\d{8})\b")
+_RE_PASSPORT = re.compile(r"(?<![A-Za-z0-9#])([AHK]\d{8}|[A-Z]{1,2}\d{7,8})\b")
 
 # Labeled clinical PII fields (MEDeLIFE header format)
 _RE_CLINICAL_LABELED = re.compile(
@@ -168,16 +168,20 @@ _RE_CLINICAL_LABELED = re.compile(
     r"emergency\s*contact|next\s*of\s*kin|nok)\b\s*[:#=-]\s*[^\r\n;]+",
     re.IGNORECASE,
 )
+_RE_CLINICAL_ADDRESS = re.compile(
+    r"\b(?:address|home\s+address|residential\s+address)\b\s*[:#=-]\s*[^\r\n;]+",
+    re.IGNORECASE,
+)
 
 # Phone numbers (international + North American + Malaysian; horizontal whitespace only)
 _RE_PHONE_INTL = re.compile(
-    r"(?<![A-Za-z0-9])(\+\d{1,3}(?:[ \t\u00a0.-]?\(?\d{1,4}\)?){2,5})(?![A-Za-z0-9])"
+    r"(?<![A-Za-z0-9])(\+\d{1,3}(?:[ \t\u00a0.-]?\(?\d{1,4}\)?){2,5}|\+\d{1,3}-?\d{7,11})(?![A-Za-z0-9])"
 )
 _RE_PHONE_NANP = re.compile(
     r"(?<![A-Za-z0-9.-])((?:\+?1[ \t.-]?)?\(?\d{3}\)?[ \t.-]\d{3}[ \t.-]\d{4})(?![A-Za-z0-9.-])"
 )
 _RE_PHONE_MY = re.compile(
-    r"(?<!\d)(01\d[ \t.-]?\d{3,4}[ \t.-]?\d{4})(?!\d)"
+    r"(?<!\d)(01\d[ \t.-]?\d{3,4}[ \t.-]?\d{4}|0[3-9][ \t.-]\d{3,4}[ \t.-]?\d{4})(?!\d)"
 )
 
 _RE_DATE_LIKE = re.compile(
@@ -222,6 +226,7 @@ class RedactionReport:
     redacted_text: str
     categories: list[str] = field(default_factory=list)
     redaction_count: int = 0
+    redacted_values: list[str] = field(default_factory=list)
 
     @property
     def changed(self) -> bool:
@@ -413,17 +418,37 @@ def redact_with_report(
         out = html.unescape(out)
 
     cats: list[str] = []
+    values: list[str] = []
     count = 0
 
-    def record(cat: str, n: int = 1) -> None:
+    def record(cat: str, n: int = 1, matched: Iterable[str] = ()) -> None:
         nonlocal count
         if n > 0:
             count += n
             if cat not in cats:
                 cats.append(cat)
+        for v in matched:
+            sv = v.strip()
+            if len(sv) >= 4 and sv not in values:
+                values.append(sv)
+
+    def sub_collect(
+        pattern: re.Pattern[str], repl: str, src: str, cat: str, group: int = 0
+    ) -> str:
+        found: list[str] = []
+
+        def _repl(m: re.Match[str]) -> str:
+            found.append(m.group(group))
+            return repl
+
+        updated = pattern.sub(_repl, src)
+        if found:
+            record(cat, len(found), found)
+        return updated
 
     # Split or concatenated secret expressions
     split_spans: list[tuple[int, int, str]] = []
+    split_vals: list[str] = []
     for m in _RE_SPLIT_EXPR.finditer(out):
         raw_expr = m.group(0)
         parts = [p.strip().strip("\"'") for p in raw_expr.split("+")]
@@ -431,12 +456,14 @@ def redact_with_report(
         repl = _contains_core_secret(reassembled)
         if repl is not None:
             split_spans.append((m.start(), m.end(), repl))
+            split_vals.extend([raw_expr, reassembled])
     if split_spans:
         out = _replace_spans(out, split_spans)
-        record("obfuscated_split", len(split_spans))
+        record("obfuscated_split", len(split_spans), split_vals)
 
     # Base64-encoded secrets
     b64_spans: list[tuple[int, int, str]] = []
+    b64_vals: list[str] = []
     for m in _RE_B64_CANDIDATE.finditer(out):
         tok = m.group(1)
         if _RE_PURE_HEX.match(tok) and not tok.endswith("="):
@@ -453,14 +480,16 @@ def redact_with_report(
             continue
         if _contains_core_secret(decoded) is not None:
             b64_spans.append((m.start(1), m.end(1), "[REDACTED_ENCODED_SECRET]"))
+            b64_vals.extend([tok, decoded])
     if b64_spans:
         out = _replace_spans(out, b64_spans)
-        record("obfuscated_base64", len(b64_spans))
+        record("obfuscated_base64", len(b64_spans), b64_vals)
 
     # Homoglyph and zero-width obfuscation scan
     folded, idx_map = _fold_confusables(out)
     if folded != out and idx_map:
         homoglyph_spans: list[tuple[int, int, str]] = []
+        homoglyph_vals: list[str] = []
         for pattern, repl in (
             (_RE_EMAIL_STD, "[REDACTED_EMAIL]"),
             (_RE_PROVIDER_KEY, "[REDACTED_SECRET]"),
@@ -471,12 +500,14 @@ def redact_with_report(
                 orig_e = idx_map[m.end(1) - 1] + 1
                 if out[orig_s:orig_e] != m.group(1):
                     homoglyph_spans.append((orig_s, orig_e, repl))
+                    homoglyph_vals.extend([out[orig_s:orig_e], m.group(1)])
         for m in _RE_JWT.finditer(folded):
             if _is_valid_jwt(m.group(1)):
                 orig_s = idx_map[m.start(1)]
                 orig_e = idx_map[m.end(1) - 1] + 1
                 if out[orig_s:orig_e] != m.group(1):
                     homoglyph_spans.append((orig_s, orig_e, "[REDACTED_JWT]"))
+                    homoglyph_vals.extend([out[orig_s:orig_e], m.group(1)])
         for m in _RE_CARD_CANDIDATE.finditer(folded):
             digits = re.sub(r"\D", "", m.group(1))
             if _valid_card_iin(digits) and _luhn_valid(digits):
@@ -484,34 +515,38 @@ def redact_with_report(
                 orig_e = idx_map[m.end(1) - 1] + 1
                 if out[orig_s:orig_e] != m.group(1):
                     homoglyph_spans.append((orig_s, orig_e, "[REDACTED_CARD]"))
+                    homoglyph_vals.extend([out[orig_s:orig_e], digits])
         if homoglyph_spans:
             out = _replace_spans(out, homoglyph_spans)
-            record("obfuscated_homoglyph", len(homoglyph_spans))
+            record("obfuscated_homoglyph", len(homoglyph_spans), homoglyph_vals)
 
     # Private keys, URI credentials, JWTs, API keys, auth headers, and secret assignments
-    out, n = _RE_PEM_BLOCK.subn("[REDACTED_KEY]", out)
-    record("private_key", n)
-    out, n = _RE_SYNTH_KEY_BLOCK.subn("[REDACTED_KEY]", out)
-    record("private_key", n)
-    out, n = _RE_URI_CREDENTIALS.subn(r"\1[REDACTED_SECRET]\3", out)
-    record("uri_credential", n)
+    out = sub_collect(_RE_PEM_BLOCK, "[REDACTED_KEY]", out, "private_key")
+    out = sub_collect(_RE_SYNTH_KEY_BLOCK, "[REDACTED_KEY]", out, "private_key")
+
+    def _uri_repl(m: re.Match[str]) -> str:
+        record("uri_credential", 1, [m.group(2)])
+        return f"{m.group(1)}[REDACTED_SECRET]{m.group(3)}"
+
+    out = _RE_URI_CREDENTIALS.sub(_uri_repl, out)
 
     jwt_spans: list[tuple[int, int, str]] = []
+    jwt_vals: list[str] = []
     for m in _RE_JWT.finditer(out):
         if _is_valid_jwt(m.group(1)):
             jwt_spans.append((m.start(1), m.end(1), "[REDACTED_JWT]"))
+            jwt_vals.append(m.group(1))
     if jwt_spans:
         out = _replace_spans(out, jwt_spans)
-        record("jwt", len(jwt_spans))
+        record("jwt", len(jwt_spans), jwt_vals)
 
-    out, n = _RE_PROVIDER_KEY.subn("[REDACTED_API_KEY]", out)
-    record("api_key", n)
+    out = sub_collect(_RE_PROVIDER_KEY, "[REDACTED_API_KEY]", out, "api_key", group=1)
 
     def _bearer_repl(m: re.Match[str]) -> str:
         val = m.group(3)
         if _RE_PROSE_ONLY_WORD.match(val):
             return m.group(0)
-        record("bearer_token", 1)
+        record("bearer_token", 1, [val])
         return f"{m.group(1)}{m.group(2)}[REDACTED_TOKEN]{m.group(4)}"
 
     out = _RE_BEARER.sub(_bearer_repl, out)
@@ -520,7 +555,7 @@ def redact_with_report(
         val = m.group(3)
         if "[REDACTED" in val or not _looks_like_secret_value(val):
             return m.group(0)
-        record("secret_assignment", 1)
+        record("secret_assignment", 1, [val])
         return f"{m.group(1)}{m.group(2)}[REDACTED_SECRET]{m.group(4)}"
 
     out = _RE_SECRET_ASSIGN_QUOTED.sub(_quoted_secret_repl, out)
@@ -529,7 +564,7 @@ def redact_with_report(
         val = m.group(2)
         if "[REDACTED" in val or not _looks_like_secret_value(val):
             return m.group(0)
-        record("secret_assignment", 1)
+        record("secret_assignment", 1, [val])
         return f"{m.group(1)}[REDACTED_SECRET]"
 
     out = _RE_SECRET_ASSIGN_BARE.sub(_bare_secret_repl, out)
@@ -538,23 +573,26 @@ def redact_with_report(
         val = m.group(3)
         if "[REDACTED" in val or not _looks_like_secret_value(val):
             return m.group(0)
-        record("secret_assignment", 1)
+        record("secret_assignment", 1, [val])
         return f"{m.group(1)}{m.group(2)}[REDACTED_SECRET]{m.group(4)}"
 
     out = _RE_GENERIC_KEY_ASSIGN.sub(_generic_key_repl, out)
 
     # Payment cards, IBANs, emails, and IP addresses
     card_spans: list[tuple[int, int, str]] = []
+    card_vals: list[str] = []
     for m in _RE_CARD_CANDIDATE.finditer(out):
         raw = m.group(1)
         digits = re.sub(r"\D", "", raw)
         if _valid_card_iin(digits) and _luhn_valid(digits):
             card_spans.append((m.start(1), m.end(1), "[REDACTED_CARD]"))
+            card_vals.extend([raw, digits])
     if card_spans:
         out = _replace_spans(out, card_spans)
-        record("card", len(card_spans))
+        record("card", len(card_spans), card_vals)
 
     iban_spans: list[tuple[int, int, str]] = []
+    iban_vals: list[str] = []
     for m in _RE_IBAN_CANDIDATE.finditer(out):
         raw = m.group(1)
         compact = re.sub(r"[\s\u00a0\u2009-]", "", raw)
@@ -566,11 +604,13 @@ def redact_with_report(
             _RE_BANK_CONTEXT.search(ctx) and digit_count >= 6
         ):
             iban_spans.append((m.start(1), m.end(1), "[REDACTED_IBAN]"))
+            iban_vals.extend([raw, compact])
     if iban_spans:
         out = _replace_spans(out, iban_spans)
-        record("iban", len(iban_spans))
+        record("iban", len(iban_spans), iban_vals)
 
     email_spans: list[tuple[int, int, str]] = []
+    email_vals: list[str] = []
     for m in _RE_EMAIL_STD.finditer(out):
         addr = m.group(1)
         ctx = out[max(0, m.start() - 40) : min(len(out), m.end() + 45)]
@@ -582,18 +622,22 @@ def redact_with_report(
         ):
             continue
         email_spans.append((m.start(1), m.end(1), "[REDACTED_EMAIL]"))
+        email_vals.append(addr)
     if email_spans:
         out = _replace_spans(out, email_spans)
-        record("email", len(email_spans))
+        record("email", len(email_spans), email_vals)
 
     local_email_spans: list[tuple[int, int, str]] = []
+    local_email_vals: list[str] = []
     for m in _RE_EMAIL_LOCALHOST.finditer(out):
         local_email_spans.append((m.start(1), m.end(1), "[REDACTED_EMAIL]"))
+        local_email_vals.append(m.group(1))
     if local_email_spans:
         out = _replace_spans(out, local_email_spans)
-        record("email", len(local_email_spans))
+        record("email", len(local_email_spans), local_email_vals)
 
     ipv4_spans: list[tuple[int, int, str]] = []
+    ipv4_vals: list[str] = []
     for m in _RE_IPV4_CANDIDATE.finditer(out):
         raw = m.group(1)
         if not _is_valid_ipv4(raw):
@@ -605,47 +649,49 @@ def redact_with_report(
         if _RE_DOC_PLACEHOLDER_CONTEXT.search(around):
             continue
         ipv4_spans.append((m.start(1), m.end(1), "[REDACTED_IP]"))
+        ipv4_vals.append(raw)
     if ipv4_spans:
         out = _replace_spans(out, ipv4_spans)
-        record("ip", len(ipv4_spans))
+        record("ip", len(ipv4_spans), ipv4_vals)
 
     ipv6_spans: list[tuple[int, int, str]] = []
+    ipv6_vals: list[str] = []
     for m in _RE_IPV6_CANDIDATE.finditer(out):
         raw = m.group(1)
         if _is_valid_ipv6(raw):
             ipv6_spans.append((m.start(1), m.end(1), "[REDACTED_IP]"))
+            ipv6_vals.append(raw)
     if ipv6_spans:
         out = _replace_spans(out, ipv6_spans)
-        record("ip", len(ipv6_spans))
+        record("ip", len(ipv6_spans), ipv6_vals)
 
     # Clinical headers, national/medical IDs, phones, and profile tokens
-    out, n = _RE_CLINICAL_LABELED.subn("[REDACTED]", out)
-    record("clinical_header", n)
+    out = sub_collect(_RE_CLINICAL_LABELED, "[REDACTED]", out, "clinical_header")
+    if strip_html:
+        out = sub_collect(_RE_CLINICAL_ADDRESS, "[REDACTED]", out, "clinical_header")
 
-    out, n = _RE_US_SSN.subn("[REDACTED_ID]", out)
-    record("national_id", n)
-    out, n = _RE_MYKAD_DASH.subn("[REDACTED_ID]", out)
-    record("national_id", n)
+    out = sub_collect(_RE_US_SSN, "[REDACTED_ID]", out, "national_id", group=1)
+    out = sub_collect(_RE_MYKAD_DASH, "[REDACTED_ID]", out, "national_id", group=1)
 
     mykad_plain_spans: list[tuple[int, int, str]] = []
+    mykad_vals: list[str] = []
     for m in _RE_MYKAD_PLAIN.finditer(out):
         before = out[max(0, m.start() - 20) : m.start()]
         if _RE_EPOCH_CONTEXT.search(before):
             continue
         mykad_plain_spans.append((m.start(1), m.end(1), "[REDACTED_ID]"))
+        mykad_vals.append(m.group(1))
     if mykad_plain_spans:
         out = _replace_spans(out, mykad_plain_spans)
-        record("national_id", len(mykad_plain_spans))
+        record("national_id", len(mykad_plain_spans), mykad_vals)
 
-    out, n = _RE_SG_NRIC.subn("[REDACTED_ID]", out)
-    record("national_id", n)
-    out, n = _RE_MRN.subn("[REDACTED_ID]", out)
-    record("medical_id", n)
-    out, n = _RE_PASSPORT.subn("[REDACTED_ID]", out)
-    record("passport", n)
+    out = sub_collect(_RE_SG_NRIC, "[REDACTED_ID]", out, "national_id", group=1)
+    out = sub_collect(_RE_MRN, "[REDACTED_ID]", out, "medical_id", group=1)
+    out = sub_collect(_RE_PASSPORT, "[REDACTED_ID]", out, "passport", group=1)
 
     # Phone numbers (keep dates, decimals, and all-zero doc placeholders)
     phone_spans: list[tuple[int, int, str]] = []
+    phone_vals: list[str] = []
     for pattern in (_RE_PHONE_INTL, _RE_PHONE_NANP, _RE_PHONE_MY):
         for m in pattern.finditer(out):
             raw = m.group(1)
@@ -658,9 +704,10 @@ def redact_with_report(
             if set(digits) == {"0"} and _RE_DOC_PLACEHOLDER_CONTEXT.search(around):
                 continue
             phone_spans.append((m.start(1), m.end(1), "[REDACTED_PHONE]"))
+            phone_vals.extend([raw, digits])
     if phone_spans:
         out = _replace_spans(out, phone_spans)
-        record("phone", len(phone_spans))
+        record("phone", len(phone_spans), phone_vals)
 
     # MEDeLIFE patient/entity profile blocklist with 2-char surname guard
     for raw_tok in profile_tokens:
@@ -674,17 +721,20 @@ def redact_with_report(
             ):
                 continue
             pat = re.compile(r"\b" + re.escape(tok) + r"\b")
-            out, n = pat.subn("[REDACTED]", out)
-            record("profile_token", n)
+            out = sub_collect(pat, "[REDACTED]", out, "profile_token")
             continue
         pat = re.compile(r"\b" + re.escape(tok) + r"\b", re.IGNORECASE)
-        out, n = pat.subn("[REDACTED]", out)
-        record("profile_token", n)
+        out = sub_collect(pat, "[REDACTED]", out, "profile_token")
 
     if collapse_whitespace:
         out = re.sub(r"[ \t]+", " ", out).strip()
 
-    return RedactionReport(redacted_text=out, categories=cats, redaction_count=count)
+    return RedactionReport(
+        redacted_text=out,
+        categories=cats,
+        redaction_count=count,
+        redacted_values=values,
+    )
 
 
 def redact(text: str) -> str:
