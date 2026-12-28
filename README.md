@@ -8,6 +8,8 @@ This archive accompanies the *SN Computer Science* (Springer Nature) manuscript:
 
 All clinical text notes, diagnostic PDF/PNG attachments, and multi-specialty patient dossiers included in this archive are **100% synthetic**. No real patient records, human participants, `.env` files, or API credentials are contained in this package.
 
+Standalone Python redactor and agent guard (no PHP/MySQL setup required): see [`agent_guard/`](agent_guard/README.md). The frozen manuscript snapshot is tagged at [`v1.0.0`](https://github.com/NahidJB1/medelife-sn-cs-replication/tree/v1.0.0) (Zenodo DOI `10.5281/zenodo.25247187`).
+
 ---
 
 ## 1. Directory Layout
